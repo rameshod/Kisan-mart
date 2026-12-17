@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b3a">
+  <meta name="description" content="ગુજરાતના ખેડૂતો માટે મફત ખરીદ-વેચાણ બજાર">
+  <title>Kisan Mart — ખેડૂતનું પોતાનું બજાર</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Kisan Mart હોમ">
+      <span class="brand-mark">🌱</span><span>Kisan<span class="brand-light"> Mart</span><small>ખેડૂતનું પોતાનું બજાર</small></span>
+    </a>
+    <div class="top-location"><span>📍</span><span><small>તમારું બજાર</small><strong>ગુજરાત</strong></span></div>
+    <div class="top-actions">
+      <button class="icon-button" id="noticeButton" aria-label="જાહેરાતો">🔔<i class="notice-dot"></i></button>
+      <button class="login-button" id="loginButton">લૉગિન / રજિસ્ટર</button>
+      <button class="user-chip hidden" id="userButton"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> ગુજરાતના ખેડૂતો માટે મફત બજાર</span>
+        <h1>ખેતરથી બજાર સુધી,<br><em>સીધો વ્યવહાર.</em></h1>
+        <p>ખરીદો અથવા વેચો — કોઈ કમિશન નહીં, કોઈ ઑનલાઇન ચુકવણી નહીં. ખેડૂત સાથે સીધી વાત.</p>
+        <div class="hero-buttons">
+          <button class="button button-white" id="sellHero">＋ મારો માલ વેચો</button>
+          <button class="button button-outline" id="browseHero">ઉત્પાદનો જુઓ <span>↓</span></button>
+        </div>
+        <div class="hero-points"><span>✓ સંપૂર્ણ મફત</span><span>✓ ગુજરાતના તમામ જિલ્લાઓ</span><span>✓ સીધો સંપર્ક</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="field field-back"></div><div class="field field-front"></div>
+        <div class="crop crop-one">🌾</div><div class="crop crop-two">🌿</div><div class="crop crop-three">🌾</div>
+        <div class="art-label"><span>🌿</span><div><strong>ખેડૂતનો વિશ્વાસ</strong><small>ન્યાયી ભાવ, સીધો વ્યવહાર</small></div></div>
+      </div>
+    </section>
+
+    <section class="notice-strip" id="noticeStrip">
+      <span class="notice-icon">📢</span><strong>આજની સૂચના</strong>
+      <p>તમારા પાકની તાજી ઉપલબ્ધતા ઉમેરો — ખરીદદારોને સીધા સંપર્ક કરો.</p>
+      <button id="noticeLearn">વધુ જાણો <span>→</span></button>
+    </section>
+
+    <section class="market-section" id="market">
+      <div class="section-heading">
+        <div><span class="eyebrow green-eyebrow">ખેડૂતોનું બજાર</span><h2>તમારા માટેના ઉત્પાદનો</h2><p>ગુજરાતભરના ખેડૂતો પાસેથી સીધી ખરીદી કરો.</p></div>
+        <button class="button button-green desktop-sell" id="sellButton">＋ ઉત્પાદન ઉમેરો</button>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ઉત્પાદન, ગામ અથવા ખેડૂત શોધો..." aria-label="ઉત્પાદન શોધો"></label>
+        <label class="district-select"><span>જિલ્લો:</span><select id="districtFilter" aria-label="જિલ્લા પ્રમાણે ફિલ્ટર"><option value="">બધા ગુજરાત</option></select></label>
+      </div>
+      <div class="category-row" id="categoryRow"></div>
+      <div class="result-line"><span id="resultCount"></span><span class="free-note">🌱 વેચાણ મફત · કોઈ કમિશન નહીં</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>🌾</span><strong>આ શોધમાં કોઈ ઉત્પાદન મળ્યું નથી</strong><p>બીજો શબ્દ અથવા જિલ્લો પસંદ કરીને જુઓ.</p><button class="button button-green" id="resetFilters">ફિલ્ટર સાફ કરો</button></div>
+    </section>
+
+    <section class="how-section">
+      <div class="how-intro"><span class="eyebrow green-eyebrow">સરળ અને સીધું</span><h2>ખેડૂતથી ખેડૂત સુધી</h2><p>તમારી મહેનતનો યોગ્ય ભાવ, સીધા ખરીદદાર સુધી.</p></div>
+      <div class="steps">
+        <article><span class="step-number">01</span><span class="step-icon">📸</span><h3>ઉત્પાદન મૂકો</h3><p>તમારા માલની વિગતો અને વધુમાં વધુ 3 ફોટા ઉમેરો.</p></article>
+        <article><span class="step-number">02</span><span class="step-icon">🔎</span><h3>ખરીદદાર શોધે</h3><p>જિલ્લા પ્રમાણે તમારા ઉત્પાદનને ખરીદદાર શોધે.</p></article>
+        <article><span class="step-number">03</span><span class="step-icon">🤝</span><h3>સીધો સોદો</h3><p>ફોન પર વાત કરો અને ભાવ નક્કી કરો — કોઈ કમિશન નહીં.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="મુખ્ય નેવિગેશન">
+    <button class="nav-item active" data-view="home"><span>⌂</span>હોમ</button>
+    <button class="nav-item" data-view="favorites"><span>♡</span>મનપસંદ</button>
+    <button class="nav-add" id="sellMobile"><span>＋</span><small>વેચો</small></button>
+    <button class="nav-item" data-view="mine"><span>▤</span>મારી જાહેરાત</button>
+    <button class="nav-item" id="adminNav"><span>☷</span>સહાય</button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="બંધ કરો">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <footer><span>🌱 Kisan Mart</span><span>મફત બજાર · કોઈ કમિશન નહીં · સીધો સંપર્ક</span><button id="termsButton">નિયમો અને સલામતી</button></footer>
+  <script src="app.js"></script>
+</body>
+</html>
