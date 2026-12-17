@@ -292,25 +292,31 @@ nav button.active{color:#08733d;font-weight:bold}
  </div>
 </div>
 
-<!-- FIREBASE OTP LOGIN MODAL -->
+<!-- FIREBASE GOOGLE & EMAIL LOGIN MODAL -->
 <div id="auth-modal">
  <div class="dialog">
   <h2>કિસાન માર્ટ લોગિન</h2>
-  <div id="recaptcha-container"></div>
-  <label>મોબાઇલ નંબર (+91)</label>
-  <input type="tel" id="phone-num" inputmode="numeric" maxlength="10" placeholder="10-અંકનો મોબાઇલ નંબર">
-  <button class="green" onclick="sendRealOTP()" style="width:100%;">OTP મેળવો</button>
 
-  <div id="otp-section" style="display:none; margin-top:15px;">
-   <label>OTP કોડ</label>
-   <input type="tel" id="otp-code" inputmode="numeric" maxlength="6" placeholder="6-અંકનો OTP દાખલ કરો">
-   <label>તમારી ભૂમિકા પસંદ કરો:</label>
-   <select id="user-role">
-    <option value="farmer">ખેડૂત (Farmer)</option>
-    <option value="buyer">ખરીદનાર (Buyer)</option>
-   </select>
-   <button class="green" onclick="verifyOTPAndRegister()" style="width:100%;">સત્યાપિત કરો</button>
-  </div>
+  <label>તમારી ભૂમિકા પસંદ કરો:</label>
+  <select id="user-role">
+   <option value="farmer">ખેડૂત (Farmer)</option>
+   <option value="buyer">ખરીદનાર (Buyer)</option>
+  </select>
+
+  <button class="light" onclick="loginWithGoogle()" style="width:100%; border:1px solid #08733d; font-weight:bold;">
+   G Google થી સીધું લોગિન કરો
+  </button>
+
+  <p style="text-align:center; margin:12px 0; color:#666; font-size:13px;">— અથવા Email થી —</p>
+
+  <label>Email</label>
+  <input type="email" id="auth-email" placeholder="example@gmail.com">
+
+  <label>Password</label>
+  <input type="password" id="auth-password" placeholder="ઓછામાં ઓછા 6 અક્ષર">
+
+  <button class="green" onclick="loginWithEmail()" style="width:100%;">લોગિન કરો</button>
+  <button class="light" onclick="registerWithEmail()" style="width:100%;">નવું એકાઉન્ટ બનાવો (Register)</button>
 
   <button class="light" onclick="toggleAuthModal(false)" style="width:100%;">બંધ કરો</button>
  </div>
@@ -327,16 +333,4 @@ nav button.active{color:#08733d;font-weight:bold}
  <button id="navSell" onclick="openPage('sell')">
   <span>＋</span>વેચો
  </button>
- <button id="navAds" onclick="openPage('myads')">
-  <span>▤</span>મારી જાહેરાત
- </button>
- <button id="navHelp" onclick="openPage('help')">
-  <span>☷</span>સહાય
- </button>
-</nav>
-
-<script type="module" src="app.js"></script>
-</body>
-</html>
-
-
+ <button id="navAds" onclick
