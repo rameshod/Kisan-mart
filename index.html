@@ -122,48 +122,36 @@ nav button.active{color:#08733d;font-weight:bold}
 }
 .dialog button{margin-top:10px}
 .cat-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 .cat-card {
-  background: #ffffff;
-  color: #183c29;
-  border: 1px solid #d5e6dc;
-  border-radius: 12px;
-  padding: 14px 16px;
-  cursor: pointer;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  text-align: left;
-  width: 100%;
-  box-sizing: border-box;
-  box-shadow: 0 2px 5px #0000000d;
-  transition: transform 0.1s;
-}
-.cat-card:active {
-  transform: scale(0.98);
-  background: #e4f1e8;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 6px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #00000014;
+  cursor: pointer;
 }
 .cat-card .cat-icon {
-  font-size: 28px;
-  width: 36px;
-  text-align: center;
-  flex-shrink: 0;
+  font-size: 26px;
+  margin-bottom: 6px;
 }
 .cat-card .cat-label {
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 600;
-  flex: 1;
+  line-height: 1.3;
+  color: #183c29;
 }
 .cat-card::after {
-  content: "›";
-  font-size: 22px;
-  color: #07552e;
+  content: none;
 }
+
 /* Side Menu (☰) */
 .menu-btn {
   background: transparent;
@@ -349,55 +337,88 @@ nav button.active{color:#08733d;font-weight:bold}
 <div class="section">
   <h3>📦 કેટેગરી મુજબ શોધો</h3>
   <div class="cat-grid">
-    <div class="cat-card" onclick="openCategory('all')">
-      <span class="cat-icon">📋</span>
-      <span class="cat-label">બધી જાહેરાતો</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('khetpedaso')">
-      <span class="cat-icon">🌾</span>
-      <span class="cat-label">ખેતપેદાશો</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('maldhor')">
-      <span class="cat-icon">🐄</span>
-      <span class="cat-label">માલઢોર / પશુ</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('tractor')">
-      <span class="cat-icon">🚜</span>
-      <span class="cat-label">ટ્રેક્ટર</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('thresher')">
-      <span class="cat-icon">⚙️</span>
-      <span class="cat-label">થ્રેશર / ઓપનર</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('ojar')">
-      <span class="cat-icon">🛠️</span>
-      <span class="cat-label">ખેતીના ઓજારો</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('twowheel')">
-      <span class="cat-icon">🏍️</span>
-      <span class="cat-label">ટુ-વ્હીલર</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('fourwheel')">
-      <span class="cat-icon">🚗</span>
-      <span class="cat-label">ફોર-વ્હીલર</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('motor')">
-      <span class="cat-icon">🔌</span>
-      <span class="cat-label">મોટર / કેબલ / બંબા</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('nursery')">
-      <span class="cat-icon">🌱</span>
-      <span class="cat-label">રોપા / નર્સરી</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('property')">
-      <span class="cat-icon">🏠</span>
-      <span class="cat-label">ઘર / બંગલો / પ્લોટ</span>
-    </div>
-    <div class="cat-card" onclick="openCategory('scrap')">
-      <span class="cat-icon">♻️</span>
-      <span class="cat-label">સ્ક્રેપ / ભંગાર</span>
-    </div>
+  <div class="cat-card" onclick="openCategory('all')">
+    <span class="cat-icon">📋</span>
+    <span class="cat-label">બધી જાહેરાતો</span>
   </div>
+  <div class="cat-card" onclick="openCategory('khetutpadan')">
+    <span class="cat-icon">🌾</span>
+    <span class="cat-label">ખેત ઉત્પાદન</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('gaybhes')">
+    <span class="cat-icon">🐄</span>
+    <span class="cat-label">ગાય ભેંસ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('ghodakutra')">
+    <span class="cat-icon">🐎</span>
+    <span class="cat-label">ઘોડા કુતરા</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('thresar')">
+    <span class="cat-icon">⚙️</span>
+    <span class="cat-label">થ્રેસર ઓપનર</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('khetojar')">
+    <span class="cat-icon">🛠️</span>
+    <span class="cat-label">ખેત ઓજાર</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('trolly')">
+    <span class="cat-icon">🛻</span>
+    <span class="cat-label">ટ્રોલી</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('fuvara')">
+    <span class="cat-icon">💧</span>
+    <span class="cat-label">ફુવારા લાઇન ડ્રીપ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('tractor')">
+    <span class="cat-icon">🚜</span>
+    <span class="cat-label">ટ્રેક્ટર</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('nanutractor')">
+    <span class="cat-icon">🚜</span>
+    <span class="cat-label">નાનું ટ્રેક્ટર</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('twowheel')">
+    <span class="cat-icon">🏍️</span>
+    <span class="cat-label">ટુ વ્હીલ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('fourwheel')">
+    <span class="cat-icon">🚗</span>
+    <span class="cat-label">ફોર વ્હીલ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('rixachhakdo')">
+    <span class="cat-icon">🛺</span>
+    <span class="cat-label">રીક્ષા છકડો</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('anyvahan')">
+    <span class="cat-icon">🚚</span>
+    <span class="cat-label">અન્ય વાહન સાધન</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('jamin')">
+    <span class="cat-icon">🗺️</span>
+    <span class="cat-label">જમીન લે-વેચ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('makan')">
+    <span class="cat-icon">🏠</span>
+    <span class="cat-label">મકાન દુકાન પ્લોટ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('jcb')">
+    <span class="cat-icon">🏗️</span>
+    <span class="cat-label">JCB ક્રેન હિટાચી</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('motor')">
+    <span class="cat-icon">🔌</span>
+    <span class="cat-label">મોટર પંપ બંબા</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('scrap')">
+    <span class="cat-icon">♻️</span>
+    <span class="cat-label">ભંગાર સ્ક્રેપ</span>
+  </div>
+  <div class="cat-card" onclick="openCategory('anyvastu')">
+    <span class="cat-icon">📦</span>
+    <span class="cat-label">અન્ય વસ્તુ</span>
+  </div>
+</div>
+
 </div>
 
 
@@ -418,17 +439,25 @@ nav button.active{color:#08733d;font-weight:bold}
 
    <label>કેટેગરી</label>
    <select id="pcategory">
-  <option value="khetpedaso">🌾 ખેતપેદાશો (Khetpedaso)</option>
-  <option value="maldhor">🐄 માલઢોર / પશુ (Maldhor)</option>
-  <option value="tractor">🚜 ટ્રેક્ટર (Tractor)</option>
-  <option value="thresher">⚙️ થ્રેશર / ઓપનર (Thresher Opener)</option>
-  <option value="ojar">🛠️ ખેતીના ઓજારો (Kheti na Ojar)</option>
-  <option value="twowheel">🏍️ ટુ-વ્હીલર (Two Wheeler)</option>
-  <option value="fourwheel">🚗 ફોર-વ્હીલર (Four Wheeler)</option>
-  <option value="motor">🔌 મોટર / કેબલ / બંબા (Motor Cable Bamba)</option>
-  <option value="nursery">🌱 રોપા / નર્સરી (Ropa Nursery)</option>
-  <option value="property">🏠 ઘર / બંગલો / પ્લોટ (Property)</option>
-  <option value="scrap">♻️ સ્ક્રેપ / ભંગાર (Scrap Bhangar)</option>
+  <option value="khetutpadan">🌾 ખેત ઉત્પાદન</option>
+  <option value="gaybhes">🐄 ગાય ભેંસ</option>
+  <option value="ghodakutra">🐎 ઘોડા કુતરા</option>
+  <option value="thresar">⚙️ થ્રેસર ઓપનર</option>
+  <option value="khetojar">🛠️ ખેત ઓજાર</option>
+  <option value="trolly">🛻 ટ્રોલી</option>
+  <option value="fuvara">💧 ફુવારા લાઇન ડ્રીપ</option>
+  <option value="tractor">🚜 ટ્રેક્ટર</option>
+  <option value="nanutractor">🚜 નાનું ટ્રેક્ટર</option>
+  <option value="twowheel">🏍️ ટુ વ્હીલ</option>
+  <option value="fourwheel">🚗 ફોર વ્હીલ</option>
+  <option value="rixachhakdo">🛺 રીક્ષા છકડો</option>
+  <option value="anyvahan">🚚 અન્ય વાહન સાધન</option>
+  <option value="jamin">🗺️ જમીન લે-વેચ</option>
+  <option value="makan">🏠 મકાન દુકાન પ્લોટ</option>
+  <option value="jcb">🏗️ JCB ક્રેન હિટાચી</option>
+  <option value="motor">🔌 મોટર પંપ બંબા</option>
+  <option value="scrap">♻️ ભંગાર સ્ક્રેપ</option>
+  <option value="anyvastu">📦 અન્ય વસ્તુ</option>
 </select>
 
 
@@ -466,18 +495,27 @@ nav button.active{color:#08733d;font-weight:bold}
    oninput="renderProducts()">
   <select id="category-filter" onchange="renderProducts()">
   <option value="all">બધી કેટેગરી (All)</option>
-  <option value="khetpedaso">🌾 ખેતપેદાશો</option>
-  <option value="maldhor">🐄 માલઢોર / પશુ</option>
+  <option value="khetutpadan">🌾 ખેત ઉત્પાદન</option>
+  <option value="gaybhes">🐄 ગાય ભેંસ</option>
+  <option value="ghodakutra">🐎 ઘોડા કુતરા</option>
+  <option value="thresar">⚙️ થ્રેસર ઓપનર</option>
+  <option value="khetojar">🛠️ ખેત ઓજાર</option>
+  <option value="trolly">🛻 ટ્રોલી</option>
+  <option value="fuvara">💧 ફુવારા લાઇન ડ્રીપ</option>
   <option value="tractor">🚜 ટ્રેક્ટર</option>
-  <option value="thresher">⚙️ થ્રેશર / ઓપનર</option>
-  <option value="ojar">🛠️ ખેતીના ઓજારો</option>
-  <option value="twowheel">🏍️ ટુ-વ્હીલર</option>
-  <option value="fourwheel">🚗 ફોર-વ્હીલર</option>
-  <option value="motor">🔌 મોટર / કેબલ / બંબા</option>
-  <option value="nursery">🌱 રોપા / નર્સરી</option>
-  <option value="property">🏠 ઘર / બંગલો / પ્લોટ</option>
-  <option value="scrap">♻️ સ્ક્રેપ / ભંગાર</option>
+  <option value="nanutractor">🚜 નાનું ટ્રેક્ટર</option>
+  <option value="twowheel">🏍️ ટુ વ્હીલ</option>
+  <option value="fourwheel">🚗 ફોર વ્હીલ</option>
+  <option value="rixachhakdo">🛺 રીક્ષા છકડો</option>
+  <option value="anyvahan">🚚 અન્ય વાહન સાધન</option>
+  <option value="jamin">🗺️ જમીન લે-વેચ</option>
+  <option value="makan">🏠 મકાન દુકાન પ્લોટ</option>
+  <option value="jcb">🏗️ JCB ક્રેન હિટાચી</option>
+  <option value="motor">🔌 મોટર પંપ બંબા</option>
+  <option value="scrap">♻️ ભંગાર સ્ક્રેપ</option>
+  <option value="anyvastu">📦 અન્ય વસ્તુ</option>
 </select>
+
 
   <div id="marketProducts"></div>
  </div>
