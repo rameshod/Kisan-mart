@@ -703,38 +703,7 @@ document.getElementById("productForm").addEventListener("submit", async function
   };
 
 
-  const p = {
-    name: document.getElementById("pname").value.trim(),
-    category: document.getElementById("pcategory").value,
-    price: Number(document.getElementById("pprice").value),
-    qty: document.getElementById("pqty").value.trim(),
-    location: document.getElementById("plocation").value.trim(),
-    phone: document.getElementById("pphone").value.trim(),
-    description: document.getElementById("pdescription").value.trim(),
-    image: imageData,
-    ownerUid: auth.currentUser.uid,
-    createdAt: Date.now()
-  };
-
-}
-
-document.getElementById("productForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-  if (!auth.currentUser) {
-    toggleAuthModal(true);
-    return showMessage("લોગિન જરૂરી", "જાહેરાત મૂકવા માટે પહેલાં લોગિન કરો.");
-  }
-  const p = {
-    name: document.getElementById("pname").value.trim(),
-    category: document.getElementById("pcategory").value,
-    price: Number(document.getElementById("pprice").value),
-    qty: document.getElementById("pqty").value.trim(),
-    location: document.getElementById("plocation").value.trim(),
-    phone: document.getElementById("pphone").value.trim(),
-    description: document.getElementById("pdescription").value.trim(),
-    ownerUid: auth.currentUser.uid,
-    createdAt: Date.now()
-  };
+  
   try {
     await addDoc(collection(db, "products"), p);
     this.reset();
