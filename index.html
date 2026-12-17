@@ -461,4 +461,31 @@ renderHome();
   <option value="grains">અનાજ (Grains)</option>
   <option value="vegetables">શાકભાજી (Vegetables)</option>
 </select>
+<!-- હેડર કન્ટેનર -->
+<div id="auth-header" style="padding: 10px; text-align: right;">
+  <button id="login-btn" onclick="toggleAuthModal(true)">લોગિન / રજીસ્ટ્રેશન</button>
+  <div id="profile-container" style="display:none;">
+    <span id="user-display" style="font-weight: bold; margin-right: 10px;"></span>
+    <button onclick="logout()">લોગઆઉટ</button>
+  </div>
+</div>
+
+<!-- રજીસ્ટ્રેશન મોડલ -->
+<div id="auth-modal" style="display:none; border: 1px solid #ccc; padding: 20px; max-width: 300px; margin: 10px auto;">
+  <h3>કિસાન માર્ટ લોગિન</h3>
+  <div id="recaptcha-container"></div>
+  <input type="text" id="phone-num" placeholder="10-અંકનો મોબાઇલ નંબર" style="width: 100%; margin-bottom: 10px;">
+  <button onclick="sendRealOTP()" style="width: 100%;">OTP મેળવો</button>
+  
+  <div id="otp-section" style="display:none; margin-top: 15px;">
+    <input type="text" id="otp-code" placeholder="6-અંકનો OTP દાખલ કરો" style="width: 100%; margin-bottom: 10px;">
+    <label>તમારી ભૂમિકા પસંદ કરો:</label>
+    <select id="user-role" style="width: 100%; margin-bottom: 10px; padding: 5px;">
+      <option value="farmer">ખેડૂત (Farmer)</option>
+      <option value="buyer">ખરીદનાર (Buyer)</option>
+    </select>
+    <button onclick="verifyOTPAndRegister()" style="width: 100%; background-color: #28a745; color: white;">સત્યાપિત કરો</button>
+  </div>
+</div>
+
 
