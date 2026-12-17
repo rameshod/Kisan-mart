@@ -164,6 +164,139 @@ nav button.active{color:#08733d;font-weight:bold}
   font-size: 22px;
   color: #07552e;
 }
+/* Side Menu (☰) */
+.menu-btn {
+  background: transparent;
+  color: #ffffff;
+  font-size: 24px;
+    border: none;
+  cursor: pointer;
+}
+.side-drawer {
+  position: fixed;
+
+  top: 0;
+  left: -280px;
+  width: 260px;
+  height: 100%;
+  background: #ffffff;
+  box-shadow: 2px 0 12px #00000033;
+  z-index: 100;
+  transition: left 0.25s ease;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.side-drawer.open { left: 0; }
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: #00000066;
+  z-index: 99;
+  display: none;
+}
+.drawer-overlay.open { display: block; }
+.side-drawer button {
+  text-align: left;
+  background: #e4f1e8;
+  color: #183c29;
+  font-weight: bold;
+}
+
+/* Horizontal Category Strip */
+.cat-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 6px 0 12px 0;
+  scrollbar-width: none;
+}
+.cat-strip::-webkit-scrollbar { display: none; }
+.cat-chip {
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #e4f1e8;
+  color: #07552e;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid #cce3d4;
+}
+.cat-chip.active {
+  background: #07552e;
+  color: #ffffff;
+}
+
+/* Ad Detail Modal */
+.detail-modal {
+  position: fixed;
+  inset: 0;
+  background: #1a2433;
+  color: #ffffff;
+  z-index: 80;
+  overflow-y: auto;
+  display: none;
+  padding: 16px;
+}
+.detail-modal.open { display: block; }
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+.detail-actions a {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  border-radius: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+}
+.btn-call { background: #16a34a; }
+.btn-wa { background: #0d9488; }
+.detail-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: zoom-in;
+  margin-top: 10px;
+}
+
+/* Full Size Photo Viewer */
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  background: #000000ee;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.photo-viewer.open { display: flex; }
+.photo-viewer img {
+  max-width: 100%;
+  max-height: 92%;
+  border-radius: 8px;
+}
+.photo-viewer .close-pv {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #ffffff;
+  color: #000000;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0;
+}
 
 </style>
 </head>
@@ -171,42 +304,48 @@ nav button.active{color:#08733d;font-weight:bold}
 <body>
 
 <header>
- <div>
-  <h2>🌱 Kisan Mart</h2>
-  <small>ખેડૂતનું પોતાનું બજાર</small>
- </div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+    <div>
+      <h2>🌱 Kisan Mart</h2>
+      <small>ખેડૂતનું પોતાનું બજાર</small>
+    </div>
+  </div>
+
  <div class="header-actions" id="auth-header">
   <button id="login-btn" class="light" onclick="toggleAuthModal(true)">લોગિન / રજીસ્ટ્રેશન</button>
   <div id="profile-container" style="display:none; align-items:center; gap:8px;">
    <span id="user-display" style="font-weight:bold; font-size:13px;"></span>
    <button class="light" style="padding:8px 12px; font-size:13px;" onclick="logout()">લોગઆઉટ</button>
+     </div>
+    <button class="light" onclick="showMessage('Kisan Mart','તમારું સ્વાગત છે!')">🔔</button>
   </div>
-  <button class="light" onclick="showMessage('Kisan Mart','તમારું સ્વાગત છે!')">🔔</button>
- </div>
 </header>
 
-<main class="container">
+<div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+<div id="side-drawer" class="side-drawer">
+  <h3 style="margin:0 0 8px 0;">☰ મેનુ</h3>
+  <button onclick="openPage('sell'); toggleDrawer(false)">🌾 ઉત્પાદન મૂકો</button>
+  <button onclick="openPage('buyers'); toggleDrawer(false)">🔍 ખરીદદાર શોધો</button>
+  <button onclick="openPage('favorites'); toggleDrawer(false)">❤️ મનપસંદ</button>
+  <button onclick="openPage('myads'); toggleDrawer(false)">📋 મારી જાહેરાત</button>
+  <button onclick="openPage('deal'); toggleDrawer(false)">🤝 સીધો સોદો</button>
+  <button onclick="openPage('help'); toggleDrawer(false)">❓ સહાય</button>
+  <button onclick="toggleDrawer(false)" style="margin-top:auto; background:#fee2e2; color:#991b1b;">✕ બંધ કરો</button>
+</div>
 
+<main class="container">
 <!-- HOME -->
 <section id="home">
- <div class="hero">
+<div class="hero">
   <h1>ખેતરથી બજાર સુધી,<br>સીધો વ્યવહાર.</h1>
   <p>ગુજરાતના ખેડૂતો માટે સરળ અને સીધું ડિજિટલ બજાર.</p>
   <button class="light" onclick="openPage('sell')">+ વેચાણ શરૂ કરો</button>
   <button class="light" onclick="openPage('market')">ઉત્પાદન જુઓ</button>
- </div>
+</div>
 
- <div class="section">
-  <h3>આજની સુવિધાઓ</h3>
-  <div class="actions">
-   <button class="green" onclick="openPage('sell')">🌾 ઉત્પાદન મૂકો</button>
-   <button class="green" onclick="openPage('buyers')">🔍 ખરીદદાર શોધો</button>
-   <button class="light" onclick="openPage('favorites')">❤️ મનપસંદ</button>
-   <button class="light" onclick="openPage('myads')">📋 મારી જાહેરાત</button>
-   <button class="light" onclick="openPage('deal')">🤝 સીધો સોદો</button>
-   <button class="light" onclick="openPage('help')">❓ સહાય</button>
-  </div>
- </div>
+
+
 <div class="section">
   <h3>📦 કેટેગરી મુજબ શોધો</h3>
   <div class="cat-grid">
@@ -462,12 +601,98 @@ nav button.active{color:#08733d;font-weight:bold}
   <span>☷</span>સહાય
  </button>
 </nav>
+<!-- Ad Detail Modal -->
+<div id="detail-modal" class="detail-modal">
+  <button class="light" onclick="closeAdDetail()" style="margin-bottom:12px;">← પાછા જાઓ</button>
+  <h2 id="det-title" style="margin:0 0 8px 0;"></h2>
+  <p id="det-desc" style="color:#d1d5db; line-height:1.5; margin:0 0 12px 0;"></p>
+  
+  <div style="display:flex; justify-content:space-between; align-items:center; background:#243247; padding:12px; border-radius:10px; margin-bottom:12px;">
+    <span id="det-loc" style="font-size:14px;"></span>
+    <span id="det-price" style="font-size:18px; font-weight:bold; color:#4ade80;"></span>
+  </div>
+  
+  <p id="det-qty" style="font-size:14px; color:#cbd5e1; margin:0 0 8px 0;"></p>
+  <p id="det-owner" style="font-size:15px; font-weight:bold; margin:0 0 12px 0;"></p>
+  
+  <div class="detail-actions">
+    <a id="det-call" class="btn-call" href="#">📞 કૉલ કરો</a>
+    <a id="det-wa" class="btn-wa" href="#" target="_blank">💬 WhatsApp</a>
+  </div>
+  
+  <div id="det-img-box"></div>
+  
+  <p style="text-align:center; color:#fb923c; font-size:13px; margin-top:20px; border-top:1px solid #334155; padding-top:12px;">
+    ⚠️ ખરીદી / વેચતી વખતે કાળજી લેવા માટેના મુદ્દાઓ વાંચો.
+  </p>
+</div>
+
+<!-- Full Size Photo Viewer -->
+<div id="photo-viewer" class="photo-viewer" onclick="closePhotoViewer()">
+  <button class="close-pv" onclick="closePhotoViewer()">✕</button>
+  <img id="pv-img" src="" alt="Full Size Photo" onclick="event.stopPropagation()">
+</div>
 
 <!-- 1. સામાન્ય બટનો (Firebase વગર પણ 100% ચાલશે) -->
 <script>
 let products = [];
 let favorites = JSON.parse(localStorage.getItem("kisanFavorites") || "[]");
 let currentUser = null;
+function toggleDrawer(show) {
+  var d = document.getElementById("side-drawer");
+  var o = document.getElementById("drawer-overlay");
+  if (show) {
+    if (d) d.classList.add("open");
+    if (o) o.classList.add("open");
+  } else {
+    if (d) d.classList.remove("open");
+    if (o) o.classList.remove("open");
+  }
+}
+
+function openAdDetail(id) {
+  var p = products.find(function(x) { return String(x.id) === String(id); });
+  if (!p) return;
+  document.getElementById("det-title").textContent = p.name || "";
+  document.getElementById("det-desc").textContent = p.description || "વધુ માહિતી આપેલ નથી.";
+  document.getElementById("det-loc").textContent = "📍 " + (p.location || "");
+  document.getElementById("det-price").textContent = "₹ " + Number(p.price || 0).toLocaleString("en-IN");
+  document.getElementById("det-qty").textContent = "જથ્થો: " + (p.qty || "-");
+  document.getElementById("det-owner").textContent = "👤 " + (p.ownerName || "ખેડૂત મિત્ર");
+
+  var cleanPhone = String(p.phone || "").replace(/\D/g, "");
+  var waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+  var waText = encodeURIComponent("નમસ્તે, મને Kisan Mart પર તમારી જાહેરાત '" + p.name + "' (₹" + p.price + ") માં રસ છે.");
+
+  var callBtn = document.getElementById("det-call");
+  callBtn.href = "tel:" + cleanPhone;
+  callBtn.textContent = "📞 " + (p.phone || "કૉલ કરો");
+
+  var waBtn = document.getElementById("det-wa");
+  waBtn.href = "https://wa.me/" + waNumber + "?text=" + waText;
+
+  var imgBox = document.getElementById("det-img-box");
+  if (p.image) {
+    imgBox.innerHTML = '<img class="detail-img" src="' + p.image + '" onclick="openPhotoViewer(\'' + p.image + '\')" alt="Photo"><p style="text-align:center; font-size:12px; color:#94a3b8; margin-top:4px;">(ફોટો મોટો કરવા માટે તેના પર ક્લિક કરો)</p>';
+  } else {
+    imgBox.innerHTML = "";
+  }
+
+  document.getElementById("detail-modal").classList.add("open");
+}
+
+function closeAdDetail() {
+  document.getElementById("detail-modal").classList.remove("open");
+}
+
+function openPhotoViewer(src) {
+  document.getElementById("pv-img").src = src;
+  document.getElementById("photo-viewer").classList.add("open");
+}
+
+function closePhotoViewer() {
+  document.getElementById("photo-viewer").classList.remove("open");
+}
 
 function saveFavorites() {
   localStorage.setItem("kisanFavorites", JSON.stringify(favorites));
@@ -541,18 +766,20 @@ function productCard(p) {
     ? '<a href="https://wa.me/' + waNumber + '?text=' + waText + '" target="_blank" style="display:inline-block; margin-top:6px; padding:10px 14px; background:#25D366; color:#fff; border-radius:8px; text-decoration:none; font-weight:bold;">💬 WhatsApp કરો</a>'
     : "";
 
-  return '<div class="product">' +
+  return '<div class="product" onclick="openAdDetail(\'' + safeId + '\')" style="cursor:pointer;">' +
+
     imgHtml +
     '<h3>🌾 ' + escapeText(p.name) + '</h3>' +
     '<p class="price">₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
     '<p>જથ્થો: ' + escapeText(p.qty) + '</p>' +
     '<p>📍 ' + escapeText(p.location) + '</p>' +
-    '<p>' + escapeText(p.description || "") + '</p>' +
-    '<button class="light" onclick="toggleFavorite(\'' + safeId + '\')">' +
-    (liked ? "❤️ મનપસંદમાંથી દૂર કરો" : "♡ મનપસંદ") + '</button> ' +
-    '<button class="green" onclick="contactSeller(\'' + safeId + '\')">સંપર્ક કરો</button> ' +
-    waBtn +
+          '<button class="light" onclick="event.stopPropagation(); toggleFavorite(\'' + safeId + '\')">' +
+      (liked ? '❤️ મનપસંદથી દૂર કરો' : '🤍 મનપસંદ') + '</button>' +
+      '<button class="green" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')">સંપર્ક કરો</button>' +
+      waBtn +
     '</div>';
+
+    
 }
 
 
