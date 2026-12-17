@@ -86,4 +86,69 @@ document.getElementById('category-filter').addEventListener('change', (e) => {
     renderProducts(filtered); // માત્ર સિલેક્ટ કરેલી કેટેગરી બતાવો
   }
 });
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut, onAuthStateChanged } from "firebase/auth";
+import { getFirestore, doc, setDoc, getDoc } from "firebase/firestore";
+
+const auth = getAuth();
+const db = getFirestore();
+
+// અદ્રશ્ય (Invisible) Recaptcha સેટઅપ (રિયલ SMS મોકલવા માટે અનિવાર્ય)
+window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+
+window.toggleAuthModal = (show) => {
+  document.getElementById('auth-modal').style.display = show ? 'block' : 'none';
+};
+
+// રિયલ ઓટીપી મોકલવાનું ફંક્શન
+window.sendRealOTP = () => {
+  const rawPhone = document.getElementById('phone-num').value.trim();
+  if (rawPhone.length !== 10) return alert("કૃપા કરીને સાચો ૧૦-અંકનો નંબર લખો!");
+  
+  const formattedPhone = `+91${rawPhone}`; // ભારતીય કન્ટ્રી કોડ (+91)
+  signInWithPhoneNumber(auth, formattedPhone, window.recaptchaVerifier)
+    .then((result) => {
+      window.confirmationResult = result;
+      document.getElementById('otp-section').style.display = 'block';
+      alert("તમારા મોબાઇલ પર OTP મોકલવામાં આવ્યો છે!");
+    }).catch(err => alert("SMS મોકલવામાં ભૂલ: " + err.message));
+};
+
+// OTP ચકાસણી અને પ્રોફાઇલ સેટઅપ
+window.verifyOTPAndRegister = () => {
+  const code = document.getElementById('otp-code').value.trim();
+  const role = document.getElementById('user-role').value;
+  
+  window.confirmationResult.confirm(code).then(async (res) => {
+    const user = res.user;
+    // Firestore માં યુઝર પ્રોફાઇલ સેવ કરો
+    await setDoc(doc(db, "users", user.uid), {
+      phone: user.phoneNumber,
+      role: role,
+      createdAt: new Date()
+    }, { merge: true });
+    
+    toggleAuthModal(false);
+    alert("રજીસ્ટ્રેશન સફળ રહ્યું!");
+  }).catch(() => alert("ખોટો OTP! ફરીથી પ્રયાસ કરો."));
+};
+
+// યુઝર સ્ટેટ મોનિટરિંગ
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    let roleText = "યુઝર";
+    if (userDoc.exists()) {
+      roleText = userDoc.data().role === 'farmer' ? 'ખેડૂત' : 'ખરીદનાર';
+    }
+    document.getElementById('login-btn').style.display = 'none';
+    document.getElementById('profile-container').style.display = 'block';
+    document.getElementById('user-display').innerText = `${user.phoneNumber} (${roleText})`;
+  } else {
+    document.getElementById('login-btn').style.display = 'block';
+    document.getElementById('profile-container').style.display = 'none';
+  }
+});
+
+// લોગઆઉટ
+window.logout = () => signOut(auth).then(() => alert("સફળતાપૂર્વક લોગઆઉટ થયા!"));
 
