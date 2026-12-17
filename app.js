@@ -1,154 +1,328 @@
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("Kisan Mart App Started!");
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  const products = [
-    {
-      name: "ઘઉં",
-      price: 2500,
-      unit: "ક્વિન્ટલ"
-    },
-    {
-      name: "જીરું",
-      price: 22000,
-      unit: "ક્વિન્ટલ"
-    },
-    {
-      name: "મગફળી",
-      price: 6500,
-      unit: "ક્વિન્ટલ"
-    }
-  ];
-
-  console.log("Kisan Mart Products:", products);
-// Button Click Functions
-
-const showMessage = (title, message) => {
-  const modal = document.getElementById("modalBackdrop");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalContent = document.getElementById("modalContent");
-
-  if (modal && modalTitle && modalContent) {
-    modalTitle.textContent = title;
-    modalContent.textContent = message;
-    modal.classList.remove("hidden");
-  } else {
-    alert(title + "\n" + message);
-  }
+// તમારું Firebase Web App Config અહીં મૂકો (માત્ર જાહેર વિગતો)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
 };
 
-document.getElementById("noticeButton")?.addEventListener("click", () => {
-  showMessage("નોટિસ", "Kisan Mart માં આપનું સ્વાગત છે.");
-});
+// Firebase શરૂ કરો
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-document.getElementById("noticeLearn")?.addEventListener("click", () => {
-  showMessage("મહત્વપૂર્ણ માહિતી", "Kisan Mart ખેડૂતો અને ખરીદદારો માટેનું પ્લેટફોર્મ છે.");
-});
+// ==========================================
+// 1. જૂના Kisan Mart ઉત્પાદન અને બટન ફંક્શન્સ
+// ==========================================
+let products = JSON.parse(localStorage.getItem("kisanProducts") || "[]");
+let favorites = JSON.parse(localStorage.getItem("kisanFavorites") || "[]");
 
-document.getElementById("loginButton")?.addEventListener("click", () => {
-  showMessage("Login", "Login સુવિધા ટૂંક સમયમાં શરૂ થશે.");
-});
+function saveData() {
+  localStorage.setItem("kisanProducts", JSON.stringify(products));
+  localStorage.setItem("kisanFavorites", JSON.stringify(favorites));
+}
 
-document.getElementById("userButton")?.addEventListener("click", () => {
-  showMessage("મારું એકાઉન્ટ", "તમારી પ્રોફાઇલ સુવિધા ટૂંક સમયમાં શરૂ થશે.");
-});
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+}
 
-document.getElementById("sellHero")?.addEventListener("click", () => {
-  showMessage("વેચાણ કરો", "તમારી પ્રોડક્ટ વેચવા માટેની સુવિધા ટૂંક સમયમાં શરૂ થશે.");
-});
-
-document.getElementById("sellButton")?.addEventListener("click", () => {
-  showMessage("વેચાણ શરૂ કરો", "વેચાણની સુવિધા ટૂંક સમયમાં શરૂ થશે.");
-});
-
-document.getElementById("browseHero")?.addEventListener("click", () => {
-  document.getElementById("market")?.scrollIntoView({
-    behavior: "smooth"
+window.openPage = (page) => {
+  document.querySelectorAll("main section").forEach((s) => {
+    s.classList.add("hidden");
   });
-});
+  const target = document.getElementById(page);
+  if (target) target.classList.remove("hidden");
 
-document.getElementById("termsButton")?.addEventListener("click", () => {
-  showMessage("નિયમો અને શરતો", "Kisan Mart નો ઉપયોગ જવાબદારીપૂર્વક કરો.");
-});
+  document.querySelectorAll("nav button").forEach((b) => {
+    b.classList.remove("active");
+  });
 
-document.getElementById("modalClose")?.addEventListener("click", () => {
-  document.getElementById("modalBackdrop")?.classList.add("hidden");
-});
-
-console.log("Kisan Mart Button Functions Loaded!");
-
-});
-document.getElementById('category-filter').addEventListener('change', (e) => {
-  const selectedCategory = e.target.value;
-  if (selectedCategory === "all") {
-    renderProducts(allProducts); // બધી પ્રોડક્ટ્સ બતાવો
-  } else {
-    const filtered = allProducts.filter(p => p.category === selectedCategory);
-    renderProducts(filtered); // માત્ર સિલેક્ટ કરેલી કેટેગરી બતાવો
+  const navMap = {
+    home: "navHome",
+    favorites: "navFav",
+    sell: "navSell",
+    myads: "navAds",
+    help: "navHelp"
+  };
+  if (navMap[page] && document.getElementById(navMap[page])) {
+    document.getElementById(navMap[page]).classList.add("active");
   }
-});
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut, onAuthStateChanged } from "firebase/auth";
-import { getFirestore, doc, setDoc, getDoc } from "firebase/firestore";
 
-const auth = getAuth();
-const db = getFirestore();
+  if (page === "favorites") renderFavorites();
+  if (page === "myads") renderMyAds();
+  if (page === "market") renderProducts();
+  if (page === "home") renderHome();
+  if (page === "buyers") buyerFind();
 
-// અદ્રશ્ય (Invisible) Recaptcha સેટઅપ (રિયલ SMS મોકલવા માટે અનિવાર્ય)
-window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+  window.scrollTo(0, 0);
+};
+
+window.showMessage = (title, text) => {
+  document.getElementById("messageTitle").textContent = title;
+  document.getElementById("messageText").textContent = text;
+  document.getElementById("message").style.display = "flex";
+};
+
+window.closeMessage = () => {
+  document.getElementById("message").style.display = "none";
+};
+
+function productCard(p) {
+  const liked = favorites.includes(p.id);
+  return `
+  <div class="product">
+   <h3>🌾 ${escapeText(p.name)}</h3>
+   <p class="price">₹ ${Number(p.price).toLocaleString("en-IN")}</p>
+   <p>જથ્થો: ${escapeText(p.qty)}</p>
+   <p>📍 ${escapeText(p.location)}</p>
+   <p>${escapeText(p.description || "")}</p>
+   <button class="light" onclick="toggleFavorite(${p.id})">
+    ${liked ? "❤️ મનપસંદમાંથી દૂર કરો" : "♡ મનપસંદ"}
+   </button>
+   <button class="green" onclick="contactSeller(${p.id})">
+    સંપર્ક કરો
+   </button>
+  </div>`;
+}
+
+function renderHome() {
+  const el = document.getElementById("homeProducts");
+  if (!el) return;
+  el.innerHTML = products.length
+    ? products.slice(-3).reverse().map(productCard).join("")
+    : "હજુ કોઈ ઉત્પાદન ઉપલબ્ધ નથી.";
+}
+
+window.renderProducts = () => {
+  const el = document.getElementById("marketProducts");
+  if (!el) return;
+  const q = (document.getElementById("searchProduct")?.value || "").toLowerCase();
+  const cat = document.getElementById("category-filter")?.value || "all";
+
+  const list = products.filter((p) => {
+    const matchesName = p.name.toLowerCase().includes(q);
+    const matchesCat = cat === "all" || p.category === cat;
+    return matchesName && matchesCat;
+  });
+
+  el.innerHTML = list.length
+    ? list.slice().reverse().map(productCard).join("")
+    : "કોઈ ઉત્પાદન મળ્યું નથી.";
+};
+
+function renderFavorites() {
+  const el = document.getElementById("favoriteProducts");
+  if (!el) return;
+  const list = products.filter((p) => favorites.includes(p.id));
+  el.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : "હજુ મનપસંદમાં કોઈ ઉત્પાદન નથી.";
+}
+
+function renderMyAds() {
+  const el = document.getElementById("myProducts");
+  if (!el) return;
+  el.innerHTML = products.length
+    ? products.slice().reverse().map((p) => `
+      <div class="product">
+       <h3>${escapeText(p.name)}</h3>
+       <p>₹ ${Number(p.price).toLocaleString("en-IN")}</p>
+       <button class="light" onclick="deleteProduct(${p.id})">જાહેરાત દૂર કરો</button>
+      </div>`).join("")
+    : "તમે હજુ કોઈ જાહેરાત મૂકી નથી.";
+}
+
+window.toggleFavorite = (id) => {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter((x) => x !== id);
+  } else {
+    favorites.push(id);
+  }
+  saveData();
+  renderProducts();
+  renderFavorites();
+  renderHome();
+};
+
+window.deleteProduct = (id) => {
+  products = products.filter((x) => x.id !== id);
+  favorites = favorites.filter((x) => x !== id);
+  saveData();
+  renderMyAds();
+  renderHome();
+  showMessage("પૂર્ણ થયું", "જાહેરાત દૂર કરવામાં આવી.");
+};
+
+window.contactSeller = (id) => {
+  const p = products.find((x) => x.id === id);
+  if (!p) return;
+  showMessage("વેચનારનો સંપર્ક", "સંપર્ક નંબર: " + p.phone + " | સ્થાન: " + p.location);
+};
+
+window.buyerFind = () => {
+  const el = document.getElementById("buyerResults");
+  if (!el) return;
+  const q = (document.getElementById("buyerSearch")?.value || "").toLowerCase();
+  const list = products.filter((p) => p.name.toLowerCase().includes(q));
+  el.innerHTML = list.length
+    ? list.map(productCard).join("")
+    : "મળતી માહિતી ઉપલબ્ધ નથી.";
+};
+
+// ==========================================
+// 2. Firebase Mobile OTP, Firestore Profile & Logout
+// ==========================================
+let recaptchaVerifier = null;
 
 window.toggleAuthModal = (show) => {
-  document.getElementById('auth-modal').style.display = show ? 'block' : 'none';
+  const modal = document.getElementById("auth-modal");
+  if (modal) modal.style.display = show ? "flex" : "none";
 };
 
-// રિયલ ઓટીપી મોકલવાનું ફંક્શન
-window.sendRealOTP = () => {
-  const rawPhone = document.getElementById('phone-num').value.trim();
-  if (rawPhone.length !== 10) return alert("કૃપા કરીને સાચો ૧૦-અંકનો નંબર લખો!");
-  
-  const formattedPhone = `+91${rawPhone}`; // ભારતીય કન્ટ્રી કોડ (+91)
-  signInWithPhoneNumber(auth, formattedPhone, window.recaptchaVerifier)
-    .then((result) => {
-      window.confirmationResult = result;
-      document.getElementById('otp-section').style.display = 'block';
-      alert("તમારા મોબાઇલ પર OTP મોકલવામાં આવ્યો છે!");
-    }).catch(err => alert("SMS મોકલવામાં ભૂલ: " + err.message));
+function setupRecaptcha() {
+  if (!recaptchaVerifier) {
+    recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+      size: "invisible"
+    });
+  }
+  return recaptchaVerifier;
+}
+
+window.sendRealOTP = async () => {
+  const rawPhone = document.getElementById("phone-num").value.trim();
+  if (!/^[0-9]{10}$/.test(rawPhone)) {
+    return showMessage("ભૂલ", "કૃપા કરીને સાચો 10-અંકનો મોબાઇલ નંબર લખો!");
+  }
+
+  const formattedPhone = `+91${rawPhone}`;
+  try {
+    const appVerifier = setupRecaptcha();
+    const confirmationResult = await signInWithPhoneNumber(auth, formattedPhone, appVerifier);
+    window.confirmationResult = confirmationResult;
+    document.getElementById("otp-section").style.display = "block";
+    showMessage("OTP મોકલ્યો", "તમારા મોબાઇલ નંબર પર SMS OTP મોકલવામાં આવ્યો છે!");
+  } catch (err) {
+    showMessage("ભૂલ", "SMS મોકલવામાં ભૂલ: " + err.message);
+  }
 };
 
-// OTP ચકાસણી અને પ્રોફાઇલ સેટઅપ
-window.verifyOTPAndRegister = () => {
-  const code = document.getElementById('otp-code').value.trim();
-  const role = document.getElementById('user-role').value;
-  
-  window.confirmationResult.confirm(code).then(async (res) => {
+window.verifyOTPAndRegister = async () => {
+  const code = document.getElementById("otp-code").value.trim();
+  const role = document.getElementById("user-role").value;
+
+  if (!window.confirmationResult) {
+    return showMessage("ભૂલ", "પહેલાં OTP મેળવો બટન દબાવો.");
+  }
+  if (!/^[0-9]{6}$/.test(code)) {
+    return showMessage("ભૂલ", "કૃપા કરીને 6-અંકનો OTP દાખલ કરો.");
+  }
+
+  try {
+    const res = await window.confirmationResult.confirm(code);
     const user = res.user;
+
     // Firestore માં યુઝર પ્રોફાઇલ સેવ કરો
     await setDoc(doc(db, "users", user.uid), {
       phone: user.phoneNumber,
       role: role,
-      createdAt: new Date()
+      updatedAt: new Date().toISOString()
     }, { merge: true });
-    
+
     toggleAuthModal(false);
-    alert("રજીસ્ટ્રેશન સફળ રહ્યું!");
-  }).catch(() => alert("ખોટો OTP! ફરીથી પ્રયાસ કરો."));
+    document.getElementById("otp-section").style.display = "none";
+    document.getElementById("otp-code").value = "";
+    showMessage("સફળતા", "લોગિન અને પ્રોફાઇલ સેવ થઈ ગઈ છે!");
+  } catch (err) {
+    showMessage("ભૂલ", "ખોટો OTP! ફરીથી પ્રયાસ કરો.");
+  }
 };
 
-// યુઝર સ્ટેટ મોનિટરિંગ
 onAuthStateChanged(auth, async (user) => {
+  const loginBtn = document.getElementById("login-btn");
+  const profileContainer = document.getElementById("profile-container");
+  const userDisplay = document.getElementById("user-display");
+
   if (user) {
-    const userDoc = await getDoc(doc(db, "users", user.uid));
     let roleText = "યુઝર";
-    if (userDoc.exists()) {
-      roleText = userDoc.data().role === 'farmer' ? 'ખેડૂત' : 'ખરીદનાર';
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      if (userDoc.exists()) {
+        roleText = userDoc.data().role === "farmer" ? "ખેડૂત" : "ખરીદનાર";
+      }
+    } catch (e) {
+      console.error("Firestore read error:", e);
     }
-    document.getElementById('login-btn').style.display = 'none';
-    document.getElementById('profile-container').style.display = 'block';
-    document.getElementById('user-display').innerText = `${user.phoneNumber} (${roleText})`;
+
+    if (loginBtn) loginBtn.style.display = "none";
+    if (profileContainer) profileContainer.style.display = "flex";
+    if (userDisplay) userDisplay.innerText = `${user.phoneNumber} (${roleText})`;
   } else {
-    document.getElementById('login-btn').style.display = 'block';
-    document.getElementById('profile-container').style.display = 'none';
+    if (loginBtn) loginBtn.style.display = "block";
+    if (profileContainer) profileContainer.style.display = "none";
   }
 });
 
-// લોગઆઉટ
-window.logout = () => signOut(auth).then(() => alert("સફળતાપૂર્વક લોગઆઉટ થયા!"));
+window.logout = async () => {
+  try {
+    await signOut(auth);
+    showMessage("લોગઆઉટ", "તમે સુરક્ષિત રીતે લોગઆઉટ થયા છો.");
+  } catch (err) {
+    showMessage("ભૂલ", "લોગઆઉટ કરવામાં ભૂલ: " + err.message);
+  }
+};
+
+// ==========================================
+// 3. પેજ લોડ થતા શરૂ કરો
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("productForm");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const p = {
+        id: Date.now(),
+        name: document.getElementById("pname").value.trim(),
+        category: document.getElementById("pcategory").value,
+        price: Number(document.getElementById("pprice").value),
+        qty: document.getElementById("pqty").value.trim(),
+        location: document.getElementById("plocation").value.trim(),
+        phone: document.getElementById("pphone").value.trim(),
+        description: document.getElementById("pdescription").value.trim(),
+        ownerUid: auth.currentUser ? auth.currentUser.uid : null
+      };
+
+      products.push(p);
+      saveData();
+      this.reset();
+      showMessage("સફળતા", "તમારી જાહેરાત આ બ્રાઉઝરમાં ઉમેરાઈ ગઈ છે.");
+      openPage("myads");
+    });
+  }
+
+  renderHome();
+});
+
 
