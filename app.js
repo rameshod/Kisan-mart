@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -22,14 +21,16 @@ import {
   orderBy
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// તમારું Firebase Web App Config અહીં મૂકો (માત્ર જાહેર વિગતો)
+// તમારું Firebase Web App Config (જાહેર વિગતો)
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyB1nKBko4XsikdBzW5UbI3h0VCh1HB9Y5M",
+  authDomain: "kisan-mart-ac869.firebaseapp.com",
+  databaseURL: "https://kisan-mart-ac869-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "kisan-mart-ac869",
+  storageBucket: "kisan-mart-ac869.firebasestorage.app",
+  messagingSenderId: "48069243064",
+  appId: "1:48069243064:web:e6f50156618d4d5359444d",
+  measurementId: "G-NHTPNS2QG7"
 };
 
 const app = initializeApp(firebaseConfig);
