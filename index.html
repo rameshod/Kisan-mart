@@ -590,33 +590,60 @@ nav button.active{color:#08733d;font-weight:bold}
 
 <!-- FIREBASE GOOGLE & EMAIL LOGIN MODAL -->
 <div id="auth-modal">
- <div class="dialog">
-  <h2>કિસાન માર્ટ લોગિન</h2>
+  <div class="dialog">
+    <h2>કિસાન માર્ટ લૉગિન</h2>
 
-  <label>તમારી ભૂમિકા પસંદ કરો:</label>
-  <select id="user-role">
-   <option value="farmer">ખેડૂત (Farmer)</option>
-   <option value="buyer">ખરીદનાર (Buyer)</option>
-  </select>
+    <label>ખેડૂતનું નામ</label>
+    <input type="text" id="farmerName" placeholder="તમારું પૂરું નામ લખો">
 
-  <button class="light" onclick="loginWithGoogle()" style="width:100%; border:1px solid #08733d; font-weight:bold;">
-   G Google થી સીધું લોગિન કરો
-  </button>
+    <label>ગુજરાતનો જિલ્લો</label>
+    <select id="farmerDistrict">
+      <option value="">-- જિલ્લો પસંદ કરો --</option>
+      <option value="Ahmedabad">અમદાવાદ (Ahmedabad)</option>
+      <option value="Amreli">અમરેલી (Amreli)</option>
+      <option value="Anand">આણંદ (Anand)</option>
+      <option value="Aravalli">અરવલ્લી (Aravalli)</option>
+      <option value="Banaskantha">બનાસકાંઠા (Banaskantha)</option>
+      <option value="Bharuch">ભરૂચ (Bharuch)</option>
+      <option value="Bhavnagar">ભાવનગર (Bhavnagar)</option>
+      <option value="Botad">બોટાદ (Botad)</option>
+      <option value="Chhota Udepur">છોટા ઉદેપુર (Chhota Udepur)</option>
+      <option value="Dahod">દાહોદ (Dahod)</option>
+      <option value="Dang">ડાંગ (Dang)</option>
+      <option value="Devbhumi Dwarka">દેવભૂમિ દ્વારકા (Devbhumi Dwarka)</option>
+      <option value="Gandhinagar">ગાંધીનગર (Gandhinagar)</option>
+      <option value="Gir Somnath">ગીર સોમનાથ (Gir Somnath)</option>
+      <option value="Jamnagar">જામનગર (Jamnagar)</option>
+      <option value="Junagadh">જૂનાગઢ (Junagadh)</option>
+      <option value="Kheda">ખેડા (Kheda)</option>
+      <option value="Kutch">કચ્છ (Kutch)</option>
+      <option value="Mahisagar">મહીસાગર (Mahisagar)</option>
+      <option value="Mehsana">મહેસાણા (Mehsana)</option>
+      <option value="Morbi">મોરબી (Morbi)</option>
+      <option value="Narmada">નર્મદા (Narmada)</option>
+      <option value="Navsari">નવસારી (Navsari)</option>
+      <option value="Panchmahal">પંચમહાલ (Panchmahal)</option>
+      <option value="Patan">પાટણ (Patan)</option>
+      <option value="Porbandar">પોરબંદર (Porbandar)</option>
+      <option value="Rajkot">રાજકોટ (Rajkot)</option>
+      <option value="Sabarkantha">સાબરકાંઠા (Sabarkantha)</option>
+      <option value="Surat">સુરત (Surat)</option>
+      <option value="Surendranagar">સુરેન્દ્રનગર (Surendranagar)</option>
+      <option value="Tapi">તાપી (Tapi)</option>
+      <option value="Vadodara">વડોદરા (Vadodara)</option>
+      <option value="Valsad">વલસાડ (Valsad)</option>
+    </select>
 
-  <p style="text-align:center; margin:12px 0; color:#666; font-size:13px;">— અથવા Email થી —</p>
+    <button class="light" onclick="loginWithGoogle()" style="width:100%; border:1px solid #08733d; font-weight:bold; margin-top:12px;">
+      G Google થી સીધું લૉગિન કરો
+    </button>
 
-  <label>Email</label>
-  <input type="email" id="auth-email" placeholder="example@gmail.com">
-
-  <label>Password</label>
-  <input type="password" id="auth-password" placeholder="ઓછામાં ઓછા 6 અક્ષર">
-
-  <button class="green" onclick="loginWithEmail()" style="width:100%;">લોગિન કરો</button>
-  <button class="light" onclick="registerWithEmail()" style="width:100%;">નવું એકાઉન્ટ બનાવો (Register)</button>
-
-  <button class="light" onclick="toggleAuthModal(false)" style="width:100%;">બંધ કરો</button>
- </div>
+    <button class="light" onclick="toggleAuthModal(false)" style="width:100%; margin-top:8px;">
+      બંધ કરો
+    </button>
+  </div>
 </div>
+
 
 <!-- BOTTOM MENU -->
 <nav>
@@ -946,26 +973,40 @@ async function loadProducts() {
   buyerFind();
 }
 
-async function saveUserProfile(user, role) {
+async function saveUserProfile(user, farmerName, farmerDistrict) {
   await setDoc(doc(db, "users", user.uid), {
     email: user.email || "",
-    name: user.displayName || "",
-    role: role,
+    name: farmerName || user.displayName || "",
+    district: farmerDistrict || "",
     updatedAt: new Date().toISOString()
   }, { merge: true });
 }
 
 window.loginWithGoogle = async () => {
-  const role = document.getElementById("user-role").value;
+  const farmerName = document.getElementById("farmerName").value.trim();
+  const farmerDistrict = document.getElementById("farmerDistrict").value;
+
+  if (!farmerName) {
+    alert("કૃપા કરીને ખેડૂતનું નામ લખો.");
+    return;
+  }
+  if (!farmerDistrict) {
+    alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
+    return;
+  }
+
   try {
     const res = await signInWithPopup(auth, googleProvider);
-    await saveUserProfile(res.user, role);
+    await saveUserProfile(res.user, farmerName, farmerDistrict);
+    localStorage.setItem("kisanName", farmerName);
+    localStorage.setItem("kisanDistrict", farmerDistrict);
     toggleAuthModal(false);
-    showMessage("સફળતા", "Google થી સફળતાપૂર્વક લોગિન થઈ ગયું!");
   } catch (err) {
-    showMessage("ભૂલ", "Google લોગિનમાં ભૂલ: " + err.message);
+    alert("Login Error: " + err.message);
   }
 };
+
+    
 
 window.registerWithEmail = async () => {
   const email = document.getElementById("auth-email").value.trim();
