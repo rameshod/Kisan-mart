@@ -121,6 +121,50 @@ nav button.active{color:#08733d;font-weight:bold}
  color:#183c29;
 }
 .dialog button{margin-top:10px}
+.cat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.cat-card {
+  background: #ffffff;
+  color: #183c29;
+  border: 1px solid #d5e6dc;
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 2px 5px #0000000d;
+  transition: transform 0.1s;
+}
+.cat-card:active {
+  transform: scale(0.98);
+  background: #e4f1e8;
+}
+.cat-card .cat-icon {
+  font-size: 28px;
+  width: 36px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.cat-card .cat-label {
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+}
+.cat-card::after {
+  content: "›";
+  font-size: 22px;
+  color: #07552e;
+}
+
 </style>
 </head>
 
@@ -163,6 +207,59 @@ nav button.active{color:#08733d;font-weight:bold}
    <button class="light" onclick="openPage('help')">❓ સહાય</button>
   </div>
  </div>
+<div class="section">
+  <h3>📦 કેટેગરી મુજબ શોધો</h3>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="openCategory('all')">
+      <span class="cat-icon">📋</span>
+      <span class="cat-label">બધી જાહેરાતો</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('khetpedaso')">
+      <span class="cat-icon">🌾</span>
+      <span class="cat-label">ખેતપેદાશો</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('maldhor')">
+      <span class="cat-icon">🐄</span>
+      <span class="cat-label">માલઢોર / પશુ</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('tractor')">
+      <span class="cat-icon">🚜</span>
+      <span class="cat-label">ટ્રેક્ટર</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('thresher')">
+      <span class="cat-icon">⚙️</span>
+      <span class="cat-label">થ્રેશર / ઓપનર</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('ojar')">
+      <span class="cat-icon">🛠️</span>
+      <span class="cat-label">ખેતીના ઓજારો</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('twowheel')">
+      <span class="cat-icon">🏍️</span>
+      <span class="cat-label">ટુ-વ્હીલર</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('fourwheel')">
+      <span class="cat-icon">🚗</span>
+      <span class="cat-label">ફોર-વ્હીલર</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('motor')">
+      <span class="cat-icon">🔌</span>
+      <span class="cat-label">મોટર / કેબલ / બંબા</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('nursery')">
+      <span class="cat-icon">🌱</span>
+      <span class="cat-label">રોપા / નર્સરી</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('property')">
+      <span class="cat-icon">🏠</span>
+      <span class="cat-label">ઘર / બંગલો / પ્લોટ</span>
+    </div>
+    <div class="cat-card" onclick="openCategory('scrap')">
+      <span class="cat-icon">♻️</span>
+      <span class="cat-label">સ્ક્રેપ / ભંગાર</span>
+    </div>
+  </div>
+</div>
 
  <div class="section">
   <h3>🌿 બજારમાં ઉપલબ્ધ ઉત્પાદન</h3>
@@ -185,9 +282,19 @@ nav button.active{color:#08733d;font-weight:bold}
 
    <label>કેટેગરી</label>
    <select id="pcategory">
-    <option value="grains">અનાજ (Grains)</option>
-    <option value="vegetables">શાકભાજી (Vegetables)</option>
-   </select>
+  <option value="khetpedaso">🌾 ખેતપેદાશો (Khetpedaso)</option>
+  <option value="maldhor">🐄 માલઢોર / પશુ (Maldhor)</option>
+  <option value="tractor">🚜 ટ્રેક્ટર (Tractor)</option>
+  <option value="thresher">⚙️ થ્રેશર / ઓપનર (Thresher Opener)</option>
+  <option value="ojar">🛠️ ખેતીના ઓજારો (Kheti na Ojar)</option>
+  <option value="twowheel">🏍️ ટુ-વ્હીલર (Two Wheeler)</option>
+  <option value="fourwheel">🚗 ફોર-વ્હીલર (Four Wheeler)</option>
+  <option value="motor">🔌 મોટર / કેબલ / બંબા (Motor Cable Bamba)</option>
+  <option value="nursery">🌱 રોપા / નર્સરી (Ropa Nursery)</option>
+  <option value="property">🏠 ઘર / બંગલો / પ્લોટ (Property)</option>
+  <option value="scrap">♻️ સ્ક્રેપ / ભંગાર (Scrap Bhangar)</option>
+</select>
+
 
    <label>કિંમત (રૂપિયા)</label>
    <input id="pprice" type="number" min="1" placeholder="કિંમત લખો" required>
@@ -222,10 +329,20 @@ nav button.active{color:#08733d;font-weight:bold}
   <input id="searchProduct" placeholder="ઉત્પાદન શોધો..."
    oninput="renderProducts()">
   <select id="category-filter" onchange="renderProducts()">
-   <option value="all">બધા પાક (All)</option>
-   <option value="grains">અનાજ (Grains)</option>
-   <option value="vegetables">શાકભાજી (Vegetables)</option>
-  </select>
+  <option value="all">બધી કેટેગરી (All)</option>
+  <option value="khetpedaso">🌾 ખેતપેદાશો</option>
+  <option value="maldhor">🐄 માલઢોર / પશુ</option>
+  <option value="tractor">🚜 ટ્રેક્ટર</option>
+  <option value="thresher">⚙️ થ્રેશર / ઓપનર</option>
+  <option value="ojar">🛠️ ખેતીના ઓજારો</option>
+  <option value="twowheel">🏍️ ટુ-વ્હીલર</option>
+  <option value="fourwheel">🚗 ફોર-વ્હીલર</option>
+  <option value="motor">🔌 મોટર / કેબલ / બંબા</option>
+  <option value="nursery">🌱 રોપા / નર્સરી</option>
+  <option value="property">🏠 ઘર / બંગલો / પ્લોટ</option>
+  <option value="scrap">♻️ સ્ક્રેપ / ભંગાર</option>
+</select>
+
   <div id="marketProducts"></div>
  </div>
 </section>
@@ -385,6 +502,14 @@ function openPage(page) {
   if (page === "buyers") buyerFind();
 
   window.scrollTo(0, 0);
+}
+function openCategory(catValue) {
+  openPage("market");
+  var filter = document.getElementById("category-filter");
+  if (filter) {
+    filter.value = catValue;
+  }
+  renderProducts();
 }
 
 function showMessage(title, text) {
