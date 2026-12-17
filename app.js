@@ -1,8 +1,10 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -23,10 +25,10 @@ const firebaseConfig = {
   appId: "YOUR_APP_ID"
 };
 
-// Firebase શરૂ કરો
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
 
 // ==========================================
 // 1. જૂના Kisan Mart ઉત્પાદન અને બટન ફંક્શન્સ
@@ -168,7 +170,7 @@ window.toggleFavorite = (id) => {
 };
 
 window.deleteProduct = (id) => {
-  products = products.filter((x) => x.id !== id);
+  products = products.filter((x) => x !== id);
   favorites = favorites.filter((x) => x !== id);
   saveData();
   renderMyAds();
@@ -193,70 +195,67 @@ window.buyerFind = () => {
 };
 
 // ==========================================
-// 2. Firebase Mobile OTP, Firestore Profile & Logout
+// 2. Google Sign-In, Email/Password & Firestore Profile
 // ==========================================
-let recaptchaVerifier = null;
-
 window.toggleAuthModal = (show) => {
   const modal = document.getElementById("auth-modal");
   if (modal) modal.style.display = show ? "flex" : "none";
 };
 
-function setupRecaptcha() {
-  if (!recaptchaVerifier) {
-    recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
-      size: "invisible"
-    });
-  }
-  return recaptchaVerifier;
+async function saveUserProfile(user, role) {
+  await setDoc(doc(db, "users", user.uid), {
+    email: user.email || "",
+    name: user.displayName || "",
+    role: role,
+    updatedAt: new Date().toISOString()
+  }, { merge: true });
 }
 
-window.sendRealOTP = async () => {
-  const rawPhone = document.getElementById("phone-num").value.trim();
-  if (!/^[0-9]{10}$/.test(rawPhone)) {
-    return showMessage("ભૂલ", "કૃપા કરીને સાચો 10-અંકનો મોબાઇલ નંબર લખો!");
-  }
-
-  const formattedPhone = `+91${rawPhone}`;
+window.loginWithGoogle = async () => {
+  const role = document.getElementById("user-role").value;
   try {
-    const appVerifier = setupRecaptcha();
-    const confirmationResult = await signInWithPhoneNumber(auth, formattedPhone, appVerifier);
-    window.confirmationResult = confirmationResult;
-    document.getElementById("otp-section").style.display = "block";
-    showMessage("OTP મોકલ્યો", "તમારા મોબાઇલ નંબર પર SMS OTP મોકલવામાં આવ્યો છે!");
+    const res = await signInWithPopup(auth, googleProvider);
+    await saveUserProfile(res.user, role);
+    toggleAuthModal(false);
+    showMessage("સફળતા", "Google થી સફળતાપૂર્વક લોગિન થઈ ગયું!");
   } catch (err) {
-    showMessage("ભૂલ", "SMS મોકલવામાં ભૂલ: " + err.message);
+    showMessage("ભૂલ", "Google લોગિનમાં ભૂલ: " + err.message);
   }
 };
 
-window.verifyOTPAndRegister = async () => {
-  const code = document.getElementById("otp-code").value.trim();
+window.registerWithEmail = async () => {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
   const role = document.getElementById("user-role").value;
 
-  if (!window.confirmationResult) {
-    return showMessage("ભૂલ", "પહેલાં OTP મેળવો બટન દબાવો.");
-  }
-  if (!/^[0-9]{6}$/.test(code)) {
-    return showMessage("ભૂલ", "કૃપા કરીને 6-અંકનો OTP દાખલ કરો.");
+  if (!email || password.length < 6) {
+    return showMessage("ભૂલ", "સાચું Email અને ઓછામાં ઓછો 6 અક્ષરનો Password લખો.");
   }
 
   try {
-    const res = await window.confirmationResult.confirm(code);
-    const user = res.user;
-
-    // Firestore માં યુઝર પ્રોફાઇલ સેવ કરો
-    await setDoc(doc(db, "users", user.uid), {
-      phone: user.phoneNumber,
-      role: role,
-      updatedAt: new Date().toISOString()
-    }, { merge: true });
-
+    const res = await createUserWithEmailAndPassword(auth, email, password);
+    await saveUserProfile(res.user, role);
     toggleAuthModal(false);
-    document.getElementById("otp-section").style.display = "none";
-    document.getElementById("otp-code").value = "";
-    showMessage("સફળતા", "લોગિન અને પ્રોફાઇલ સેવ થઈ ગઈ છે!");
+    showMessage("સફળતા", "તમારું નવું એકાઉન્ટ બની ગયું છે!");
   } catch (err) {
-    showMessage("ભૂલ", "ખોટો OTP! ફરીથી પ્રયાસ કરો.");
+    showMessage("ભૂલ", "રજીસ્ટ્રેશનમાં ભૂલ: " + err.message);
+  }
+};
+
+window.loginWithEmail = async () => {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+
+  if (!email || !password) {
+    return showMessage("ભૂલ", "Email અને Password બંને લખો.");
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    toggleAuthModal(false);
+    showMessage("સફળતા", "સફળતાપૂર્વક લોગિન થઈ ગયું!");
+  } catch (err) {
+    showMessage("ભૂલ", "લોગિન ભૂલ: Email અથવા Password ખોટો છે.");
   }
 };
 
@@ -276,9 +275,10 @@ onAuthStateChanged(auth, async (user) => {
       console.error("Firestore read error:", e);
     }
 
+    const displayName = user.displayName || user.email || "યુઝર";
     if (loginBtn) loginBtn.style.display = "none";
     if (profileContainer) profileContainer.style.display = "flex";
-    if (userDisplay) userDisplay.innerText = `${user.phoneNumber} (${roleText})`;
+    if (userDisplay) userDisplay.innerText = `${displayName} (${roleText})`;
   } else {
     if (loginBtn) loginBtn.style.display = "block";
     if (profileContainer) profileContainer.style.display = "none";
@@ -324,5 +324,3 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderHome();
 });
-
-
