@@ -77,3 +77,13 @@ document.getElementById("modalClose")?.addEventListener("click", () => {
 console.log("Kisan Mart Button Functions Loaded!");
 
 });
+document.getElementById('category-filter').addEventListener('change', (e) => {
+  const selectedCategory = e.target.value;
+  if (selectedCategory === "all") {
+    renderProducts(allProducts); // બધી પ્રોડક્ટ્સ બતાવો
+  } else {
+    const filtered = allProducts.filter(p => p.category === selectedCategory);
+    renderProducts(filtered); // માત્ર સિલેક્ટ કરેલી કેટેગરી બતાવો
+  }
+});
+
