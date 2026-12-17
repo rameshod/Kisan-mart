@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -116,6 +117,11 @@ window.closeMessage = () => {
   document.getElementById("message").style.display = "none";
 };
 
+window.toggleAuthModal = (show) => {
+  const modal = document.getElementById("auth-modal");
+  if (modal) modal.style.display = show ? "flex" : "none";
+};
+
 function productCard(p) {
   const liked = favorites.includes(p.id);
   const safeId = escapeText(p.id);
@@ -232,11 +238,6 @@ window.buyerFind = () => {
 // ==========================================
 // 2. Google Sign-In, Email/Password & Firestore Profile
 // ==========================================
-window.toggleAuthModal = (show) => {
-  const modal = document.getElementById("auth-modal");
-  if (modal) modal.style.display = show ? "flex" : "none";
-};
-
 async function saveUserProfile(user, role) {
   await setDoc(doc(db, "users", user.uid), {
     email: user.email || "",
@@ -251,5 +252,123 @@ window.loginWithGoogle = async () => {
   try {
     const res = await signInWithPopup(auth, googleProvider);
     await saveUserProfile(res.user, role);
-    toggleAuthModal(
+    toggleAuthModal(false);
+    showMessage("સફળતા", "Google થી સફળતાપૂર્વક લોગિન થઈ ગયું!");
+  } catch (err) {
+    showMessage("ભૂલ", "Google લોગિનમાં ભૂલ: " + err.message);
+  }
+};
 
+window.registerWithEmail = async () => {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const role = document.getElementById("user-role").value;
+
+  if (!email || password.length < 6) {
+    return showMessage("ભૂલ", "સાચું Email અને ઓછામાં ઓછો 6 અક્ષરનો Password લખો.");
+  }
+
+  try {
+    const res = await createUserWithEmailAndPassword(auth, email, password);
+    await saveUserProfile(res.user, role);
+    toggleAuthModal(false);
+    showMessage("સફળતા", "તમારું નવું એકાઉન્ટ બની ગયું છે!");
+  } catch (err) {
+    showMessage("ભૂલ", "રજીસ્ટ્રેશનમાં ભૂલ: " + err.message);
+  }
+};
+
+window.loginWithEmail = async () => {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+
+  if (!email || !password) {
+    return showMessage("ભૂલ", "Email અને Password બંને લખો.");
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    toggleAuthModal(false);
+    showMessage("સફળતા", "સફળતાપૂર્વક લોગિન થઈ ગયું!");
+  } catch (err) {
+    showMessage("ભૂલ", "લોગિન ભૂલ: Email અથવા Password ખોટો છે.");
+  }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  const loginBtn = document.getElementById("login-btn");
+  const profileContainer = document.getElementById("profile-container");
+  const userDisplay = document.getElementById("user-display");
+
+  if (user) {
+    let roleText = "યુઝર";
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      if (userDoc.exists()) {
+        roleText = userDoc.data().role === "farmer" ? "ખેડૂત" : "ખરીદનાર";
+      }
+    } catch (e) {
+      console.error("Firestore read error:", e);
+    }
+
+    const displayName = user.displayName || user.email || "યુઝર";
+    if (loginBtn) loginBtn.style.display = "none";
+    if (profileContainer) profileContainer.style.display = "flex";
+    if (userDisplay) userDisplay.innerText = `${displayName} (${roleText})`;
+  } else {
+    if (loginBtn) loginBtn.style.display = "block";
+    if (profileContainer) profileContainer.style.display = "none";
+  }
+
+  renderMyAds();
+});
+
+window.logout = async () => {
+  try {
+    await signOut(auth);
+    showMessage("લોગઆઉટ", "તમે સુરક્ષિત રીતે લોગઆઉટ થયા છો.");
+  } catch (err) {
+    showMessage("ભૂલ", "લોગઆઉટ કરવામાં ભૂલ: " + err.message);
+  }
+};
+
+// ==========================================
+// 3. પેજ લોડ થતા શરૂ કરો
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("productForm");
+  if (form) {
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      if (!auth.currentUser) {
+        toggleAuthModal(true);
+        return showMessage("લોગિન જરૂરી", "જાહેરાત મૂકવા માટે પહેલાં લોગિન કરો.");
+      }
+
+      const p = {
+        name: document.getElementById("pname").value.trim(),
+        category: document.getElementById("pcategory").value,
+        price: Number(document.getElementById("pprice").value),
+        qty: document.getElementById("pqty").value.trim(),
+        location: document.getElementById("plocation").value.trim(),
+        phone: document.getElementById("pphone").value.trim(),
+        description: document.getElementById("pdescription").value.trim(),
+        ownerUid: auth.currentUser.uid,
+        createdAt: Date.now()
+      };
+
+      try {
+        await addDoc(collection(db, "products"), p);
+        this.reset();
+        await loadProducts();
+        showMessage("સફળતા", "તમારી જાહેરાત બધાના ફોનમાં દેખાય તે રીતે સેવ થઈ ગઈ છે!");
+        openPage("myads");
+      } catch (err) {
+        showMessage("ભૂલ", "જાહેરાત સેવ કરવામાં ભૂલ: " + err.message);
+      }
+    });
+  }
+
+  loadProducts();
+});
