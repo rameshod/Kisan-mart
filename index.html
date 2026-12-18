@@ -830,7 +830,19 @@ function escapeText(value) {
   });
 }
 
-function openPage(page) {
+var pageHistory = ["home"];
+
+function goBackPage() {
+  if (pageHistory.length > 1) {
+    pageHistory.pop();
+    var prevPage = pageHistory[pageHistory.length - 1];
+    openPage(prevPage);
+  } else {
+    openPage("home");
+  }
+}
+
+ function openPage(page) {
   document.querySelectorAll("main section").forEach(function(s) {
     s.classList.add("hidden");
   });
@@ -851,6 +863,19 @@ function openPage(page) {
   if (page === "market") renderProducts();
   if (page === "home") renderHome();
   if (page === "buyers") buyerFind();
+
+    var backBtn = document.getElementById("floatingBackBtn");
+  if (backBtn) {
+    if (page === "home") {
+      pageHistory = ["home"];
+      backBtn.style.display = "none";
+    } else {
+      if (pageHistory[pageHistory.length - 1] !== page) {
+        pageHistory.push(page);
+      }
+      backBtn.style.display = "flex";
+    }
+  }
 
   window.scrollTo(0, 0);
 }
@@ -1299,15 +1324,23 @@ onAuthStateChanged(auth, async (user) => {
 
   if (user) {
     let roleText = "યુઝર";
-    try {
-      const userDoc = await getDoc(doc(db, "users", user.uid));
-      if (userDoc.exists()) {
-        roleText = userDoc.data().role === "farmer" ? "ખેડૂત" : "ખરીદનાર";
-      }
-    } catch (e) {}
-    if (loginBtn) loginBtn.style.display = "none";
-    if (profileContainer) profileContainer.style.display = "flex";
-    if (userDisplay) userDisplay.innerText = `${user.displayName || user.email} (${roleText})`;
+            let fullName = user.displayName || "";
+        try {
+          const userDoc = await getDoc(doc(db, "users", user.uid));
+          if (userDoc.exists()) {
+            const uData = userDoc.data();
+            if (uData.name) fullName = uData.name;
+            else if (uData.fullName) fullName = uData.fullName;
+            roleText = uData.role === "farmer" ? "ખેડૂત" : "ખરીદદાર";
+          }
+        } catch (e) {}
+        if (!fullName) {
+          fullName = (user.email || "").split("@")[0];
+        }
+        if (loginBtn) loginBtn.style.display = "none";
+        if (profileContainer) profileContainer.style.display = "flex";
+        if (userDisplay) userDisplay.innerText = fullName;
+
   } else {
     if (loginBtn) loginBtn.style.display = "block";
     if (profileContainer) profileContainer.style.display = "none";
@@ -1375,6 +1408,27 @@ document.getElementById("productForm").addEventListener("submit", async function
 
 loadProducts();
 </script>
+
+<!-- Floating Back Button (Corner ma) -->
+<button id="floatingBackBtn" onclick="goBackPage()" style="
+  display: none;
+  position: fixed;
+  bottom: 78px;
+  left: 14px;
+  z-index: 999;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #15803d;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+">←</button>
 
 </body>
 </html>
