@@ -271,7 +271,41 @@ nav button span{display:block;font-size:22px}
   padding: 10px;
 }
 .photo-viewer.open { display: flex; }
-.photo-viewer img {
+/* શહેરી બજાર બેનર અને લિસ્ટ */
+.shaheri-banner {
+  background: linear-gradient(135deg, #07552e, #15803d);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+.shaheri-banner h3 { margin: 0; font-size: 17px; color: #fff; }
+.shaheri-banner p { margin: 4px 0 0; font-size: 12px; color: #dcfce7; }
+.shaheri-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e0e9df;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+}
+body.dark-mode .shaheri-list-item {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+ .photo-viewer img {
   max-width: 100%;
   max-height: 92%;
   border-radius: 8px;
@@ -481,6 +515,14 @@ body.dark-mode #weather-details {
 </div>
 
 </div>
+<!-- શહેરી બજાર બેનર -->
+<div class="shaheri-banner" onclick="openPage('shaheri')">
+  <div>
+    <h3>🏪 શહેરી બજાર <span style="background:#facc15; color:#000; font-size:10px; padding:2px 6px; border-radius:8px; margin-left:4px;">નવું</span></h3>
+    <p>શહેરમાં મોબાઈલ, ફર્નિચર, ઈલેક્ટ્રિક વગેરે લે-વેચ</p>
+  </div>
+  <span style="background:#fff; color:#07552e; padding:7px 12px; border-radius:8px; font-weight:bold; font-size:13px;">જુઓ ➔</span>
+</div>
 
 <!-- લાઇવ યાર્ડ ભાવ કાર્ડ -->
 <div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px;">
@@ -560,7 +602,17 @@ body.dark-mode #weather-details {
   <option value="motor">🔌 મોટર પંપ બંબા</option>
   <option value="scrap">♻️ ભંગાર સ્ક્રેપ</option>
   <option value="anyvastu">📦 અન્ય વસ્તુ</option>
-</select>
+  <option value="sb_mobile">📱 શહેરી: મોબાઈલ</option>
+  <option value="sb_electric">🔌 શહેરી: ઈલેક્ટ્રિક સામાન</option>
+  <option value="sb_furniture">🛋️ શહેરી: ફર્નિચર</option>
+  <option value="sb_gharvakhri">🏠 શહેરી: ઘરવખરી</option>
+  <option value="sb_office">💻 શહેરી: ઓફિસ સામાન</option>
+  <option value="sb_kapda">👕 શહેરી: કપડાં</option>
+  <option value="sb_fashion">👜 શહેરી: ફેશન</option>
+  <option value="sb_toys_books">🧸 શહેરી: રમકડાં અને પુસ્તકો</option>
+  <option value="sb_anya">📦 શહેરી: અન્ય</option>
+
+   </select>
 
 
    <label>કિંમત (રૂપિયા)</label>
@@ -587,6 +639,25 @@ body.dark-mode #weather-details {
    <button class="green" type="submit">જાહેરાત ઉમેરો</button>
   </form>
  </div>
+</section>
+<!-- SHAHERI BAJAR -->
+<section id="shaheri" class="hidden">
+  <div class="section">
+    <h2 style="margin-top:0;">🏪 શહેરી બજાર</h2>
+    <input placeholder="શહેરી બજારમાં શોધો..." oninput="document.getElementById('searchProduct').value=this.value; openCategory('all');">
+    
+    <div class="shaheri-list-item" onclick="openCategory('sb_mobile')"><span>📱 મોબાઈલ</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_electric')"><span>🔌 ઈલેક્ટ્રિક સામાન</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_furniture')"><span>🛋️ ફર્નિચર</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_gharvakhri')"><span>🏠 ઘરવખરી</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_office')"><span>💻 ઓફિસ સામાન</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_kapda')"><span>👕 કપડાં</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_fashion')"><span>👜 ફેશન</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_toys_books')"><span>🧸 રમકડાં અને પુસ્તકો</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_anya')"><span>📦 અન્ય</span><span>›</span></div>
+
+    <button class="green" style="width:100%; margin-top:10px;" onclick="openPage('sell')">+ તમારો માલ વેચો (જાહેરાત મૂકો)</button>
+  </div>
 </section>
 
 <!-- MARKET -->
@@ -615,7 +686,17 @@ body.dark-mode #weather-details {
   <option value="jcb">🏗️ JCB ક્રેન હિટાચી</option>
   <option value="motor">🔌 મોટર પંપ બંબા</option>
   <option value="scrap">♻️ ભંગાર સ્ક્રેપ</option>
-  <option value="anyvastu">📦 અન્ય વસ્તુ</option>
+   <option value="sb_mobile">📱 શહેરી: મોબાઈલ</option>
+  <option value="sb_electric">🔌 શહેરી: ઈલેક્ટ્રિક સામાન</option>
+  <option value="sb_furniture">🛋️ શહેરી: ફર્નિચર</option>
+  <option value="sb_gharvakhri">🏠 શહેરી: ઘરવખરી</option>
+  <option value="sb_office">💻 શહેરી: ઓફિસ સામાન</option>
+  <option value="sb_kapda">👕 શહેરી: કપડાં</option>
+  <option value="sb_fashion">👜 શહેરી: ફેશન</option>
+  <option value="sb_toys_books">🧸 શહેરી: રમકડાં અને પુસ્તકો</option>
+  <option value="sb_anya">📦 શહેરી: અન્ય</option>
+
+   <option value="anyvastu">📦 અન્ય વસ્તુ</option>
 </select>
 
 
@@ -1231,6 +1312,31 @@ function loadMandiPrices(selectedDistrict) {
     });
 }
 
+var cropGujaratiMap = {
+  "Wheat": "ઘઉં",
+  "Corriander seed": "ધાણા",
+  "Coriander(Leaves)": "લીલા ધાણા",
+  "Coriander": "ધાણા",
+  "Beans": "વાલ / બીન્સ",
+  "Kulthi(Horse Gram)": "કળથી",
+  "Ground Nut Seed": "મગફળી / શીંગદાણા",
+  "Groundnut": "મગફળી",
+  "Cotton": "કપાસ",
+  "Cumin": "જીરું",
+  "Castor Seed": "એરંડા",
+  "Castor": "એરંડા",
+  "Bajra": "બાજરી",
+  "Sesame": "તલ",
+  "Bengal Gram(Gram)(Whole)": "ચણા",
+  "Gram": "ચણા",
+  "Onion": "ડુંગળી",
+  "Garlic": "લસણ",
+  "Potato": "બટાકા",
+  "Tomato": "ટામેટા",
+  "Soyabean": "સોયાબીન",
+  "Mustard": "રાયડો"
+};
+
 function renderMandiList(records, listEl, district) {
   if (!records || records.length === 0) {
     listEl.innerHTML = "આજે <b>" + district + "</b> ના કોઈ યાર્ડ ભાવ અપડેટ થયા નથી. ઉપરથી બીજો જિલ્લો પસંદ કરી જુઓ.";
@@ -1240,13 +1346,15 @@ function renderMandiList(records, listEl, district) {
   var html = "";
   for (var i = 0; i < records.length; i++) {
     var r = records[i];
-    html += '<div style="display:flex; justify-content:space-between; border-bottom:1px solid #e0e0e0; padding:6px 0;">' +
-              '<div><b>' + r.commodity + '</b> <span style="opacity:0.75; font-size:12px;">(' + r.market + ')</span></div>' +
-              '<div style="text-align:right; color:#2e7d32; font-weight:bold;">₹' + r.min_price + ' – ₹' + r.max_price + '</div>' +
+    var gujName = cropGujaratiMap[r.commodity] || r.commodity;
+    html += '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e0e0e0; padding:6px 8px 6px 0; gap:8px;">' +
+              '<div><b>' + gujName + '</b> <span style="opacity:0.75; font-size:12px;">(' + r.market + ')</span></div>' +
+              '<div style="text-align:right; color:#4ade80; font-weight:bold; white-space:nowrap; font-size:13px;">₹' + r.min_price + ' – ₹' + r.max_price + '</div>' +
             '</div>';
   }
   listEl.innerHTML = html;
 }
+
 
 // પેજ ખૂલે ત્યારે ઓટોમેટિક યાર્ડ ભાવ લોડ કરો
 loadMandiPrices();
