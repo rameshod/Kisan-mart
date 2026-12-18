@@ -888,6 +888,30 @@ function isAdminUser() {
   return ADMIN_EMAILS.indexOf(currentUser.email.toLowerCase()) !== -1;
 }
 
+function shareAd(id) {
+  var p = products.find(function(x) { return String(x.id) === String(id); });
+  if (!p) return;
+
+  var shareText = "🌾 Kisan Mart par aa jaherat juo:\n" +
+    (p.name || "") + " - ₹" + Number(p.price || 0).toLocaleString("en-IN") + "\n" +
+    "📍 " + (p.location || "") + "\n" +
+    "👉 " + window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: p.name || "Kisan Mart",
+      text: shareText,
+      url: window.location.href
+    }).catch(function() {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(shareText).then(function() {
+      showMessage("શેર કરો", "જાહેરાતની માહિતી અને લિંક કોપી થઈ ગઈ છે! હવે WhatsApp, Facebook કે Instagram માં પેસ્ટ કરો.");
+    });
+  } else {
+    showMessage("શેર કરો", shareText);
+  }
+}
+
  function productCard(p) {
   var liked = favorites.includes(p.id);
   var safeId = escapeText(p.id);
@@ -903,7 +927,9 @@ function isAdminUser() {
     ? '<a href="https://wa.me/' + waNumber + '?text=' + waText + '" target="_blank" style="display:inline-block; margin-top:6px; padding:10px 14px; background:#25D366; color:#fff; border-radius:8px; text-decoration:none; font-weight:bold;">💬 WhatsApp કરો</a>'
     : "";
 
-    var adminBtn = isAdminUser()
+     var shareBtn = '<button class="light" onclick="event.stopPropagation(); shareAd(\'' + safeId + '\')" style="background:#0284c7; color:#ffffff; margin-top:8px; width:100%;">📤 શેર કરો (WhatsApp / FB / Insta)</button>';
+ 
+  var adminBtn = isAdminUser()
     ? '<button class="light" onclick="event.stopPropagation(); deleteProduct(\'' + safeId + '\')" style="background:#dc2626; color:#ffffff; margin-top:8px; width:100%;">🗑️ ડિલીટ કરો (Admin)</button>'
     : '';
 
@@ -917,7 +943,9 @@ function isAdminUser() {
           '<button class="light" onclick="event.stopPropagation(); toggleFavorite(\'' + safeId + '\')">' +
       (liked ? '❤️ મનપસંદથી દૂર કરો' : '🤍 મનપસંદ') + '</button>' +
       '<button class="green" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')">સંપર્ક કરો</button>' +
-          adminBtn +
+              shareBtn +
+
+   adminBtn +
 
    waBtn +
     '</div>';
