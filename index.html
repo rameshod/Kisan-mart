@@ -1038,16 +1038,48 @@ function renderHome() {
     : "હજુ કોઈ ઉત્પાદન ઉપલબ્ધ નથી.";
 }
 
-function renderProducts() {
+var marketLimit = 12;
+var lastMarketQuery = "";
+var lastMarketCat = "all";
+
+function renderProducts(resetLimit) {
   var el = document.getElementById("marketProducts");
   if (!el) return;
   var q = (document.getElementById("searchProduct").value || "").toLowerCase();
   var cat = document.getElementById("category-filter").value || "all";
+
+  if (resetLimit !== false && (q !== lastMarketQuery || cat !== lastMarketCat)) {
+    marketLimit = 12;
+    lastMarketQuery = q;
+    lastMarketCat = cat;
+  }
+
   var list = products.filter(function(p) {
     return (p.name || "").toLowerCase().includes(q) && (cat === "all" || p.category === cat);
   });
-  el.innerHTML = list.length ? list.map(productCard).join("") : "કોઈ ઉત્પાદન મળ્યું નથી.";
+
+  if (!list.length) {
+    el.innerHTML = "કોઈ ઉમેરા મળ્યું નથી.";
+    return;
+  }
+
+  var visibleList = list.slice(0, marketLimit);
+  var html = visibleList.map(productCard).join("");
+  if (list.length > marketLimit) {
+    html += '<div style="text-align:center; padding:12px; color:#64748b;">વધુ જાહેરાતો લોડ થઈ રહી છે...</div>';
+  }
+  el.innerHTML = html;
 }
+
+window.addEventListener("scroll", function() {
+  var marketSec = document.getElementById("market");
+  if (!marketSec || marketSec.classList.contains("hidden")) return;
+  if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 300)) {
+    marketLimit += 12;
+    renderProducts(false);
+  }
+});
+
 
 function renderFavorites() {
   var el = document.getElementById("favoriteProducts");
@@ -1406,11 +1438,13 @@ function compressImage(file) {
       img.onload = () => {
         const canvas = document.createElement("canvas");
         const maxWidth = 600;
+
         const scale = Math.min(1, maxWidth / img.width);
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.6));
+        resolve(canvas.toDataURL("image/jpeg", 0.5));
+
       };
       img.src = e.target.result;
     };
