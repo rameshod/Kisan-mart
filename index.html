@@ -711,9 +711,10 @@ nav button span{display:block;font-size:22px}
  <button id="navAds" onclick="openPage('myads')">
   <span>▤</span>મારી જાહેરાત
  </button>
- <button id="navHelp" onclick="openPage('help')">
-  <span>☷</span>સહાય
- </button>
+   <button id="navSearch" onclick="openSearch()">
+    <span>🔍</span>શોધો
+  </button>
+
 </nav>
 <!-- Ad Detail Modal -->
 <div id="detail-modal" class="detail-modal">
@@ -761,7 +762,18 @@ function toggleDrawer(show) {
   } else {
     if (d) d.classList.remove("open");
     if (o) o.classList.remove("open");
-  }
+   }
+}
+
+function openSearch() {
+  openPage('market');
+  setTimeout(function() {
+    var s = document.getElementById("searchProduct");
+    if (s) {
+      s.focus();
+      s.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, 100);
 }
 
 function openAdDetail(id) {
