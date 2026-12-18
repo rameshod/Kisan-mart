@@ -289,6 +289,42 @@ nav button span{display:block;font-size:22px}
   font-weight: bold;
   padding: 0;
 }
+/* Dark Mode Styles */
+body.dark-mode {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+body.dark-mode .section,
+body.dark-mode .card,
+body.dark-mode .cat-card,
+body.dark-mode .product,
+body.dark-mode .dialog,
+body.dark-mode .side-drawer,
+body.dark-mode .detail-modal {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .cat-label,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label {
+  color: #f1f5f9;
+}
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #475569 !important;
+}
+body.dark-mode .side-drawer button {
+  background: #334155 !important;
+  color: #f1f5f9 !important;
+}
 
 </style>
 </head>
@@ -323,6 +359,7 @@ nav button span{display:block;font-size:22px}
       </div>
     </div>
   </div>
+<button id="themeToggleBtn" onclick="toggleTheme()" style="background:#15803d; color:#ffffff; font-weight:bold;">🌙 Dark Mode</button>
 
  <button onclick="openPage('sell'); toggleDrawer(false)">🌾 ઉત્પાદન મૂકો</button>
   <button onclick="openPage('buyers'); toggleDrawer(false)">🔍 ખરીદદાર શોધો</button>
@@ -1409,7 +1446,23 @@ document.getElementById("productForm").addEventListener("submit", async function
   }
 });
 
-loadProducts();
+window.toggleTheme = function () {
+  document.body.classList.toggle("dark-mode");
+  var isDark = document.body.classList.contains("dark-mode");
+  localStorage.setItem("kisanTheme", isDark ? "dark" : "light");
+  var btn = document.getElementById("themeToggleBtn");
+  if (btn) btn.textContent = isDark ? "☀️ White Mode" : "🌙 Dark Mode";
+};
+
+(function () {
+  if (localStorage.getItem("kisanTheme") === "dark") {
+    document.body.classList.add("dark-mode");
+    var btn = document.getElementById("themeToggleBtn");
+    if (btn) btn.textContent = "☀️ White Mode";
+  }
+})();
+
+ loadProducts();
 </script>
 
 <!-- Floating Back Button (Corner ma) -->
