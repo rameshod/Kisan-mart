@@ -421,6 +421,43 @@ nav button.active{color:#08733d;font-weight:bold}
 
 </div>
 
+<!-- લાઇવ યાર્ડ ભાવ કાર્ડ -->
+<div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px;">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+    <b style="font-size:15px;">📢 આજના યાર્ડ ભાવ (₹/ક્વિન્ટલ)</b>
+    <select id="mandi-district" onchange="loadMandiPrices(this.value)" style="padding:4px 8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
+      <option value="Rajkot">રાજકોટ</option>
+      <option value="Ahmedabad">અમદાવાદ</option>
+      <option value="Amreli">અમરેલી</option>
+      <option value="Anand">આણંદ</option>
+      <option value="Banaskantha">બનાસકાંઠા</option>
+      <option value="Bharuch">ભરૂચ</option>
+      <option value="Bhavnagar">ભાવનગર</option>
+      <option value="Botad">બોટાદ</option>
+      <option value="Dahod">દાહોદ</option>
+      <option value="Gandhinagar">ગાંધીનગર</option>
+      <option value="Gir Somnath">ગીર સોમનાથ</option>
+      <option value="Jamnagar">જામનગર</option>
+      <option value="Junagadh">જૂનાગઢ</option>
+      <option value="Kheda">ખેડા</option>
+      <option value="Kutch">કચ્છ</option>
+      <option value="Mehsana">મહેસાણા</option>
+      <option value="Morbi">મોરબી</option>
+      <option value="Navsari">નવસારી</option>
+      <option value="Panchmahal">પંચમહાલ</option>
+      <option value="Patan">પાટણ</option>
+      <option value="Porbandar">પોરબંદર</option>
+      <option value="Sabarkantha">સાબરકાંઠા</option>
+      <option value="Surat">સુરત</option>
+      <option value="Surendranagar">સુરેન્દ્રનગર</option>
+      <option value="Vadodara">વડોદરા</option>
+      <option value="Valsad">વલસાડ</option>
+    </select>
+  </div>
+  <div id="mandi-list" style="max-height:190px; overflow-y:auto; font-size:13px; line-height:1.6;">
+    ભાવ લોડ થઈ રહ્યા છે...
+  </div>
+</div>
 
 
 <div class="notice" id="weather-card" style="display:flex; align-items:center; gap:14px; padding:14px;">
@@ -975,6 +1012,68 @@ function loadWeather() {
 // પેજ ખૂલે ત્યારે તરત હવામાન લોડ કરો અને દર 15 મિનિટે ઓટો-અપડેટ કરો
 loadWeather();
 setInterval(loadWeather, 15 * 60 * 1000);
+// લાઇવ માર્કેટિંગ યાર્ડ ભાવ (Agmarknet / data.gov.in)
+var MANDI_API_KEY = "579b464db66ec23bdd0000013d6a0a2c6cae4a227bc14f6111e4ccde";
+var MANDI_RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070";
+
+function loadMandiPrices(selectedDistrict) {
+  var listEl = document.getElementById("mandi-list");
+  var selectEl = document.getElementById("mandi-district");
+  if (!listEl) return;
+
+  var district = selectedDistrict || localStorage.getItem("kisanDistrict") || "Rajkot";
+  if (selectEl) selectEl.value = district;
+
+  var today = new Date().toISOString().slice(0, 10);
+  var cacheKey = "mandiCache_" + district + "_" + today;
+  var cached = localStorage.getItem(cacheKey);
+
+  if (cached) {
+    renderMandiList(JSON.parse(cached), listEl, district);
+    return;
+  }
+
+  listEl.innerHTML = "⏳ " + district + " ના આજના ભાવ લોડ થાય છે...";
+
+  var url = "https://api.data.gov.in/resource/" + MANDI_RESOURCE_ID +
+            "?api-key=" + MANDI_API_KEY +
+            "&format=json&limit=50" +
+            "&filters[state]=Gujarat" +
+            "&filters[district]=" + encodeURIComponent(district);
+
+  fetch(url)
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      var records = data.records || [];
+      if (records.length > 0) {
+        localStorage.setItem(cacheKey, JSON.stringify(records));
+      }
+      renderMandiList(records, listEl, district);
+    })
+    .catch(function() {
+      listEl.innerHTML = "⚠️ અત્યારે ભાવ ઉપલબ્ધ નથી. થોડી વાર પછી પ્રયત્ન કરો.";
+    });
+}
+
+function renderMandiList(records, listEl, district) {
+  if (!records || records.length === 0) {
+    listEl.innerHTML = "આજે <b>" + district + "</b> ના કોઈ યાર્ડ ભાવ અપડેટ થયા નથી. ઉપરથી બીજો જિલ્લો પસંદ કરી જુઓ.";
+    return;
+  }
+
+  var html = "";
+  for (var i = 0; i < records.length; i++) {
+    var r = records[i];
+    html += '<div style="display:flex; justify-content:space-between; border-bottom:1px solid #e0e0e0; padding:6px 0;">' +
+              '<div><b>' + r.commodity + '</b> <span style="opacity:0.75; font-size:12px;">(' + r.market + ')</span></div>' +
+              '<div style="text-align:right; color:#2e7d32; font-weight:bold;">₹' + r.min_price + ' – ₹' + r.max_price + '</div>' +
+            '</div>';
+  }
+  listEl.innerHTML = html;
+}
+
+// પેજ ખૂલે ત્યારે ઓટોમેટિક યાર્ડ ભાવ લોડ કરો
+loadMandiPrices();
 
 </script>
 
