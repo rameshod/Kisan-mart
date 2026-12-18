@@ -784,7 +784,8 @@ function openAdDetail(id) {
   document.getElementById("det-loc").textContent = "📍 " + (p.location || "");
   document.getElementById("det-price").textContent = "₹ " + Number(p.price || 0).toLocaleString("en-IN");
   document.getElementById("det-qty").textContent = "જથ્થો: " + (p.qty || "-");
-  document.getElementById("det-owner").textContent = "👤 " + (p.ownerName || "ખેડૂત મિત્ર");
+ document.getElementById("det-owner").textContent = "👤 " + (p.sellerName || p.ownerName || "ખેડૂત મિત્ર");
+
 
   var cleanPhone = String(p.phone || "").replace(/\D/g, "");
   var waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
@@ -1390,7 +1391,9 @@ document.getElementById("productForm").addEventListener("submit", async function
     description: document.getElementById("pdescription").value.trim(),
     image: imageData,
     ownerUid: auth.currentUser.uid,
-    createdAt: Date.now()
+         sellerName: auth.currentUser.displayName || (auth.currentUser.email || "").split("@")[0],
+
+   createdAt: Date.now()
   };
 
 
