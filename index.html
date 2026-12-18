@@ -84,7 +84,8 @@ nav{
  bottom:0;
  left:0;
  right:0;
- background:white;
+ background:#0d5c2f;
+
  box-shadow:0 -2px 10px #0002;
  display:flex;
  justify-content:space-around;
@@ -92,13 +93,15 @@ nav{
  z-index:10;
 }
 nav button{
- background:transparent;
- color:#315b40;
+ color:#e2f5ea;
+
+ 
  padding:8px 5px;
  font-size:12px;
-}
+nav button.active{color:#ffffff;font-weight:bold}
+
 nav button span{display:block;font-size:22px}
-nav button.active{color:#08733d;font-weight:bold}
+
 .hidden{display:none!important}
 .notice{background:#edf5e9;padding:14px;border-radius:12px}
 #message, #auth-modal{
@@ -300,20 +303,27 @@ nav button.active{color:#08733d;font-weight:bold}
     </div>
   </div>
 
- <div class="header-actions" id="auth-header">
-  <button id="login-btn" class="light" onclick="toggleAuthModal(true)">લોગિન / રજીસ્ટ્રેશન</button>
-  <div id="profile-container" style="display:none; align-items:center; gap:8px;">
-   <span id="user-display" style="font-weight:bold; font-size:13px;"></span>
-   <button class="light" style="padding:8px 12px; font-size:13px;" onclick="logout()">લોગઆઉટ</button>
-     </div>
-    <button class="light" onclick="showMessage('Kisan Mart','તમારું સ્વાગત છે!')">🔔</button>
-  </div>
+     
+  
+
+
 </header>
 
 <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
 <div id="side-drawer" class="side-drawer">
   <h3 style="margin:0 0 8px 0;">☰ મેનુ</h3>
-  <button onclick="openPage('sell'); toggleDrawer(false)">🌾 ઉત્પાદન મૂકો</button>
+   <div id="auth-header" style="display:flex; flex-direction:column; gap:8px; padding:10px; background:#f2f8f4; border-radius:10px; margin-bottom:10px; border:1px solid #cce3d4;">
+    <button id="login-btn" class="light" onclick="toggleAuthModal(true); toggleDrawer(false);" style="width:100%; background:#0d5c2f; color:#fff;">લૉગિન / રજિસ્ટ્રેશન</button>
+    <div id="profile-container" style="display:none; flex-direction:column; gap:8px;">
+      <span id="user-display" style="font-weight:bold; font-size:14px; color:#183c29;"></span>
+      <div style="display:flex; gap:8px;">
+        <button class="light" style="flex:1; padding:8px; font-size:13px; background:#fee2e2; color:#991b1b;" onclick="logout()">લોગઆઉટ</button>
+        <button class="light" style="padding:8px 12px;" onclick="showMessage('Kisan Mart','તમારા બધા મેસેજ અહીં દેખાશે!'); toggleDrawer(false);">🔔</button>
+      </div>
+    </div>
+  </div>
+
+ <button onclick="openPage('sell'); toggleDrawer(false)">🌾 ઉત્પાદન મૂકો</button>
   <button onclick="openPage('buyers'); toggleDrawer(false)">🔍 ખરીદદાર શોધો</button>
   <button onclick="openPage('favorites'); toggleDrawer(false)">❤️ મનપસંદ</button>
   <button onclick="openPage('myads'); toggleDrawer(false)">📋 મારી જાહેરાત</button>
