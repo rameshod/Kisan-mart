@@ -423,10 +423,14 @@ nav button.active{color:#08733d;font-weight:bold}
 
 
 
- <div class="notice">
-  📢 <b>આજની સૂચના</b>
-  <p>ખેડૂતો અને ખરીદદારોને Kisan Mart માં આવકાર છે.</p>
- </div>
+<div class="notice" id="weather-card" style="display:flex; align-items:center; gap:14px; padding:14px;">
+  <div id="weather-icon" style="font-size:38px; line-height:1;">⏳</div>
+  <div style="flex:1;">
+    <b id="weather-title" style="font-size:15px;">હવામાન લોડ થાય છે...</b>
+    <p id="weather-details" style="margin:4px 0 0; font-size:13px;">તમારા જિલ્લાનું તાજું હવામાન મેળવી રહ્યા છીએ.</p>
+  </div>
+</div>
+
 </section>
 
 <!-- SELL -->
@@ -913,6 +917,65 @@ function buyerFind() {
   var list = products.filter(function(p) { return (p.name || "").toLowerCase().includes(q); });
   el.innerHTML = list.length ? list.map(productCard).join("") : "મળતી માહિતી ઉપલબ્ધ નથી.";
 }
+ // ગુજરાતના બધા 33 જિલ્લાઓના Latitude & Longitude
+var gujaratCoords = {
+  "Ahmedabad": [23.02, 72.57], "Amreli": [21.60, 71.22], "Anand": [22.56, 72.93],
+  "Aravalli": [23.52, 73.30], "Banaskantha": [24.17, 72.44], "Bharuch": [21.70, 72.99],
+  "Bhavnagar": [21.76, 72.15], "Botad": [22.17, 71.67], "Chhota Udepur": [22.31, 74.01],
+  "Dahod": [22.83, 74.25], "Dang": [20.75, 73.68], "Devbhumi Dwarka": [22.24, 68.97],
+  "Gandhinagar": [23.21, 72.64], "Gir Somnath": [20.91, 70.37], "Jamnagar": [22.47, 70.06],
+  "Junagadh": [21.52, 70.46], "Kheda": [22.75, 72.69], "Kutch": [23.24, 69.67],
+  "Mahisagar": [23.12, 73.59], "Mehsana": [23.59, 72.37], "Morbi": [22.82, 70.84],
+  "Narmada": [21.87, 73.50], "Navsari": [20.95, 72.93], "Panchmahal": [22.77, 73.61],
+  "Patan": [23.85, 72.13], "Porbandar": [21.64, 69.63], "Rajkot": [22.30, 70.80],
+  "Sabarkantha": [23.60, 72.96], "Surat": [21.17, 72.83], "Surendranagar": [22.73, 71.64],
+  "Tapi": [21.12, 73.39], "Vadodara": [22.31, 73.18], "Valsad": [20.60, 72.93]
+};
+
+function getWeatherInfo(code) {
+  if (code === 0) return { icon: "☀️", text: "સાફ આકાશ" };
+  if (code <= 3) return { icon: "⛅", text: "આંશિક વાદળછાયું" };
+  if (code === 45 || code === 48) return { icon: "🌫️", text: "ધુમ્મસ" };
+  if (code >= 51 && code <= 67) return { icon: "🌦️", text: "ઝરમર / હળવો વરસાદ" };
+  if (code >= 71 && code <= 77) return { icon: "❄️", text: "ઠંડું હવામાન" };
+  if (code >= 80 && code <= 82) return { icon: "🌧️", text: "વરસાદી ઝાપટાં" };
+  if (code >= 95) return { icon: "⛈️", text: "વાવાઝોડું / ગાજવીજ" };
+  return { icon: "🌤️", text: "સામાન્ય હવામાન" };
+}
+
+function loadWeather() {
+  var district = localStorage.getItem("kisanDistrict") || "Rajkot";
+  var coords = gujaratCoords[district] || [22.30, 70.80];
+  var iconEl = document.getElementById("weather-icon");
+  var titleEl = document.getElementById("weather-title");
+  var detailsEl = document.getElementById("weather-details");
+  if (!iconEl || !titleEl || !detailsEl) return;
+
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + coords[0] +
+            "&longitude=" + coords[1] +
+            "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
+            "&timezone=auto";
+
+  fetch(url)
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      var cur = data.current;
+      var info = getWeatherInfo(cur.weather_code);
+      iconEl.textContent = info.icon;
+      titleEl.textContent = district + " • " + Math.round(cur.temperature_2m) + "°C (" + info.text + ")";
+      detailsEl.textContent = "પવન: " + cur.wind_speed_10m + " km/h  |  ભેજ: " + cur.relative_humidity_2m + "%";
+    })
+    .catch(function() {
+      iconEl.textContent = "⚠️";
+      titleEl.textContent = "હવામાન અપડેટ ઉપલબ્ધ નથી";
+      detailsEl.textContent = "કૃપા કરીને ઇન્ટરનેટ કનેક્શન ચેક કરો.";
+    });
+}
+
+// પેજ ખૂલે ત્યારે તરત હવામાન લોડ કરો અને દર 15 મિનિટે ઓટો-અપડેટ કરો
+loadWeather();
+setInterval(loadWeather, 15 * 60 * 1000);
+
 </script>
 
 <!-- 2. Firebase (Google/Email Login & બધાના ફોનમાં દેખાતા Products) -->
