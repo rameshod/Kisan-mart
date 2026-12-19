@@ -425,12 +425,15 @@ body.dark-mode #weather-details {
 <main class="container">
 <!-- HOME -->
 <section id="home">
-<div class="hero">
-  <h1>ખેતરથી બજાર સુધી,<br>સીધો વ્યવહાર.</h1>
-  <p>ગુજરાતના ખેડૂતો માટે સરળ અને સીધું ડિજિટલ બજાર.</p>
-  <button class="light" onclick="openPage('sell')">+ વેચાણ શરૂ કરો</button>
-  <button class="light" onclick="openPage('market')">ઉત્પાદન જુઓ</button>
+<div style="display:flex; gap:8px; margin:10px 0;">
+  <button type="button" onclick="openPage('sell')" style="flex:1; padding:9px 12px; font-size:13px; font-weight:700; border:none; border-radius:10px; background:linear-gradient(135deg,#166534,#15803d); color:#fff; cursor:pointer;">
+    + વેચાણ શરૂ કરો
+  </button>
+  <button type="button" onclick="openPage('market')" style="flex:1; padding:9px 12px; font-size:13px; font-weight:700; border:1px solid rgba(255,255,255,0.22); border-radius:10px; background:rgba(255,255,255,0.08); color:#e2e8f0; cursor:pointer;">
+    ઉત્પાદન જુઓ
+  </button>
 </div>
+
 
 
 
