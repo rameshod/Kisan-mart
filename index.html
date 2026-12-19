@@ -1074,8 +1074,14 @@ function shareAd(id) {
  function productCard(p) {
   var liked = favorites.includes(p.id);
   var safeId = escapeText(p.id);
-  var imgHtml = p.image
-    ? '<img src="' + p.image + '" alt="' + escapeText(p.name) + '" style="width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:8px;">'
+    var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+  var imgHtml = imgs.length
+    ? '<div style="display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory;">' +
+        imgs.map(function(src) {
+          return '<img src="' + src + '" alt="' + escapeText(p.name) + '" loading="lazy" style="width:100%; height:180px; flex-shrink:0; object-fit:cover; border-radius:8px; scroll-snap-align:start;">';
+        }).join('') +
+      '</div>'
+
     : "";
 
   // WhatsApp નંબર તૈયાર કરો (ભારત માટે +91)
