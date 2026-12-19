@@ -932,11 +932,19 @@ function openAdDetail(id) {
   waBtn.href = "https://wa.me/" + waNumber + "?text=" + waText;
 
   var imgBox = document.getElementById("det-img-box");
-  if (p.image) {
-    imgBox.innerHTML = '<img class="detail-img" src="' + p.image + '" onclick="openPhotoViewer(\'' + p.image + '\')" alt="Photo"><p style="text-align:center; font-size:12px; color:#94a3b8; margin-top:4px;">(ફોટો મોટો કરવા માટે તેના પર ક્લિક કરો)</p>';
+  var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+  if (imgs.length) {
+    imgBox.innerHTML =
+      '<div style="display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 0;">' +
+        imgs.map(function(src) {
+          return '<img class="detail-img" src="' + src + '" onclick="openPhotoViewer(\'' + src + '\')" style="width:100%; max-height:320px; flex-shrink:0; object-fit:cover; border-radius:10px; scroll-snap-align:start;">';
+        }).join('') +
+      '</div>' +
+      '<p style="text-align:center; font-size:12px; opacity:0.75; margin-top:4px;">(ફોટો મોટો કરવા માટે તેના પર ક્લિક કરો)</p>';
   } else {
     imgBox.innerHTML = "";
   }
+
 
   document.getElementById("detail-modal").classList.add("open");
 }
