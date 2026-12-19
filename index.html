@@ -634,7 +634,9 @@ body.dark-mode #weather-details {
 <label style="display:block; margin-top:10px; font-weight:bold;">
   ઉત્પાદનનો ફોટો (વૈકલ્પિક):
 </label>
-<input type="file" id="pimage" accept="image/*" style="margin-top:6px;" />
+<input type="file" id="pimage" accept="image/*" multiple style="margin-top:6px;" />
+<small style="display:block; opacity:0.75; margin-top:4px;">તમે એકસાથે વધુમાં વધુ 5 ફોટા પસંદ કરી શકો છો.</small>
+
 
    <button class="green" type="submit">જાહેરાત ઉમેરો</button>
   </form>
@@ -1594,10 +1596,16 @@ document.getElementById("productForm").addEventListener("submit", async function
   }
 
   const fileInput = document.getElementById("pimage");
-  let imageData = "";
-  if (fileInput && fileInput.files && fileInput.files[0]) {
-    imageData = await compressImage(fileInput.files[0]);
+let imageList = [];
+if (fileInput && fileInput.files && fileInput.files.length > 0) {
+  const maxFiles = Math.min(fileInput.files.length, 5);
+  for (let i = 0; i < maxFiles; i++) {
+    const compressed = await compressImage(fileInput.files[i]);
+    if (compressed) imageList.push(compressed);
   }
+}
+const imageData = imageList[0] || "";
+
 
   const p = {
     name: document.getElementById("pname").value.trim(),
@@ -1608,7 +1616,9 @@ document.getElementById("productForm").addEventListener("submit", async function
     phone: document.getElementById("pphone").value.trim(),
     description: document.getElementById("pdescription").value.trim(),
     image: imageData,
-    ownerUid: auth.currentUser.uid,
+     images: imageList,
+
+   ownerUid: auth.currentUser.uid,
          sellerName: auth.currentUser.displayName || (auth.currentUser.email || "").split("@")[0],
 
    createdAt: Date.now()
@@ -1724,7 +1734,16 @@ window.openMyAdDetail = function(id) {
     '<button onclick="closeMyAdModal()" style="float:right; padding:4px 10px;">✕</button>' +
     '<h3>' + escapeText(p.name) + '</h3>' +
     (dateStr ? '<p style="font-size:12px; opacity:0.75; margin-top:-6px;">🕒 ' + dateStr + '</p>' : '') +
-    (p.image ? '<img src="' + p.image + '" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; margin:8px 0;">' : '') +
+        ((function() {
+      var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+      if (!imgs.length) return '';
+      return '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0; margin:6px 0;">' +
+        imgs.map(function(src) {
+          return '<img src="' + src + '" style="height:180px; width:auto; max-width:100%; flex-shrink:0; object-fit:cover; border-radius:8px;">';
+        }).join('') +
+      '</div>';
+    })()) +
+
     '<p><b>કિંમત:</b> ₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
     '<p><b>જથ્થો:</b> ' + escapeText(p.qty || "-") + '</p>' +
     '<p><b>ગામ/શહેર:</b> ' + escapeText(p.location || "-") + '</p>' +
