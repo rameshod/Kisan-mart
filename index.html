@@ -1168,6 +1168,19 @@ function renderFavorites() {
   var list = products.filter(function(p) { return favorites.includes(p.id); });
   el.innerHTML = list.length ? list.map(productCard).join("") : "હજુ મનપસંદમાં કોઈ ઉત્પાદન નથી.";
 }
+function formatAdDate(ts) {
+  if (!ts) return "";
+  var d = new Date(Number(ts));
+  if (isNaN(d.getTime())) return "";
+  var day = String(d.getDate()).padStart(2, "0");
+  var month = String(d.getMonth() + 1).padStart(2, "0");
+  var year = d.getFullYear();
+  var hours = d.getHours();
+  var mins = String(d.getMinutes()).padStart(2, "0");
+  var ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12;
+  return day + "/" + month + "/" + year + " • " + String(hours).padStart(2, "0") + ":" + mins + " " + ampm;
+}
 
 function renderMyAds() {
   var el = document.getElementById("myProducts");
