@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kisan Mart - ખેડૂતનું પોતાનું બજાર</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#166534">
 
 <style>
 *{box-sizing:border-box}
@@ -1885,6 +1887,11 @@ window.repostMyAd = async function(id) {
   align-items: center;
   justify-content: center;
 ">←</button>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>
 
 </body>
 </html>
