@@ -408,11 +408,10 @@ body.dark-mode #weather-details {
       </div>
     </div>
   </div>
-<button id="themeToggleBtn" onclick="toggleTheme()" style="background:#15803d; color:#ffffff; font-weight:bold;">🌙 Dark Mode</button>
-
- <button onclick="openPage('sell'); toggleDrawer(false)">🌾 ઉત્પાદન મૂકો</button>
-  <button onclick="openPage('buyers'); toggleDrawer(false)">🔍 ખરીદદાર શોધો</button>
-  <button onclick="openPage('favorites'); toggleDrawer(false)">❤️ મનપસંદ</button>
+<button id="themeToggleBtn" onclick="toggleTheme()" style="background:#15803d; color:#ffffff; font-weight:bold;">🌙 Dark 
+ <button onclick="openSellByMode(); toggleDrawer(false)">📢 જાહેરાત મૂકો</button>
+<button onclick="openPage('buyers'); toggleDrawer(false)">🔍 ખરીદદાર શોધો</button>
+ <button onclick="openPage('favorites'); toggleDrawer(false)">❤️ મનપસંદ</button>
   <button onclick="openPage('myads'); toggleDrawer(false)">📋 મારી જાહેરાત</button>
   <button onclick="openPage('deal'); toggleDrawer(false)">🤝 સીધો સોદો</button>
   <button onclick="openPage('help'); toggleDrawer(false)">❓ સહાય</button>
@@ -426,13 +425,9 @@ body.dark-mode #weather-details {
 <!-- HOME -->
 <section id="home">
 <div style="display:flex; gap:8px; margin:10px 0;">
-  <button type="button" onclick="openPage('sell')" style="flex:1; padding:9px 12px; font-size:13px; font-weight:700; border:none; border-radius:10px; background:linear-gradient(135deg,#166534,#15803d); color:#fff; cursor:pointer;">
-    + વેચાણ શરૂ કરો
-  </button>
-  <button type="button" onclick="openPage('market')" style="flex:1; padding:9px 12px; font-size:13px; font-weight:700; border:1px solid rgba(255,255,255,0.22); border-radius:10px; background:rgba(255,255,255,0.08); color:#e2e8f0; cursor:pointer;">
-    ઉત્પાદન જુઓ
-  </button>
-</div>
+    <button type="button" onclick="openSellByMode()" style="flex:1; padding:9px 12px; font-size:13px; font-weight:700; border:none; border-radius:10px; background:linear-gradient(135deg,#166534,#15803d); color:#fff; cursor:pointer;">+ વેચાણ શરૂ કરો</button>
+  <button type="button" onclick="openPage('market')" style="flex:1; padding:9px 12px; font-size:13px; font-weight:700; border:1px solid rgba(255,255,255,0.22); border-radius:10px; background:rgba(255,255,255,0.08); color:#e2e8f0; cursor:pointer;">ઉત્પાદન જુઓ</button>
+
 
 
 
@@ -702,13 +697,11 @@ body.dark-mode #weather-details {
     <div class="shaheri-list-item" onclick="openCategory('sb_kapda')"><span>👕 કપડાં</span><span>›</span></div>
     <div class="shaheri-list-item" onclick="openCategory('sb_fashion')"><span>👜 ફેશન</span><span>›</span></div>
     <div class="shaheri-list-item" onclick="openCategory('sb_toys_books')"><span>🧸 રમકડાં અને પુસ્તકો</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_anya')"><span>📦 અન્ય</span><span>›</span></div>
-
-    <button class="green" style="width:100%; margin-top:10px;" onclick="openPage('sell')">+ તમારો માલ વેચો (જાહેરાત મૂકો)</button>
-  </div>
+      <div class="shateri-list-item" onclick="openCategory('sb_anya')"><span> અન્ય</span></div>
+  <button class="green" type="button" style="width:100%; margin-top:10px;" onclick="openSellByMode()">+ અહીં વસ્તુ વેચો (જાહેરાત મૂકો)</button>
+</div>
 </section>
 
-<!-- MARKET -->
 <section id="market" class="hidden">
  <div class="section">
   <h2>🛒 ઉત્પાદન બજાર</h2>
@@ -884,7 +877,10 @@ body.dark-mode #weather-details {
  <button id="navFav" onclick="openPage('favorites')">
   <span>♡</span>મનપસંદ
  </button>
- <button id="navSell" onclick="openPage('sell')">
+ <button id="navSell" onclick="openSellByMode()">
+  <span>+</span>વેચો
+</button>
+
   <span>＋</span>વેચો
  </button>
  <button id="navAds" onclick="openPage('myads')">
@@ -932,7 +928,8 @@ body.dark-mode #weather-details {
 let products = [];
 let favorites = JSON.parse(localStorage.getItem("kisanFavorites") || "[]");
 let currentUser = null;
-function toggleDrawer(show) {
+let currentMarketMode = 'kisan'; // 'kisan' | 'shaheri'
+ function toggleDrawer(show) {
   var d = document.getElementById("side-drawer");
   var o = document.getElementById("drawer-overlay");
   if (show) {
@@ -954,21 +951,19 @@ function openSearch() {
     }
   }, 100);
 }
-
 function openAdDetail(id) {
   var p = products.find(function(x) { return String(x.id) === String(id); });
   if (!p) return;
   document.getElementById("det-title").textContent = p.name || "";
-  document.getElementById("det-desc").textContent = p.description || "વધુ માહિતી આપેલ નથી.";
+  document.getElementById("det-desc").textContent = p.description || "વધુ માહિતી મળેલ નથી.";
   document.getElementById("det-loc").textContent = "📍 " + (p.location || "");
   document.getElementById("det-price").textContent = "₹ " + Number(p.price || 0).toLocaleString("en-IN");
   document.getElementById("det-qty").textContent = "જથ્થો: " + (p.qty || "-");
- document.getElementById("det-owner").textContent = "👤 " + (p.sellerName || p.ownerName || "ખેડૂત મિત્ર");
-
+  document.getElementById("det-owner").textContent = "👤 " + (p.sellerName || p.ownerName || "ખેડૂત મિત્ર");
 
   var cleanPhone = String(p.phone || "").replace(/\D/g, "");
   var waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
-  var waText = encodeURIComponent("નમસ્તે, મને Kisan Mart પર તમારી જાહેરાત '" + p.name + "' (₹" + p.price + ") માં રસ છે.");
+  var waText = encodeURIComponent("નમસ્તે, મેં Kisan Mart પર આ જાહેરાત જોઈ: " + p.name + " (₹ " + p.price + ") શું તે ઉપલબ્ધ છે?");
 
   var callBtn = document.getElementById("det-call");
   callBtn.href = "tel:" + cleanPhone;
@@ -982,18 +977,18 @@ function openAdDetail(id) {
   if (imgs.length) {
     imgBox.innerHTML =
       '<div style="display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 0;">' +
-        imgs.map(function(src) {
-          return '<img class="detail-img" src="' + src + '" onclick="openPhotoViewer(\'' + src + '\')" style="width:100%; max-height:320px; flex-shrink:0; object-fit:cover; border-radius:10px; scroll-snap-align:start;">';
-        }).join('') +
-      '</div>' +
-      '<p style="text-align:center; font-size:12px; opacity:0.75; margin-top:4px;">(ફોટો મોટો કરવા માટે તેના પર ક્લિક કરો)</p>';
+      imgs.map(function(src) {
+        return '<img class="detail-img" src="' + src + '" onclick="openPhotoViewer(\'' + src + '\')" style="width:100%; flex:0 0 100%; scroll-snap-align:start; border-radius:8px; object-fit:cover; max-height:260px;">';
+      }).join('') +
+      '</div>';
   } else {
     imgBox.innerHTML = "";
   }
 
-
   document.getElementById("detail-modal").classList.add("open");
 }
+
+  
 
 function closeAdDetail() {
   document.getElementById("detail-modal").classList.remove("open");
@@ -1036,6 +1031,8 @@ function goBackPage() {
   });
   var target = document.getElementById(page);
   if (target) target.classList.remove("hidden");
+  if (page === 'shaheri') currentMarketMode = 'shaheri';
+  else if (page === 'home' || page === 'market') currentMarketMode = 'kisan';
 
   document.querySelectorAll("nav button").forEach(function(b) {
     b.classList.remove("active");
@@ -1067,7 +1064,43 @@ function goBackPage() {
 
   window.scrollTo(0, 0);
 }
-function openCategory(catValue) {
+function openSellByMode() {
+  var catSelect = document.getElementById('pcategory');
+  if (catSelect && !catSelect.dataset.kisanOptions) {
+    catSelect.dataset.kisanOptions = catSelect.innerHTML;
+  }
+
+  var shaheriValues = [
+    'sb_mobile',
+    'sb_electric',
+    'sb_furniture',
+    'sb_gharvakhri',
+    'sb_office',
+    'sb_kapda',
+    'sb_fashion',
+    'sb_toys_books',
+    'sb_anya'
+  ];
+
+  if (catSelect) {
+    if (currentMarketMode === 'shaheri') {
+      var temp = document.createElement('select');
+      temp.innerHTML = catSelect.dataset.kisanOptions || catSelect.innerHTML;
+      var filtered = Array.prototype.slice.call(temp.options).filter(function(opt) {
+        return shaheriValues.indexOf(opt.value) !== -1;
+      });
+      catSelect.innerHTML = filtered.map(function(opt) { return opt.outerHTML; }).join('');
+    } else if (catSelect.dataset.kisanOptions) {
+      catSelect.innerHTML = catSelect.dataset.kisanOptions;
+    }
+  }
+
+  if (typeof openPage === 'function') {
+    openPage('sell');
+  }
+}
+
+ function openCategory(catValue) {
   openPage("market");
   var filter = document.getElementById("category-filter");
   if (filter) {
