@@ -972,9 +972,21 @@ function openAdDetail(id) {
   var p = products.find(function(x) { return String(x.id) === String(id); });
   if (!p) return;
   document.getElementById("det-title").textContent = p.name || "";
-  document.getElementById("det-desc").textContent = p.description || "વધુ માહિતી મળેલ નથી.";
+
+  var descEl = document.getElementById("det-desc");
+  if (p.description && p.description.trim()) {
+    descEl.textContent = p.description.trim();
+    descEl.style.display = "block";
+  } else {
+    descEl.textContent = "";
+    descEl.style.display = "none";
+  }
+
   document.getElementById("det-loc").textContent = "📍 " + (p.location || "");
-  document.getElementById("det-price").textContent = "₹ " + Number(p.price || 0).toLocaleString("en-IN");
+  var priceEl = document.getElementById("det-price");
+  priceEl.textContent = "₹ " + Number(p.price || 0).toLocaleString("en-IN");
+  priceEl.style.fontSize = "22px";
+
   document.getElementById("det-qty").textContent = "જથ્થો: " + (p.qty || "-");
   document.getElementById("det-owner").textContent = "👤 " + (p.sellerName || p.ownerName || "ખેડૂત મિત્ર");
 
@@ -995,7 +1007,7 @@ function openAdDetail(id) {
     imgBox.innerHTML =
       '<div style="display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 0;">' +
       imgs.map(function(src) {
-        return '<img class="detail-img" src="' + src + '" onclick="openPhotoViewer(\'' + src + '\')" style="width:100%; flex:0 0 100%; scroll-snap-align:start; border-radius:8px; object-fit:cover; max-height:260px;">';
+        return '<img class="detail-img" src="' + src + '" onclick="openPhotoViewer(\'' + src + '\')" style="width:100%; flex:0 0 100%; scroll-snap-align:start; border-radius:8px; object-fit:cover; max-height:280px;">';
       }).join('') +
       '</div>';
   } else {
@@ -1178,49 +1190,59 @@ function shareAd(id) {
  function productCard(p) {
   var liked = favorites.includes(p.id);
   var safeId = escapeText(p.id);
-    var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
+  var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
   var imgHtml = imgs.length
     ? '<div style="display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory;">' +
         imgs.map(function(src) {
           return '<img src="' + src + '" alt="' + escapeText(p.name) + '" loading="lazy" style="width:100%; height:180px; flex-shrink:0; object-fit:cover; border-radius:8px; scroll-snap-align:start;">';
         }).join('') +
       '</div>'
-
     : "";
 
-  // WhatsApp નંબર તૈયાર કરો (ભારત માટે +91)
+  var catIcons = {
+    khetutpadan: "🌾", gaybhes: "🐄", ghodakutra: "🐎", thresar: "⚙️",
+    khetojar: "🛠️", trolly: "🛻", fuvara: "💧", tractor: "🚜",
+    nanutractor: "🚜", twowheel: "🏍️", fourwheel: "🚗", rixachhakdo: "🛺",
+    anyvahan: "🚚", jamin: "🗺️", makan: "🏠", jcb: "🏗️",
+    motor: "🔌", scrap: "♻️", anyvastu: "📦",
+    sb_mobile: "📱", sb_electric: "🔌", sb_furniture: "🛋️",
+    sb_gharvakhri: "🏠", sb_office: "💻", sb_kapda: "👕",
+    sb_fashion: "👜", sb_toys_books: "🧸", sb_anya: "📦"
+  };
+  var catIcon = catIcons[p.category] ? (catIcons[p.category] + " ") : "";
+
   var cleanPhone = String(p.phone || "").replace(/\D/g, "");
   var waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
   var waText = encodeURIComponent('નમસ્તે, મને Kisan Mart પર તમારી જાહેરાત "' + p.name + '" (₹' + p.price + ') માં રસ છે.');
   var waBtn = waNumber
-    ? '<a href="https://wa.me/' + waNumber + '?text=' + waText + '" target="_blank" style="display:inline-block; margin-top:6px; padding:10px 14px; background:#25D366; color:#fff; border-radius:8px; text-decoration:none; font-weight:bold;">💬 WhatsApp કરો</a>'
+    ? '<a href="https://wa.me/' + waNumber + '?text=' + waText + '" target="_blank" onclick="event.stopPropagation();" style="flex:1; text-align:center; padding:11px 8px; background:#25D366; color:#fff; border-radius:10px; text-decoration:none; font-weight:bold; font-size:15px;">💬 WhatsApp</a>'
     : "";
 
-     var shareBtn = '<button class="light" onclick="event.stopPropagation(); shareAd(\'' + safeId + '\')" style="background:#0284c7; color:#ffffff; margin-top:8px; width:100%;">📤 શેર કરો (WhatsApp / FB / Insta)</button>';
- 
+  var shareBtn = '<button class="light" onclick="event.stopPropagation(); shareAd(\'' + safeId + '\')" style="background:#0284c7; color:#ffffff; margin-top:8px; width:100%;">📤 શેર કરો (WhatsApp / FB / Insta)</button>';
+
   var adminBtn = isAdminUser()
     ? '<button class="light" onclick="event.stopPropagation(); deleteProduct(\'' + safeId + '\')" style="background:#dc2626; color:#ffffff; margin-top:8px; width:100%;">🗑️ ડિલીટ કરો (Admin)</button>'
     : '';
 
   return '<div class="product" onclick="openAdDetail(\'' + safeId + '\')" style="cursor:pointer;">' +
-
     imgHtml +
-    '<h3>🌾 ' + escapeText(p.name) + '</h3>' +
-    '<p class="price">₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
-    '<p>જથ્થો: ' + escapeText(p.qty) + '</p>' +
-    '<p>📍 ' + escapeText(p.location) + '</p>' +
-          '<button class="light" onclick="event.stopPropagation(); toggleFavorite(\'' + safeId + '\')">' +
-      (liked ? '❤️ મનપસંદથી દૂર કરો' : '🤍 મનપસંદ') + '</button>' +
-      '<button class="green" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')">સંપર્ક કરો</button>' +
-              shareBtn +
-
-   adminBtn +
-
-   waBtn +
-    '</div>';
-
-    
+    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">' +
+      '<h3 style="margin:0;">' + catIcon + escapeText(p.name) + '</h3>' +
+      '<button class="light" onclick="event.stopPropagation(); toggleFavorite(\'' + safeId + '\')" style="padding:6px 10px; font-size:16px; border-radius:50%; min-width:38px;">' +
+        (liked ? '❤️' : '🤍') +
+      '</button>' +
+    '</div>' +
+    '<p class="price" style="font-size:19px; margin:6px 0;">₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
+    '<p style="margin:4px 0;">જથ્થો: ' + escapeText(p.qty) + ' • 📍 ' + escapeText(p.location) + '</p>' +
+    '<div style="display:flex; gap:8px; margin-top:10px;">' +
+      '<button class="green" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')" style="flex:1; padding:11px 8px; font-size:15px;">📞 સંપર્ક કરો</button>' +
+      waBtn +
+    '</div>' +
+    shareBtn +
+    adminBtn +
+  '</div>';
 }
+
 
 
 function renderHome() {
