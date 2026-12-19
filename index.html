@@ -1427,46 +1427,110 @@ function loadMandiPrices(selectedDistrict) {
 }
 
 var cropGujaratiMap = {
-  "Wheat": "ઘઉં",
-  "Corriander seed": "ધાણા",
-  "Coriander(Leaves)": "લીલા ધાણા",
-  "Coriander": "ધાણા",
-  "Beans": "વાલ / બીન્સ",
-  "Kulthi(Horse Gram)": "કળથી",
-  "Ground Nut Seed": "મગફળી / શીંગદાણા",
-  "Groundnut": "મગફળી",
-  "Cotton": "કપાસ",
-  "Cumin": "જીરું",
-  "Castor Seed": "એરંડા",
-  "Castor": "એરંડા",
-  "Bajra": "બાજરી",
-  "Sesame": "તલ",
-  "Bengal Gram(Gram)(Whole)": "ચણા",
-  "Gram": "ચણા",
-  "Onion": "ડુંગળી",
-  "Garlic": "લસણ",
-  "Potato": "બટાકા",
-  "Tomato": "ટામેટા",
-  "Soyabean": "સોયાબીન",
-  "Mustard": "રાયડો"
+  // અગાઉના પાક
+  "wheat": "ઘઉં",
+  "corriander seed": "ધાણા",
+  "coriander(leaves)": "લીલા ધાણા",
+  "coriander": "ધાણા",
+  "beans": "વાલ / બીન્સ",
+  "kulthi(horse gram)": "કળથી",
+  "ground nut seed": "મગફળી / શીંગદાણા",
+  "groundnut": "મગફળી",
+  "cotton": "કપાસ",
+  "cumin": "જીરું",
+  "castor seed": "એરંડા",
+  "castor": "એરંડા",
+  "bajra": "બાજરી",
+  "bajra(pearl millet/cumbu)": "બાજરી",
+  "sesame": "તલ",
+  "sesamum(sesame,gingelly,til)": "તલ",
+  "bengal gram(gram)(whole)": "ચણા",
+  "gram": "ચણા",
+  "green gram(moong)(whole)": "મગ",
+  "moong": "મગ",
+  "onion": "ડુંગળી",
+  "garlic": "લસણ",
+  "potato": "બટાકા",
+  "tomato": "ટામેટા",
+  "soyabean": "સોયાબીન",
+  "mustard": "રાયડો",
+
+  // તમે આપેલા નવા પાક, શાકભાજી અને ફળો
+  "jowar": "જુવાર",
+  "sorghum": "જુવાર",
+  "bhindi": "ભીંડા",
+  "ladies finger": "ભીંડા",
+  "okra": "ભીંડા",
+  "bengal gram": "ચણા",
+  "chickpeas": "ચણા",
+  "kabuli chana": "કાબુલી ચણા",
+  "kabuli chana(chickpeas-white)": "કાબુલી ચણા",
+  "white gram": "સફેદ ચણા",
+  "chana safed": "સફેદ ચણા",
+  "green chilli": "લીલા મરચાં",
+  "dry chillies": "સૂકા મરચાં",
+  "chilli": "મરચાં",
+  "green gram": "મગ",
+  "black gram": "અડદ",
+  "urd": "અડદ",
+  "red gram": "તુવેર",
+  "arhar": "તુવેર",
+  "tur": "તુવેર",
+  "mustard seed": "રાયડો",
+  "sunflower": "સૂર્યમુખી",
+  "sunflower seed": "સૂર્યમુખી",
+  "mango": "કેરી",
+  "banana": "કેળાં",
+  "pomegranate": "દાડમ",
+  "apple": "સફરજન",
+  "sapota": "ચીકુ",
+  "chikoo": "ચીકુ",
+  "coconut": "નાળિયેર"
 };
+
+
+var marketGujaratiMap = {
+  "jasdan apmc": "જસદણ APMC",
+  "rajkot": "રાજકોટ",
+  "gondal": "ગોંડલ",
+  "jetpur": "જેતપુર",
+  "morbi": "મોરબી",
+  "amreli": "અમરેલી",
+  "junagadh": "જૂનાગઢ"
+};
+
+function translateMandiText(text, mapObj) {
+  var raw = String(text || "").trim();
+  if (!raw) return "";
+  var norm = raw.toLowerCase().replace(/\s+/g, " ");
+  if (mapObj[norm]) return mapObj[norm];
+
+  var base = norm.split("(")[0].trim();
+  if (mapObj[base]) return mapObj[base];
+
+  var noSpaceComma = norm.replace(/\s*,\s*/g, ",");
+  if (mapObj[noSpaceComma]) return mapObj[noSpaceComma];
+
+  return raw;
+}
 
 function renderMandiList(records, listEl, district) {
   if (!records || records.length === 0) {
-    listEl.innerHTML = "આજે <b>" + district + "</b> ના કોઈ યાર્ડ ભાવ અપડેટ થયા નથી. ઉપરથી બીજો જિલ્લો પસંદ કરી જુઓ.";
+    listEl.innerHTML = "આજે <b>" + escapeText(district) + "</b> ના કોઈ યાર્ડ ભાવ અપડેટ થયા નથી. ઉપરથી બીજો જિલ્લો પસંદ કરી જુઓ.";
     return;
   }
 
   var html = "";
   for (var i = 0; i < records.length; i++) {
     var r = records[i];
-    var gujName = cropGujaratiMap[r.commodity] || r.commodity;
+    var gujName = translateMandiText(r.commodity, cropGujaratiMap);
+    var gujMarket = translateMandiText(r.market, marketGujaratiMap);
     html += '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e0e0e0; padding:6px 8px 6px 0; gap:8px;">' +
-              '<div><b>' + gujName + '</b> <span style="opacity:0.75; font-size:12px;">(' + r.market + ')</span></div>' +
-              '<div style="text-align:right; color:#4ade80; font-weight:bold; white-space:nowrap; font-size:13px;">₹' + r.min_price + ' – ₹' + r.max_price + '</div>' +
+              '<div><b>' + escapeText(gujName) + '</b> <span style="opacity:0.75; font-size:12px;">(' + escapeText(gujMarket) + ')</span></div>' +
+              '<div style="text-align:right; color:#4ade80; font-weight:bold; white-space:nowrap; font-size:13px;">₹' + escapeText(r.min_price) + ' – ₹' + escapeText(r.max_price) + '</div>' +
             '</div>';
   }
-  listEl.innerHTML = html;
+listEl.innerHTML = html;
 }
 
 
