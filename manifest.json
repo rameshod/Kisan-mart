@@ -1,0 +1,17 @@
+{
+  "name": "Kisan Mart - ખેડૂતનું પોતાનું બજાર",
+  "short_name": "Kisan Mart",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b192c",
+  "theme_color": "#166534",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
