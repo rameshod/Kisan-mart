@@ -1173,18 +1173,27 @@ function renderMyAds() {
   var el = document.getElementById("myProducts");
   if (!el) return;
   if (!currentUser) {
-    el.innerHTML = "તમારી જાહેરાતો જોવા માટે કૃપા કરીને પહેલાં લોગિન કરો.";
+    el.innerHTML = "તમારી જાહેરાતો જોવા માટે કૃપા કરી પહેલા લોગિન કરો.";
     return;
   }
   var myList = products.filter(function(p) { return p.ownerUid === currentUser.uid; });
   el.innerHTML = myList.length
     ? myList.map(function(p) {
-        return '<div class="product"><h3>' + escapeText(p.name) + '</h3>' +
-          '<p>₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
-          '<button class="light" onclick="deleteProduct(\'' + escapeText(p.id) + '\')">જાહેરાત દૂર કરો</button></div>';
+        var safeId = escapeText(p.id);
+        return '<div class="product" style="cursor:pointer;" onclick="openMyAdDetail(\'' + safeId + '\')">' +
+          (p.image ? '<img src="' + p.image + '" loading="lazy" style="width:100%; max-height:180px; object-fit:cover; border-radius:8px; margin-bottom:8px;">' : '') +
+          '<h3>' + escapeText(p.name) + '</h3>' +
+          '<p>₹ ' + Number(p.price).toLocaleString("en-IN") + ' • ' + escapeText(p.location || "") + '</p>' +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">' +
+            '<button class="green" onclick="event.stopPropagation(); openMyAdDetail(\'' + safeId + '\')">વિગત / Edit</button>' +
+            '<button class="light" onclick="event.stopPropagation(); repostMyAd(\'' + safeId + '\')">🔄 Repost</button>' +
+            '<button class="light" onclick="event.stopPropagation(); deleteProduct(\'' + safeId + '\')">દૂર કરો</button>' +
+          '</div>' +
+        '</div>';
       }).join("")
-    : "તમે હજુ કોઈ જાહેરાત મૂકી નથી.";
+    : "હજુ સુધી કોઈ જાહેરાત મૂકી નથી.";
 }
+
 
 function toggleFavorite(id) {
   if (favorites.includes(id)) {
@@ -1382,10 +1391,12 @@ import {
   addDoc,
   getDocs,
   deleteDoc,
-  query,
-  orderBy
+    query,
+  orderBy,
+  updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+ 
 // તમારું Firebase Web App Config અહીં મૂકો
 const firebaseConfig = {
   apiKey: "AIzaSyB1nKBko4XsikdBzW5UbI3h0VCh1HB9Y5M",
@@ -1616,6 +1627,135 @@ window.toggleTheme = function () {
     if (btn) btn.textContent = "☀️ White Mode";
   }
 })();
+function ensureMyAdModal() {
+  var m = document.getElementById("myAdManageModal");
+  if (m) return m;
+  m = document.createElement("div");
+  m.id = "myAdManageModal";
+  m.style.cssText = "display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:2000; align-items:center; justify-content:center; padding:12px;";
+  m.innerHTML = '<div id="myAdManageBox" class="card" style="width:100%; max-width:460px; max-height:90vh; overflow-y:auto; padding:16px; border-radius:12px; position:relative;"></div>';
+  m.onclick = function(e) { if (e.target === m) closeMyAdModal(); };
+  document.body.appendChild(m);
+  return m;
+}
+
+window.closeMyAdModal = function() {
+  var m = document.getElementById("myAdManageModal");
+  if (m) m.style.display = "none";
+};
+
+function canRepostCategory(category) {
+  if (!currentUser) return false;
+  var catKey = "repostLimit_" + currentUser.uid + "_" + (category || "other");
+  var lastTime = Number(localStorage.getItem(catKey) || 0);
+  var oneDay = 24 * 60 * 60 * 1000;
+  return (Date.now() - lastTime) >= oneDay;
+}
+
+function markCategoryReposted(category) {
+  if (!currentUser) return;
+  var catKey = "repostLimit_" + currentUser.uid + "_" + (category || "other");
+  localStorage.setItem(catKey, String(Date.now()));
+}
+
+window.openMyAdDetail = function(id) {
+  var p = products.find(function(x) { return String(x.id) === String(id); });
+  if (!p) return;
+  var m = ensureMyAdModal();
+  var box = document.getElementById("myAdManageBox");
+  var safeId = escapeText(p.id);
+
+  box.innerHTML =
+    '<button onclick="closeMyAdModal()" style="float:right; padding:4px 10px;">✕</button>' +
+    '<h3>' + escapeText(p.name) + '</h3>' +
+    (p.image ? '<img src="' + p.image + '" style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; margin:8px 0;">' : '') +
+    '<p><b>કિંમત:</b> ₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
+    '<p><b>જથ્થો:</b> ' + escapeText(p.qty || "-") + '</p>' +
+    '<p><b>ગામ/શહેર:</b> ' + escapeText(p.location || "-") + '</p>' +
+    '<p><b>ફોન:</b> ' + escapeText(p.phone || "-") + '</p>' +
+    '<p><b>વિગત:</b> ' + escapeText(p.description || "-") + '</p>' +
+    '<div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">' +
+      '<button class="green" onclick="openEditMyAd(\'' + safeId + '\')">✏️ Edit કરો</button>' +
+      '<button class="light" onclick="repostMyAd(\'' + safeId + '\')">🔄 Repost કરો (ફરી ઉપર લાવો)</button>' +
+      '<button class="light" onclick="closeMyAdModal(); deleteProduct(\'' + safeId + '\')">🗑️ જાહેરાત દૂર કરો</button>' +
+    '</div>';
+  m.style.display = "flex";
+};
+
+window.openEditMyAd = function(id) {
+  var p = products.find(function(x) { return String(x.id) === String(id); });
+  if (!p) return;
+  var m = ensureMyAdModal();
+  var box = document.getElementById("myAdManageBox");
+  var safeId = escapeText(p.id);
+
+  box.innerHTML =
+    '<button onclick="closeMyAdModal()" style="float:right; padding:4px 10px;">✕</button>' +
+    '<h3>જાહેરાત Edit કરો</h3>' +
+    '<label>નામ</label><input id="edit_name" value="' + escapeText(p.name || "") + '">' +
+    '<label>કિંમત (₹)</label><input id="edit_price" type="number" value="' + Number(p.price || 0) + '">' +
+    '<label>જથ્થો</label><input id="edit_qty" value="' + escapeText(p.qty || "") + '">' +
+    '<label>ગામ/શહેર</label><input id="edit_location" value="' + escapeText(p.location || "") + '">' +
+    '<label>ફોન નંબર</label><input id="edit_phone" value="' + escapeText(p.phone || "") + '">' +
+    '<label>વિગત</label><textarea id="edit_desc" rows="3">' + escapeText(p.description || "") + '</textarea>' +
+    '<div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">' +
+      '<button class="green" onclick="saveEditedAd(\'' + safeId + '\', false)">💾 Save કરો</button>' +
+      '<button class="green" onclick="saveEditedAd(\'' + safeId + '\', true)">💾🔄 Save અને Repost કરો</button>' +
+      '<button class="light" onclick="openMyAdDetail(\'' + safeId + '\')">પાછા જાઓ</button>' +
+    '</div>';
+  m.style.display = "flex";
+};
+
+window.saveEditedAd = async function(id, alsoRepost) {
+  var p = products.find(function(x) { return String(x.id) === String(id); });
+  var cat = p ? (p.category || "other") : "other";
+
+  if (alsoRepost && !canRepostCategory(cat)) {
+    return showMessage("મર્યાદા", "આ કેટેગરીની ૧ જાહેરાત તમે આજે Repost કરી દીધી છે. હવે ૨૪ કલાક પછી ફરી Repost કરી શકશો.");
+  }
+
+  var data = {
+    name: document.getElementById("edit_name").value.trim(),
+    price: Number(document.getElementById("edit_price").value) || 0,
+    qty: document.getElementById("edit_qty").value.trim(),
+    location: document.getElementById("edit_location").value.trim(),
+    phone: document.getElementById("edit_phone").value.trim(),
+    description: document.getElementById("edit_desc").value.trim()
+  };
+  if (alsoRepost) data.createdAt = Date.now();
+
+  try {
+    await updateDoc(doc(db, "products", id), data);
+    if (alsoRepost) markCategoryReposted(cat);
+    closeMyAdModal();
+    await loadProducts();
+    renderMyAds();
+    showMessage("સફળ", alsoRepost ? "જાહેરાત અપડેટ અને Repost થઈ ગઈ છે!" : "જાહેરાત અપડેટ થઈ ગઈ છે!");
+  } catch (err) {
+    showMessage("ભૂલ", "અપડેટ કરવામાં ભૂલ: " + err.message);
+  }
+};
+
+window.repostMyAd = async function(id) {
+  var p = products.find(function(x) { return String(x.id) === String(id); });
+  if (!p) return;
+  var cat = p.category || "other";
+
+  if (!canRepostCategory(cat)) {
+    return showMessage("મર્યાદા", "આ કેટેગરીની ૧ જાહેરાત તમે આજે Repost કરી દીધી છે. હવે ૨૪ કલાક પછી ફરી Repost કરી શકશો.");
+  }
+
+  try {
+    await updateDoc(doc(db, "products", id), { createdAt: Date.now() });
+    markCategoryReposted(cat);
+    closeMyAdModal();
+    await loadProducts();
+    renderMyAds();
+    showMessage("સફળ", "તમારી જાહેરાત ફરી Repost થઈ ગઈ છે!");
+  } catch (err) {
+    showMessage("ભૂલ", "Repost કરવામાં ભૂલ: " + err.message);
+  }
+};
 
  loadProducts();
 </script>
