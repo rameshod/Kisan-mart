@@ -521,13 +521,51 @@ body.dark-mode #weather-details {
 
 </div>
 <!-- શહેરી બજાર બેનર -->
-<div class="shaheri-banner" onclick="openPage('shaheri')">
+<div onclick="openPage('shaheri')" style="
+  background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0ea5e9 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(55, 48, 163, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+">
   <div>
-    <h3>🏪 શહેરી બજાર <span style="background:#facc15; color:#000; font-size:10px; padding:2px 6px; border-radius:8px; margin-left:4px;">નવું</span></h3>
-    <p>શહેરમાં મોબાઈલ, ફર્નિચર, ઈલેક્ટ્રિક વગેરે લે-વેચ</p>
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+      <span style="font-size:24px;">🛍️</span>
+      <span style="font-size:22px; font-weight:800; letter-spacing:0.4px;">શહેરી બજાર</span>
+    </div>
+    <div style="font-size:12.5px; color:#e0e7ff; margin-bottom:10px;">
+      શહેરમાં ખરીદો અને વેચો — સરળ અને સીધું
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:11px;">
+      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">📱 મોબાઈલ</span>
+      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">🪑 ફર્નિચર</span>
+      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">⚡ ઈલેક્ટ્રિક</span>
+      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">👕 કપડાં</span>
+    </div>
   </div>
-  <span style="background:#fff; color:#07552e; padding:7px 12px; border-radius:8px; font-weight:bold; font-size:13px;">જુઓ ➔</span>
+  <div style="
+    background: #ffffff;
+    color: #3730a3;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  ">
+    જુઓ →
+  </div>
 </div>
+
 
 <!-- લાઇવ યાર્ડ ભાવ કાર્ડ -->
 <div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px;">
