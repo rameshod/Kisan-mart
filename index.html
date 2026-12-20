@@ -2141,6 +2141,210 @@ window.repostMyAd = async function(id) {
     navigator.serviceWorker.register("service-worker.js");
   }
 </script>
+<!-- Kisan Mart Automatic Install Popup -->
+<div id="kmInstallModal" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+">
+  <div style="
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 20px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+  ">
+    <img src="icon-512.png" alt="Kisan Mart" style="width: 72px; height: 72px; border-radius: 16px; margin-bottom: 12px;">
+    <h3 style="margin: 0 0 8px; color: #1b5e20; font-size: 20px;">Kisan Mart App</h3>
+    <p style="margin: 0 0 20px; color: #444; font-size: 14px; line-height: 1.5;">
+      ખેડૂતોનું પોતાનું બજાર — હવે તમારા મોબાઇલમાં એપની જેમ વાપરો! ઝડપી અને સરળ.
+    </p>
+    <button id="kmInstallNowBtn" style="
+      width: 100%;
+      background: #1b5e20;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+    ">📲 હમણાં ઇન્સ્ટોલ કરો</button>
+    <button id="kmInstallCloseBtn" style="
+      width: 100%;
+      background: #f1f5f9;
+      color: #333;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    ">પછીથી</button>
+    <p id="kmManualHelp" style="display:none; margin: 12px 0 0; font-size: 12px; color: #555; line-height: 1.4;">
+      તમારા બ્રાઉઝરના ઉપરના <b>ત્રણ ટપકાં (⋮)</b> પર ક્લિક કરો અને <b>"Add to Home screen"</b> અથવા <b>"Install app"</b> પસંદ કરો.
+    </p>
+  </div>
+</div>
+
+<script>
+  let kmDeferredPrompt = null;
+  const kmModal = document.getElementById('kmInstallModal');
+  const kmInstallBtn = document.getElementById('kmInstallNowBtn');
+  const kmCloseBtn = document.getElementById('kmInstallCloseBtn');
+  const kmManualHelp = document.getElementById('kmManualHelp');
+
+  // ચેક કરો કે યુઝર પહેલેથી App મોડમાં તો નથી ખોલી રહ્યો ને
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  // Chrome નું ઇન્સ્ટોલ ઓપ્શન પકડો
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    kmDeferredPrompt = e;
+  });
+
+  // પેજ ખુલે એટલે 2 સેકન્ડ પછી પોપ-અપ બતાવો (એકવાર 'પછીથી' દબાવ્યું હોય તો પણ નવી સેશનમાં બતાવશે)
+  window.addEventListener('load', () => {
+    if (!isStandalone && !sessionStorage.getItem('kmPopupClosed')) {
+      setTimeout(() => {
+        kmModal.style.display = 'flex';
+      }, 2000);
+    }
+  });
+
+  // 'હમણાં ઇન્સ્ટોલ કરો' બટન
+  kmInstallBtn.addEventListener('click', async () => {
+    if (kmDeferredPrompt) {
+      kmDeferredPrompt.prompt();
+      const { outcome } = await kmDeferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        kmModal.style.display = 'none';
+      }
+      kmDeferredPrompt = null;
+    } else {
+      // જો ઓટો-ઇન્સ્ટોલ સપોર્ટ ન હોય તો મેન્યુઅલ ગાઇડ બતાવો
+      kmManualHelp.style.display = 'block';
+    }
+  });
+
+  // 'પછીથી' બટન
+  kmCloseBtn.addEventListener('click', () => {
+    kmModal.style.display = 'none';
+    sessionStorage.setItem('kmPopupClosed', 'true');
+  });
+ <!-- Kisan Mart Automatic Install Popup -->
+<div id="kmInstallModal" style="
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+">
+  <div style="
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 20px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+  ">
+    <img src="icon-512.png" alt="Kisan Mart" style="width: 72px; height: 72px; border-radius: 16px; margin-bottom: 12px;">
+    <h3 style="margin: 0 0 8px; color: #1b5e20; font-size: 20px;">Kisan Mart App</h3>
+    <p style="margin: 0 0 20px; color: #444; font-size: 14px; line-height: 1.5;">
+      ખેડૂતોનું પોતાનું બજાર — હવે તમારા મોબાઇલમાં એપની જેમ વાપરો! ઝડપી અને સરળ.
+    </p>
+    <button id="kmInstallNowBtn" style="
+      width: 100%;
+      background: #1b5e20;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 10px;
+    ">📲 હમણાં ઇન્સ્ટોલ કરો</button>
+    <button id="kmInstallCloseBtn" style="
+      width: 100%;
+      background: #f1f5f9;
+      color: #333;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    ">પછીથી</button>
+    <p id="kmManualHelp" style="display:none; margin: 12px 0 0; font-size: 12px; color: #555; line-height: 1.4;">
+      તમારા બ્રાઉઝરના ઉપરના <b>ત્રણ ટપકાં (⋮)</b> પર ક્લિક કરો અને <b>"Add to Home screen"</b> અથવા <b>"Install app"</b> પસંદ કરો.
+    </p>
+  </div>
+</div>
+
+<script>
+  let kmDeferredPrompt = null;
+  const kmModal = document.getElementById('kmInstallModal');
+  const kmInstallBtn = document.getElementById('kmInstallNowBtn');
+  const kmCloseBtn = document.getElementById('kmInstallCloseBtn');
+  const kmManualHelp = document.getElementById('kmManualHelp');
+
+  // ચેક કરો કે યુઝર પહેલેથી App મોડમાં તો નથી ખોલી રહ્યો ને
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  // Chrome નું ઇન્સ્ટોલ ઓપ્શન પકડો
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    kmDeferredPrompt = e;
+  });
+
+  // પેજ ખુલે એટલે 2 સેકન્ડ પછી પોપ-અપ બતાવો (એકવાર 'પછીથી' દબાવ્યું હોય તો પણ નવી સેશનમાં બતાવશે)
+  window.addEventListener('load', () => {
+    if (!isStandalone && !sessionStorage.getItem('kmPopupClosed')) {
+      setTimeout(() => {
+        kmModal.style.display = 'flex';
+      }, 2000);
+    }
+  });
+
+  // 'હમણાં ઇન્સ્ટોલ કરો' બટન
+  kmInstallBtn.addEventListener('click', async () => {
+    if (kmDeferredPrompt) {
+      kmDeferredPrompt.prompt();
+      const { outcome } = await kmDeferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        kmModal.style.display = 'none';
+      }
+      kmDeferredPrompt = null;
+    } else {
+      // જો ઓટો-ઇન્સ્ટોલ સપોર્ટ ન હોય તો મેન્યુઅલ ગાઇડ બતાવો
+      kmManualHelp.style.display = 'block';
+    }
+  });
+
+  // 'પછીથી' બટન
+  kmCloseBtn.addEventListener('click', () => {
+    kmModal.style.display = 'none';
+    sessionStorage.setItem('kmPopupClosed', 'true');
+  });
+</script>
+
 
 </body>
 </html>
