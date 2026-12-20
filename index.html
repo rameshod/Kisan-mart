@@ -2749,12 +2749,19 @@ window.repostMyAd = async function(id) {
     feed.innerHTML = ksPosts.map(p => {
       const isExpanded = !!ksExpandedPosts[p.id];
       const commentsToShow = isExpanded ? p.comments : p.comments.slice(0, 1);
-      const authorName = p.author || 'ખેડૂત મિત્ર';
+            const authorName = p.author || 'ખેડૂત મિત્ર';
+      const isAdmin = (typeof isAdminUser === 'function') && isAdminUser();
       const isPostOwner = authorName.toLowerCase() === getSavedUserName().toLowerCase();
+      const canDelete = isPostOwner || isAdmin;
+
 
       return `
       <div style="background:#1e293b; border-radius:14px; padding:14px; color:#fff; border:1px solid #334155;">
-        <div style="font-size:13px; color:#fde68a; font-weight:700; margin-bottom:6px;">👤 ${authorName}</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="font-size:13px; color:#fde68a; font-weight:700;">👤 ${authorName}</div>
+          ${isAdmin ? `<button onclick="deleteKsPost(${p.id})" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Admin</button>` : ''}
+        </div>
+
         ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:6px;">${p.text}</div>` : ''}
         ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; border-radius:10px; margin:6px 0; max-height:300px; object-fit:cover; cursor:pointer;">` : ''}
         <div style="text-align:right; font-size:10.5px; color:#94a3b8; margin-bottom:8px;">${p.time}</div>
@@ -2770,7 +2777,8 @@ window.repostMyAd = async function(id) {
             <div onclick="toggleKsComments(${p.id})" style="background:#0f172a; padding:8px 10px; border-radius:10px; margin-bottom:6px; cursor:pointer;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div style="font-size:11.5px; color:#fde68a; font-weight:700; margin-bottom:2px;">${c.author || 'ખેડૂત મિત્ર'}</div>
-                ${isPostOwner ? `<button onclick="event.stopPropagation(); deleteKsComment(${p.id}, ${idx})" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;">🗑️</button>` : ''}
+                                ${canDelete ? `<button onclick="event.stopPropagation(); deleteKsComment(${p.id}, ${idx})" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;">🗑️</button>` : ''}
+
               </div>
               ${c.text ? `<div style="font-size:15px;">${c.text}</div>` : ''}
               ${c.image ? `<img src="${c.image}" onclick="event.stopPropagation(); viewKsFullPhoto(this.src)" style="max-width:100%; max-height:180px; border-radius:8px; margin-top:6px; cursor:pointer;">` : ''}
