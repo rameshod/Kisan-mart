@@ -6,6 +6,7 @@
 <title>Kisan Mart - ખેડૂતનું પોતાનું બજાર</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#166534">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
 *{box-sizing:border-box}
@@ -397,6 +398,17 @@ nav button,
 #mandi-list span {
   font-size: 15px !important;
 }
+.cat-img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 6px;
+  margin: 0 auto 8px;
+  display: block;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
 
 </style>
 </head>
@@ -405,9 +417,14 @@ nav button,
 
 <header>
   <div style="display:flex; align-items:center; gap:8px;">
-    <button class="menu-btn" onclick="toggleDrawer(true)">☰</button>
+    <button class="menu-btn" onclick="toggleDrawer(true)"><i class="fa-solid fa-bars"></i></button>
+
     <div>
-      <h2>🌱 Kisan Mart</h2>
+     <h2 style="display:flex; align-items:center; gap:8px;">
+  <img src="icon-512.png" alt="Logo" style="width:30px; height:30px; border-radius:8px;">
+  Kisan Mart
+</h2>
+ 
       <small>ખેડૂતનું પોતાનું બજાર</small>
     </div>
   </div>
@@ -432,14 +449,14 @@ nav button,
     </div>
   </div>
 <button id="themeToggleBtn" onclick="toggleTheme()" style="background:#15803d; color:#ffffff; font-weight:bold;"> 🌙 Dark Mode</button>
- <button onclick="openSellByMode(); toggleDrawer(false)">📢 જાહેરાત મૂકો</button>
-<button onclick="openPage('buyers'); toggleDrawer(false)">🔍 ખરીદદાર શોધો</button>
- <button onclick="openPage('favorites'); toggleDrawer(false)">❤️ મનપસંદ</button>
-  <button onclick="openPage('myads'); toggleDrawer(false)">📋 મારી જાહેરાત</button>
-  <button onclick="openPage('deal'); toggleDrawer(false)">🤝 સીધો સોદો</button>
-  <button onclick="openPage('help'); toggleDrawer(false)">❓ સહાય</button>
-   <button onclick="window.location.href='privacy.html'">🔒 Privacy Policy</button>
-  <button onclick="window.location.href='terms.html'">📄 Terms &amp; Conditions</button>
+ <button onclick="openSellByMode(); toggleDrawer(false)"><i class="fa-solid fa-bullhorn"></i> જાહેરાત મૂકો</button>
+<button onclick="openPage('buyers'); toggleDrawer(false)"><i class="fa-solid fa-magnifying-glass"></i> ખરીદદાર શોધો</button>
+<button onclick="openPage('favorites'); toggleDrawer(false)"><i class="fa-solid fa-heart"></i> મનપસંદ</button>
+<button onclick="openPage('myads'); toggleDrawer(false)"><i class="fa-solid fa-list-ul"></i> મારી જાહેરાત</button>
+<button onclick="openPage('deal'); toggleDrawer(false)"><i class="fa-solid fa-handshake"></i> સીધો સોદો</button>
+<button onclick="openPage('help'); toggleDrawer(false)"><i class="fa-solid fa-circle-question"></i> સહાય</button>
+<button onclick="window.location.href='privacy.html'"><i class="fa-solid fa-lock"></i> Privacy Policy</button>
+<button onclick="window.location.href='terms.html'"><i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions</button>
 
  <button onclick="toggleDrawer(false)" style="margin-top:auto; background:#fee2e2; color:#991b1b;">✕ બંધ કરો</button>
 </div>
@@ -453,101 +470,91 @@ nav button,
 </div>
 
 <div class="section">
-  <h3>📦 કેટેગરી મુજબ શોધો</h3>
-  <div class="cat-grid">
+  <h3><i class="fa-solid fa-layer-group"></i> કેટેગરી મુજબ શોધો</h3>
+<div class="cat-grid">
   <div class="cat-card" onclick="openCategory('all')">
-    <span class="cat-icon">📋</span>
+    <img src="all-ads.png" alt="બધી જાહેરાતો" class="cat-img">
     <span class="cat-label">બધી જાહેરાતો</span>
   </div>
   <div class="cat-card" onclick="openCategory('khetutpadan')">
-    <span class="cat-icon">🌾</span>
+    <img src="crops.png" alt="ખેત ઉત્પાદન" class="cat-img">
     <span class="cat-label">ખેત ઉત્પાદન</span>
   </div>
   <div class="cat-card" onclick="openCategory('gaybhes')">
-    <span class="cat-icon">🐄</span>
+    <img src="cow.png" alt="ગાય ભેંસ" class="cat-img">
     <span class="cat-label">ગાય ભેંસ</span>
   </div>
   <div class="cat-card" onclick="openCategory('ghodakutra')">
-    <span class="cat-icon">🐎</span>
+    <img src="horse.png" alt="ઘોડા કુતરા" class="cat-img">
     <span class="cat-label">ઘોડા કુતરા</span>
   </div>
-  <div class="cat-card" onclick="openCategory('thresar')">
-    <span class="cat-icon">⚙️</span>
+  <div class="cat-card" onclick="openCategory('thrasar')">
+    <img src="thresher.png" alt="થ્રેસર ઓપનર" class="cat-img">
     <span class="cat-label">થ્રેસર ઓપનર</span>
   </div>
   <div class="cat-card" onclick="openCategory('khetojar')">
-    <span class="cat-icon">🛠️</span>
+    <img src="tools.png" alt="ખેત ઓજાર" class="cat-img">
     <span class="cat-label">ખેત ઓજાર</span>
   </div>
   <div class="cat-card" onclick="openCategory('trolly')">
-    <span class="cat-icon">🛻</span>
+    <img src="trolley.png" alt="ટ્રોલી" class="cat-img">
     <span class="cat-label">ટ્રોલી</span>
   </div>
   <div class="cat-card" onclick="openCategory('fuvara')">
-    <span class="cat-icon">💧</span>
-    <span class="cat-label">ફુવારા લાઇન ડ્રીપ</span>
+    <img src="drip.png" alt="ફુવારા લાઈન ડ્રીપ" class="cat-img">
+    <span class="cat-label">ફુવારા લાઈન ડ્રીપ</span>
   </div>
   <div class="cat-card" onclick="openCategory('tractor')">
-    <span class="cat-icon">🚜</span>
+    <img src="tractor.png" alt="ટ્રેક્ટર" class="cat-img">
     <span class="cat-label">ટ્રેક્ટર</span>
   </div>
   <div class="cat-card" onclick="openCategory('nanutractor')">
-    <span class="cat-icon">🚜</span>
+    <img src="mini-tractor.png" alt="નાનું ટ્રેક્ટર" class="cat-img">
     <span class="cat-label">નાનું ટ્રેક્ટર</span>
   </div>
   <div class="cat-card" onclick="openCategory('twowheel')">
-    <span class="cat-icon">🏍️</span>
-    <span class="cat-label">ટુ વ્હીલ</span>
+    <img src="twowheel.png" alt="ટુ વ્હીલર" class="cat-img">
+    <span class="cat-label">ટુ વ્હીલર</span>
   </div>
   <div class="cat-card" onclick="openCategory('fourwheel')">
-    <span class="cat-icon">🚗</span>
-    <span class="cat-label">ફોર વ્હીલ</span>
+    <img src="fourwheel.png" alt="ફોર વ્હીલર" class="cat-img">
+    <span class="cat-label">ફોર વ્હીલર</span>
   </div>
   <div class="cat-card" onclick="openCategory('rixachhakdo')">
-    <span class="cat-icon">🛺</span>
-    <span class="cat-label">રીક્ષા છકડો</span>
+    <img src="rickshaw.png" alt="રિક્ષા છકડો" class="cat-img">
+    <span class="cat-label">રિક્ષા છકડો</span>
   </div>
   <div class="cat-card" onclick="openCategory('anyvahan')">
-    <span class="cat-icon">🚚</span>
-    <span class="cat-label">અન્ય વાહન સાધન</span>
+    <img src="other-vehicle.png" alt="અન્ય વાહન" class="cat-img">
+    <span class="cat-label">અન્ય વાહન</span>
   </div>
   <div class="cat-card" onclick="openCategory('jamin')">
-    <span class="cat-icon">🗺️</span>
+    <img src="land.png" alt="જમીન લે-વેચ" class="cat-img">
     <span class="cat-label">જમીન લે-વેચ</span>
   </div>
   <div class="cat-card" onclick="openCategory('makan')">
-    <span class="cat-icon">🏠</span>
+    <img src="house.png" alt="મકાન દુકાન પ્લોટ" class="cat-img">
     <span class="cat-label">મકાન દુકાન પ્લોટ</span>
   </div>
   <div class="cat-card" onclick="openCategory('jcb')">
-    <span class="cat-icon">🏗️</span>
-    <span class="cat-label">JCB ક્રેન હિટાચી</span>
+    <img src="jcb.png" alt="JCB કે હિટાચી" class="cat-img">
+    <span class="cat-label">JCB કે હિટાચી</span>
   </div>
   <div class="cat-card" onclick="openCategory('motor')">
-  <span class="cat-icon">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="8" y="6" width="8" height="12" rx="2" fill="#0ea5e9" fill-opacity="0.25"/>
-      <path d="M12 6V2"/>
-      <path d="M9 3h6"/>
-      <path d="M8 10h8"/>
-      <path d="M8 14h8"/>
-      <path d="M11 18v3"/>
-      <path d="M13 18v3"/>
-      <path d="M3 16c1.5-1.2 3-1.2 4.5 0"/>
-      <path d="M16.5 16c1.5-1.2 3-1.2 4.5 0"/>
-    </svg>
-  </span>
-  <span class="cat-label">મોટર પંપ બંબા</span>
-</div>
+    <img src="motor.png" alt="મોટર" class="cat-img">
+    <span class="cat-label">મોટર</span>
+  </div>
 
-  <div class="cat-card" onclick="openCategory('scrap')">
-    <span class="cat-icon">♻️</span>
+
+    <div class="cat-card" onclick="openCategory('scrap')">
+    <img src="scrap.png" alt="ભંગાર સ્ક્રેપ" class="cat-img">
     <span class="cat-label">ભંગાર સ્ક્રેપ</span>
   </div>
   <div class="cat-card" onclick="openCategory('anyvastu')">
-    <span class="cat-icon">📦</span>
+    <img src="other-items.png" alt="અન્ય વસ્તુ" class="cat-img">
     <span class="cat-label">અન્ય વસ્તુ</span>
   </div>
+
 </div>
 
 </div>
@@ -905,22 +912,23 @@ nav button,
 
 <!-- BOTTOM MENU -->
 <nav>
- <button id="navHome" class="active" onclick="openPage('home')">
-  <span>⌂</span>હોમ
- </button>
- <button id="navFav" onclick="openPage('favorites')">
-  <span>♡</span>મનપસંદ
- </button>
-<button id="navSell" onclick="openSellByMode()"><span>+</span><span>વેચો</span></button>
-
- <button id="navAds" onclick="openPage('myads')">
-  <span>▤</span>મારી જાહેરાત
- </button>
-   <button id="navSearch" onclick="openSearch()">
-    <span>🔍</span>શોધો
+  <button id="navHome" class="active" onclick="openPage('home')">
+    <span><i class="fa-solid fa-house"></i></span>હોમ
   </button>
-
+  <button id="navFav" onclick="openPage('favorites')">
+    <span><i class="fa-solid fa-heart"></i></span>મનપસંદ
+  </button>
+  <button id="navSell" onclick="openSellByMode()">
+    <span><i class="fa-solid fa-plus"></i></span><span>વેચો</span>
+  </button>
+  <button id="navAds" onclick="openPage('myads')">
+    <span><i class="fa-solid fa-list-ul"></i></span>મારી જાહેરાત
+  </button>
+  <button id="navSearch" onclick="openSearch()">
+    <span><i class="fa-solid fa-magnifying-glass"></i></span>શોધો
+  </button>
 </nav>
+
 <!-- Ad Detail Modal -->
 <div id="detail-modal" class="detail-modal">
   <button class="light" onclick="closeAdDetail()" style="margin-bottom:12px;">← પાછા જાઓ</button>
