@@ -2420,7 +2420,7 @@ window.repostMyAd = async function(id) {
         <h3 id="ksPostBoxTitle" style="margin:0; font-size:17px;">તમારી સમસ્યા લખો</h3>
         <button onclick="closeKsPostBox()" style="background:none; border:none; color:#cbd5e1; font-size:22px; cursor:pointer;">✕</button>
       </div>
-      <input id="ksUserNameInput" type="text" placeholder="તમારું નામ લખો (દા.ત. રમેશભાઈ)" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:10px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:14px; outline:none; margin-bottom:10px;">
+  
       <textarea id="ksText" rows="4" placeholder="અહીં તમારી ખેતીની સમસ્યા વિગતથી લખો..." style="width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:16px; outline:none;"></textarea>
 
       <!-- પસંદ કરેલો ફોટો પ્રિવ્યૂ -->
@@ -2527,7 +2527,7 @@ window.repostMyAd = async function(id) {
     ksEditingPostId = editId;
     const titleEl = document.getElementById('ksPostBoxTitle');
     const submitBtn = document.getElementById('ksSubmitBtn');
-    const nameInput = document.getElementById('ksUserNameInput');
+   
     const textInput = document.getElementById('ksText');
     const wrap = document.getElementById('ksPreviewWrap');
     const img = document.getElementById('ksPreviewImg');
@@ -2537,7 +2537,7 @@ window.repostMyAd = async function(id) {
       if (!post) return;
       titleEl.textContent = 'પ્રશ્ન Edit કરો';
       submitBtn.textContent = 'ફેરફાર સેવ કરો';
-      nameInput.value = post.author || getSavedUserName();
+      
       textInput.value = post.text || '';
       ksCurrentPostImg = post.image || '';
       if (ksCurrentPostImg) {
@@ -2549,7 +2549,7 @@ window.repostMyAd = async function(id) {
     } else {
       titleEl.textContent = 'તમારી સમસ્યા લખો';
       submitBtn.textContent = 'પોસ્ટ કરો';
-      nameInput.value = getSavedUserName();
+      
       textInput.value = '';
       ksCurrentPostImg = '';
       wrap.style.display = 'none';
@@ -2599,7 +2599,8 @@ window.repostMyAd = async function(id) {
 
   function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
-    const userName = (document.getElementById('ksUserNameInput').value || '').trim() || getSavedUserName() || 'ખેડૂત મિત્ર';
+   const userName = getSavedUserName() || 'ખેડૂત મિત્ર';
+
 
     if (containsBadWords(text) || containsBadWords(userName)) {
       alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
