@@ -2445,7 +2445,22 @@ window.repostMyAd = async function(id) {
   let ksExpandedPosts = {}; // કઈ પોસ્ટના બધા જવાબ ખુલ્લા છે તે યાદ રાખશે
   let ksPosts = JSON.parse(localStorage.getItem('ksPosts') || '[]');
 
-  function getSavedUserName() {
+    function getSavedUserName() {
+    let saved = localStorage.getItem('kisanName') || '';
+    if (saved.trim()) return saved.trim();
+
+    const userDisp = document.getElementById('user-display');
+    if (userDisp && userDisp.innerText.trim()) return userDisp.innerText.trim();
+
+    if (typeof currentUser !== 'undefined' && currentUser) {
+      if (currentUser.displayName && currentUser.displayName.trim()) {
+        return currentUser.displayName.trim();
+      }
+      if (currentUser.email) {
+        return currentUser.email.split('@')[0];
+      }
+    }
+
     return localStorage.getItem('ksUserName') || localStorage.getItem('userName') || '';
   }
 
@@ -2495,7 +2510,8 @@ window.repostMyAd = async function(id) {
 
   function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
-    const userName = (document.getElementById('ksUserNameInput').value || '').trim() || 'ખેડૂત મિત્ર';
+        const userName = (document.getElementById('ksUserNameInput').value || '').trim() || getSavedUserName() || 'ખેડૂત મિત્ર';
+
     localStorage.setItem('ksUserName', userName);
 
     if (!text && !ksCurrentPostImg) {
