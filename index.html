@@ -1836,7 +1836,9 @@ window.loginWithEmail = async () => {
 };
 
 window.deleteProduct = async (id) => {
+  if (!confirm("શું તમે આ જાહેરાત દૂર કરવા માંગો છો?")) return;
   try {
+
     await deleteDoc(doc(db, "products", id));
     favorites = favorites.filter((x) => x !== id);
     saveFavorites();
