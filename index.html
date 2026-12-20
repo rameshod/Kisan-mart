@@ -683,13 +683,44 @@ nav button,
 </div>
 
 
-<div class="notice" id="weather-card" style="display:flex; align-items:center; gap:14px; padding:14px;">
-  <div id="weather-icon" style="font-size:38px; line-height:1;">⏳</div>
-  <div style="flex:1;">
-    <b id="weather-title" style="font-size:15px;">હવામાન લોડ થાય છે...</b>
-    <p id="weather-details" style="margin:4px 0 0; font-size:13px;">તમારા જિલ્લાનું તાજું હવામાન મેળવી રહ્યા છીએ.</p>
+<div id="weather-card" style="background:#1e293b; color:#fff; border-radius:16px; padding:16px; border:1px solid #334155; margin-bottom:14px;">
+  <!-- લાલ બોર્ડર અને લાલ અક્ષરવાળું ચેતવણી બોક્સ (જરૂર હોય ત્યારે જ દેખાશે) -->
+  <div id="wAlertBox" style="display:none; background:rgba(220,38,38,0.12); border:1px solid #ef4444; color:#fca5a5; padding:10px 12px; border-radius:10px; font-weight:700; font-size:13.5px; margin-bottom:12px; line-height:1.45;"></div>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+    <div>
+      <div id="weather-title" style="font-size:13px; color:#94a3b8;">હવામાન લોડ થાય છે...</div>
+      <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+        <span id="wTemp" style="font-size:32px; font-weight:800; color:#fbbf24;">--°C</span>
+        <span id="weather-icon" style="font-size:32px; line-height:1;">⏳</span>
+      </div>
+    </div>
+    <div style="background:#0f172a; padding:8px 12px; border-radius:10px; text-align:center; border:1px solid #334155;">
+      <div style="font-size:11px; color:#94a3b8;">વરસાદની શક્યતા</div>
+      <div id="wRainProb" style="font-size:18px; font-weight:700; color:#38bdf8;">💧 --%</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13.5px;">
+    <div style="background:#0f172a; padding:10px; border-radius:10px;">
+      💧 ભેજ: <b id="wHumidity">--%</b>
+    </div>
+    <div style="background:#0f172a; padding:10px; border-radius:10px;">
+      💨 પવન: <b id="wWind">-- km/h</b>
+    </div>
+    <div style="background:#0f172a; padding:10px; border-radius:10px;">
+      🌅 સૂર્યોદય: <b id="wSunrise">--:--</b>
+    </div>
+    <div style="background:#0f172a; padding:10px; border-radius:10px;">
+      🌇 સૂર્યાસ્ત: <b id="wSunset">--:--</b>
+    </div>
+  </div>
+
+  <div id="wFarmerTip" style="margin-top:10px; background:#0f172a; padding:10px 12px; border-radius:10px; font-size:13px; color:#e2e8f0; border:1px solid #334155;">
+    🌾 <b>ખેડૂત સલાહ:</b> હવામાનની વિગત લોડ થઈ રહી છે...
   </div>
 </div>
+
 
 </section>
 
@@ -1455,34 +1486,84 @@ function getWeatherInfo(code) {
   return { icon: "🌤️", text: "સામાન્ય હવામાન" };
 }
 
+function getWindDirectionGu(deg) {
+  var dirs = ['ઉત્તર', 'ઉત્તર-પૂર્વ', 'પૂર્વ', 'દક્ષિણ-પૂર્વ', 'દક્ષિણ', 'દક્ષિણ-પશ્ચિમ', 'પશ્ચિમ', 'ઉત્તર-પશ્ચિમ'];
+  return dirs[Math.round((deg || 0) / 45) % 8];
+}
+
+function formatTime12HrGu(isoStr) {
+  if (!isoStr) return '--:--';
+  var d = new Date(isoStr);
+  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+}
+
 function loadWeather() {
   var district = localStorage.getItem("kisanDistrict") || "Rajkot";
   var coords = gujaratCoords[district] || [22.30, 70.80];
-  var iconEl = document.getElementById("weather-icon");
-  var titleEl = document.getElementById("weather-title");
-  var detailsEl = document.getElementById("weather-details");
-  if (!iconEl || !titleEl || !detailsEl) return;
 
   var url = "https://api.open-meteo.com/v1/forecast?latitude=" + coords[0] +
             "&longitude=" + coords[1] +
-            "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m" +
-            "&timezone=auto";
+            "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m" +
+            "&daily=precipitation_probability_max,sunrise,sunset" +
+            "&timezone=Asia%2FKolkata";
 
   fetch(url)
     .then(function(res) { return res.json(); })
     .then(function(data) {
       var cur = data.current;
       var info = getWeatherInfo(cur.weather_code);
-      iconEl.textContent = info.icon;
-      titleEl.textContent = district + " • " + Math.round(cur.temperature_2m) + "°C (" + info.text + ")";
-      detailsEl.textContent = "પવન: " + cur.wind_speed_10m + " km/h  |  ભેજ: " + cur.relative_humidity_2m + "%";
+      var temp = Math.round(cur.temperature_2m);
+      var humidity = cur.relative_humidity_2m;
+      var windSpeed = Math.round(cur.wind_speed_10m);
+      var windDir = getWindDirectionGu(cur.wind_direction_10m);
+      var rainProb = (data.daily && data.daily.precipitation_probability_max) ? (data.daily.precipitation_probability_max[0] || 0) : 0;
+      var sunrise = (data.daily && data.daily.sunrise) ? formatTime12HrGu(data.daily.sunrise[0]) : '--:--';
+      var sunset = (data.daily && data.daily.sunset) ? formatTime12HrGu(data.daily.sunset[0]) : '--:--';
+
+      document.getElementById("weather-icon").textContent = info.icon;
+      document.getElementById("weather-title").textContent = district + " • " + info.text;
+      document.getElementById("wTemp").textContent = temp + "°C";
+      document.getElementById("wRainProb").textContent = "💧 " + rainProb + "%";
+      document.getElementById("wHumidity").textContent = humidity + "%";
+      document.getElementById("wWind").textContent = windSpeed + " km/h (" + windDir + ")";
+      document.getElementById("wSunrise").textContent = sunrise;
+      document.getElementById("wSunset").textContent = sunset;
+
+      // લાલ અક્ષર અને લાલ બોર્ડરવાળી ચેતવણી
+      var alerts = [];
+      if (rainProb >= 60) alerts.push("⚠️ ચેતવણી: આજે વરસાદની વધુ શક્યતા (" + rainProb + "%) છે, પાકની કાળજી લો.");
+      if (windSpeed >= 25) alerts.push("⚠️ ચેતવણી: પવનની ઝડપ વધુ (" + windSpeed + " km/h) છે, દવા છાંટવાનું ટાળો.");
+      if (temp >= 40) alerts.push("⚠️ ચેતવણી: વધુ ગરમી (" + temp + "°C) છે, બપોરે કામ કરવાનું ટાળો.");
+      if (temp <= 8) alerts.push("⚠️ ચેતવણી: વધુ ઠંડી (" + temp + "°C) ની શક્યતા છે, પાકને બચાવો.");
+
+      var alertBox = document.getElementById("wAlertBox");
+      if (alertBox) {
+        if (alerts.length > 0) {
+          alertBox.innerHTML = alerts.join("<br>");
+          alertBox.style.display = "block";
+        } else {
+          alertBox.style.display = "none";
+        }
+      }
+
+      // ખેડૂત સલાહ
+      var tipEl = document.getElementById("wFarmerTip");
+      if (tipEl) {
+        if (rainProb >= 60 || windSpeed >= 25) {
+          tipEl.innerHTML = "🌾 <b>ખેડૂત સલાહ:</b> આજે પવન અથવા વરસાદની શક્યતા હોવાથી દવા છાંટવાનું ટાળો.";
+        } else {
+          tipEl.innerHTML = "🌾 <b>ખેડૂત સલાહ:</b> હવામાન સામાન્ય છે, ખેતીકામ અને દવા છાંટવા માટે સારો સમય છે.";
+        }
+      }
     })
     .catch(function() {
-      iconEl.textContent = "⚠️";
-      titleEl.textContent = "હવામાન અપડેટ ઉપલબ્ધ નથી";
-      detailsEl.textContent = "કૃપા કરીને ઇન્ટરનેટ કનેક્શન ચેક કરો.";
+      var titleEl = document.getElementById("weather-title");
+      var iconEl = document.getElementById("weather-icon");
+      if (iconEl) iconEl.textContent = "⚠️";
+      if (titleEl) titleEl.textContent = "હવામાન અપડેટ ઉપલબ્ધ નથી";
     });
 }
+
 
 // પેજ ખૂલે ત્યારે તરત હવામાન લોડ કરો અને દર 15 મિનિટે ઓટો-અપડેટ કરો
 loadWeather();
