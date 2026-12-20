@@ -2395,12 +2395,16 @@ window.repostMyAd = async function(id) {
 <!-- કિસાન સાથી મોડલ -->
 <div id="kisanSathiModal" style="display:none; position:fixed; inset:0; background:#0f172a; z-index:9999; overflow-y:auto; padding-bottom:90px;">
   <!-- Header -->
-  <div style="position:sticky; top:0; background:#fef3c7; color:#78350f; padding:12px 16px; display:flex; align-items:center; gap:12px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
-    <button onclick="closeKisanSathi()" style="background:rgba(120,53,15,0.12); border:none; color:#78350f; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer;">←</button>
-    <div>
-      <div style="font-size:18px; font-weight:900;">🤝 કિસાન સાથી</div>
-      <div style="font-size:12px; color:#92400e; font-weight:600;">સમસ્યા લખો, ફોટો મૂકો અને સલાહ મેળવો</div>
+  <div style="position:sticky; top:0; background:#fef3c7; color:#78350f; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <button onclick="closeKisanSathi()" style="background:rgba(120,53,15,0.12); border:none; color:#78350f; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; flex-shrink:0;">←</button>
+      <div style="min-width:0;">
+        <div style="font-size:18px; font-weight:900;">🤝 કિસાન સાથી</div>
+        <div style="font-size:11.5px; color:#92400e; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">સમસ્યા લખો, ફોટો મૂકો અને સલાહ મેળવો</div>
+      </div>
     </div>
+    <!-- જમણી બાજુ ઉપર ખૂણામાં નાનું 'મારા પ્રશ્નો' બટન -->
+    <button onclick="openMyKsPosts()" style="background:#d97706; color:#fff; border:none; padding:7px 11px; border-radius:9px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; flex-shrink:0; box-shadow:0 2px 6px rgba(217,119,6,0.35);">📋 મારા</button>
   </div>
 
   <!-- બધી પોસ્ટનું લિસ્ટ -->
@@ -2409,18 +2413,21 @@ window.repostMyAd = async function(id) {
   <!-- નીચેનું + (Plus) બટન -->
   <button onclick="openKsPostBox()" style="position:fixed; right:18px; bottom:24px; width:58px; height:58px; border-radius:50%; background:#d97706; color:#fff; border:none; font-size:32px; font-weight:bold; box-shadow:0 6px 18px rgba(217,119,6,0.45); cursor:pointer; z-index:10001;">+</button>
 
-  <!-- નવી સમસ્યા લખવાનું બોક્સ -->
+  <!-- નવી સમસ્યા લખવાનું / Edit કરવાનું બોક્સ -->
   <div id="ksPostOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:10002; align-items:flex-end; justify-content:center;">
     <div style="background:#1e293b; width:100%; max-width:500px; border-radius:20px 20px 0 0; padding:18px; color:#fff;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:17px;">તમારી સમસ્યા લખો</h3>
+        <h3 id="ksPostBoxTitle" style="margin:0; font-size:17px;">તમારી સમસ્યા લખો</h3>
         <button onclick="closeKsPostBox()" style="background:none; border:none; color:#cbd5e1; font-size:22px; cursor:pointer;">✕</button>
       </div>
       <input id="ksUserNameInput" type="text" placeholder="તમારું નામ લખો (દા.ત. રમેશભાઈ)" style="width:100%; box-sizing:border-box; padding:10px 12px; border-radius:10px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:14px; outline:none; margin-bottom:10px;">
-      <textarea id="ksText" rows="4" placeholder="અહીં તમારી ખેતીની સમસ્યા વિગતથી લખો..." style="width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:15px; outline:none;"></textarea>
+      <textarea id="ksText" rows="4" placeholder="અહીં તમારી ખેતીની સમસ્યા વિગતથી લખો..." style="width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:16px; outline:none;"></textarea>
 
       <!-- પસંદ કરેલો ફોટો પ્રિવ્યૂ -->
-      <img id="ksPreviewImg" style="display:none; width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-top:10px;">
+      <div id="ksPreviewWrap" style="display:none; position:relative; margin-top:10px;">
+        <img id="ksPreviewImg" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; cursor:pointer;" onclick="viewKsFullPhoto(this.src)">
+        <button onclick="removeKsPostPreviewImg()" style="position:absolute; top:6px; right:6px; background:#dc2626; color:#fff; border:none; border-radius:50%; width:28px; height:28px; font-weight:bold; cursor:pointer;">✕</button>
+      </div>
 
       <!-- Camera અને Gallery બટન -->
       <div style="display:flex; gap:10px; margin-top:12px;">
@@ -2434,18 +2441,56 @@ window.repostMyAd = async function(id) {
         </label>
       </div>
 
-      <button onclick="submitKsPost()" style="width:100%; margin-top:14px; padding:12px; border-radius:12px; border:none; background:#d97706; color:#fff; font-size:16px; font-weight:800; cursor:pointer;">પોસ્ટ કરો</button>
+      <button id="ksSubmitBtn" onclick="submitKsPost()" style="width:100%; margin-top:14px; padding:12px; border-radius:12px; border:none; background:#d97706; color:#fff; font-size:16px; font-weight:800; cursor:pointer;">પોસ્ટ કરો</button>
     </div>
+  </div>
+
+  <!-- મારા પ્રશ્નો (My Posts) મોડલ -->
+  <div id="ksMyPostsModal" style="display:none; position:fixed; inset:0; background:#0f172a; z-index:10003; overflow-y:auto; padding-bottom:30px;">
+    <div style="position:sticky; top:0; background:#fef3c7; color:#78350f; padding:12px 14px; display:flex; align-items:center; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
+      <button onclick="closeMyKsPosts()" style="background:rgba(120,53,15,0.12); border:none; color:#78350f; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer;">←</button>
+      <div>
+        <div style="font-size:18px; font-weight:900;">📋 મારા પ્રશ્નો</div>
+        <div style="font-size:11.5px; color:#92400e; font-weight:600;">તમારા પ્રશ્નો જુઓ, એડિટ કરો અથવા ડિલીટ કરો</div>
+      </div>
+    </div>
+    <div id="ksMyPostsFeed" style="padding:14px; display:flex; flex-direction:column; gap:14px;"></div>
+  </div>
+
+  <!-- મોટો ફોટો જોવા માટે -->
+  <div id="ksPhotoViewer" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:10005; align-items:center; justify-content:center; padding:16px;">
+    <img id="ksFullImg" src="" style="max-width:100%; max-height:90vh; border-radius:10px; object-fit:contain;">
+    <button style="position:fixed; top:16px; right:16px; background:#fff; color:#000; border:none; border-radius:50%; width:36px; height:36px; font-size:18px; font-weight:bold; cursor:pointer;">✕</button>
   </div>
 </div>
 
 <script>
   let ksCurrentPostImg = "";
+  let ksEditingPostId = null;
   let ksCommentImgs = {};
-  let ksExpandedPosts = {}; // કઈ પોસ્ટના બધા જવાબ ખુલ્લા છે તે યાદ રાખશે
+  let ksExpandedPosts = {};
   let ksPosts = JSON.parse(localStorage.getItem('ksPosts') || '[]');
 
-    function getSavedUserName() {
+  // ખરાબ / અશ્લીલ શબ્દોનું લિસ્ટ (Bad Words Filter)
+  const KS_BAD_WORDS = [
+    'gandu', 'madarchod', 'bhenchod', 'bhosdi', 'chutiya', 'loda', 'lauda', 'lund', 'randi', 'kutta', 'kamina', 'harami', 'mc', 'bc',
+    'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'sex', 'porn',
+    'ગાંડુ', 'માદરચોદ', 'ભેનચોદ', 'ભોસડી', 'ચુતિયા', 'ચૂતિયા', 'લોડો', 'લોડા', 'રાંડી', 'હરામી', 'કમીના', 'કુતરા', 'સાલા'
+  ];
+
+  function containsBadWords(text) {
+    if (!text) return false;
+    const clean = text.toLowerCase();
+    return KS_BAD_WORDS.some(word => {
+      if (word.length <= 2) {
+        const re = new RegExp('(^|\\s|[.,!?])' + word + '($|\\s|[.,!?])', 'i');
+        return re.test(clean);
+      }
+      return clean.includes(word);
+    });
+  }
+
+  function getSavedUserName() {
     let saved = localStorage.getItem('kisanName') || '';
     if (saved.trim()) return saved.trim();
 
@@ -2471,17 +2516,61 @@ window.repostMyAd = async function(id) {
   function closeKisanSathi() {
     document.getElementById('kisanSathiModal').style.display = 'none';
   }
-  function openKsPostBox() {
-    document.getElementById('ksPostOverlay').style.display = 'flex';
-    const nameInput = document.getElementById('ksUserNameInput');
-    if (nameInput) nameInput.value = getSavedUserName();
-    setTimeout(() => document.getElementById('ksText').focus(), 100);
+
+  function viewKsFullPhoto(src) {
+    if (!src) return;
+    document.getElementById('ksFullImg').src = src;
+    document.getElementById('ksPhotoViewer').style.display = 'flex';
   }
+
+  function openKsPostBox(editId = null) {
+    ksEditingPostId = editId;
+    const titleEl = document.getElementById('ksPostBoxTitle');
+    const submitBtn = document.getElementById('ksSubmitBtn');
+    const nameInput = document.getElementById('ksUserNameInput');
+    const textInput = document.getElementById('ksText');
+    const wrap = document.getElementById('ksPreviewWrap');
+    const img = document.getElementById('ksPreviewImg');
+
+    if (editId) {
+      const post = ksPosts.find(p => p.id === editId);
+      if (!post) return;
+      titleEl.textContent = 'પ્રશ્ન Edit કરો';
+      submitBtn.textContent = 'ફેરફાર સેવ કરો';
+      nameInput.value = post.author || getSavedUserName();
+      textInput.value = post.text || '';
+      ksCurrentPostImg = post.image || '';
+      if (ksCurrentPostImg) {
+        img.src = ksCurrentPostImg;
+        wrap.style.display = 'block';
+      } else {
+        wrap.style.display = 'none';
+      }
+    } else {
+      titleEl.textContent = 'તમારી સમસ્યા લખો';
+      submitBtn.textContent = 'પોસ્ટ કરો';
+      nameInput.value = getSavedUserName();
+      textInput.value = '';
+      ksCurrentPostImg = '';
+      wrap.style.display = 'none';
+    }
+
+    document.getElementById('ksPostOverlay').style.display = 'flex';
+    setTimeout(() => textInput.focus(), 100);
+  }
+
   function closeKsPostBox() {
     document.getElementById('ksPostOverlay').style.display = 'none';
     document.getElementById('ksText').value = '';
-    document.getElementById('ksPreviewImg').style.display = 'none';
+    document.getElementById('ksPreviewWrap').style.display = 'none';
     ksCurrentPostImg = '';
+    ksEditingPostId = null;
+  }
+
+  function removeKsPostPreviewImg() {
+    ksCurrentPostImg = '';
+    document.getElementById('ksPreviewImg').src = '';
+    document.getElementById('ksPreviewWrap').style.display = 'none';
   }
 
   function toggleKsComments(postId) {
@@ -2493,12 +2582,12 @@ window.repostMyAd = async function(id) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-        reader.onload = function(e) {
+    reader.onload = function(e) {
       if (type === 'post') {
         ksCurrentPostImg = e.target.result;
         const img = document.getElementById('ksPreviewImg');
         img.src = ksCurrentPostImg;
-        img.style.display = 'block';
+        document.getElementById('ksPreviewWrap').style.display = 'block';
       } else {
         ksCommentImgs[postId] = e.target.result;
         const prev = document.getElementById('cPrev-' + postId);
@@ -2510,7 +2599,12 @@ window.repostMyAd = async function(id) {
 
   function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
-        const userName = (document.getElementById('ksUserNameInput').value || '').trim() || getSavedUserName() || 'ખેડૂત મિત્ર';
+    const userName = (document.getElementById('ksUserNameInput').value || '').trim() || getSavedUserName() || 'ખેડૂત મિત્ર';
+
+    if (containsBadWords(text) || containsBadWords(userName)) {
+      alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
+      return;
+    }
 
     localStorage.setItem('ksUserName', userName);
 
@@ -2518,17 +2612,99 @@ window.repostMyAd = async function(id) {
       alert('કૃપા કરીને સમસ્યા લખો અથવા ફોટો પસંદ કરો.');
       return;
     }
-    ksPosts.unshift({
-      id: Date.now(),
-      author: userName,
-      text: text,
-      image: ksCurrentPostImg,
-      time: new Date().toLocaleString('gu-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
-      comments: []
-    });
+
+    if (ksEditingPostId) {
+      const post = ksPosts.find(p => p.id === ksEditingPostId);
+      if (post) {
+        post.author = userName;
+        post.text = text;
+        post.image = ksCurrentPostImg;
+      }
+    } else {
+      ksPosts.unshift({
+        id: Date.now(),
+        author: userName,
+        text: text,
+        image: ksCurrentPostImg,
+        time: new Date().toLocaleString('gu-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+        comments: []
+      });
+    }
+
     localStorage.setItem('ksPosts', JSON.stringify(ksPosts));
     closeKsPostBox();
     renderKsFeed();
+    renderMyKsPosts();
+  }
+
+  function deleteKsPost(postId) {
+    if (!confirm('શું તમે આ પ્રશ્ન ડિલીટ કરવા માંગો છો?')) return;
+    ksPosts = ksPosts.filter(p => p.id !== postId);
+    localStorage.setItem('ksPosts', JSON.stringify(ksPosts));
+    renderKsFeed();
+    renderMyKsPosts();
+  }
+
+  function deleteKsComment(postId, commentIndex) {
+    if (!confirm('શું તમે આ જવાબ (કમેન્ટ) ડિલીટ કરવા માંગો છો?')) return;
+    const post = ksPosts.find(p => p.id === postId);
+    if (!post) return;
+    post.comments.splice(commentIndex, 1);
+    localStorage.setItem('ksPosts', JSON.stringify(ksPosts));
+    renderKsFeed();
+    renderMyKsPosts();
+  }
+
+  function openMyKsPosts() {
+    document.getElementById('ksMyPostsModal').style.display = 'block';
+    renderMyKsPosts();
+  }
+  function closeMyKsPosts() {
+    document.getElementById('ksMyPostsModal').style.display = 'none';
+  }
+
+  function renderMyKsPosts() {
+    const feed = document.getElementById('ksMyPostsFeed');
+    if (!feed) return;
+    const myName = getSavedUserName().toLowerCase();
+    const myList = myName ? ksPosts.filter(p => (p.author || '').toLowerCase() === myName) : [];
+
+    if (myList.length === 0) {
+      feed.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:40px 20px;">
+        <div style="font-size:38px; margin-bottom:10px;">📭</div>
+        તમે હજુ કોઈ પ્રશ્ન મૂક્યો નથી.
+      </div>`;
+      return;
+    }
+
+    feed.innerHTML = myList.map(p => `
+      <div style="background:#1e293b; border-radius:14px; padding:14px; color:#fff; border:1px solid #334155;">
+        <div style="font-size:13px; color:#fde68a; font-weight:700; margin-bottom:6px;">👤 ${p.author || 'ખેડૂત મિત્ર'}</div>
+        ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:8px;">${p.text}</div>` : ''}
+        ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; border-radius:10px; margin:6px 0; max-height:260px; object-fit:cover; cursor:pointer;">` : ''}
+        <div style="text-align:right; font-size:10.5px; color:#94a3b8; margin-bottom:10px;">${p.time}</div>
+        <div style="display:flex; gap:8px; border-top:1px solid #334155; padding-top:10px;">
+          <button onclick="openKsPostBox(${p.id})" style="flex:1; background:#2563eb; color:#fff; border:none; padding:9px; border-radius:9px; font-weight:700; cursor:pointer;">✏️ Edit / ફોટો બદલો</button>
+          <button onclick="deleteKsPost(${p.id})" style="flex:1; background:#dc2626; color:#fff; border:none; padding:9px; border-radius:9px; font-weight:700; cursor:pointer;">🗑️ ડિલીટ કરો</button>
+        </div>
+
+        ${p.comments.length > 0 ? `
+          <div style="border-top:1px solid #334155; margin-top:10px; padding-top:8px;">
+            <div style="font-size:12px; color:#cbd5e1; margin-bottom:6px; font-weight:700;">💬 જવાબો (${p.comments.length})</div>
+            ${p.comments.map((c, idx) => `
+              <div style="background:#0f172a; padding:7px 10px; border-radius:8px; margin-bottom:5px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:11px; color:#fde68a; font-weight:700;">${c.author || 'ખેડૂત મિત્ર'}</div>
+                  ${c.text ? `<div style="font-size:14px;">${c.text}</div>` : ''}
+                  ${c.image ? `<img src="${c.image}" onclick="viewKsFullPhoto(this.src)" style="max-width:100%; max-height:120px; border-radius:6px; margin-top:4px; cursor:pointer;">` : ''}
+                </div>
+                <button onclick="deleteKsComment(${p.id}, ${idx})" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:4px 8px; font-size:12px; cursor:pointer; flex-shrink:0;">🗑️</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `).join('');
   }
 
   function addKsComment(postId) {
@@ -2536,6 +2712,12 @@ window.repostMyAd = async function(id) {
     const text = input.value.trim();
     const img = ksCommentImgs[postId] || '';
     if (!text && !img) return;
+
+    if (containsBadWords(text)) {
+      alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
+      return;
+    }
+
     let userName = getSavedUserName();
     if (!userName) {
       userName = (prompt('તમારું નામ લખો:') || '').trim() || 'ખેડૂત મિત્ર';
@@ -2551,7 +2733,7 @@ window.repostMyAd = async function(id) {
     });
     localStorage.setItem('ksPosts', JSON.stringify(ksPosts));
     ksCommentImgs[postId] = '';
-    ksExpandedPosts[postId] = true; // નવો જવાબ મોકલે એટલે બધા જવાબ દેખાય
+    ksExpandedPosts[postId] = true;
     renderKsFeed();
   }
 
@@ -2568,12 +2750,13 @@ window.repostMyAd = async function(id) {
       const isExpanded = !!ksExpandedPosts[p.id];
       const commentsToShow = isExpanded ? p.comments : p.comments.slice(0, 1);
       const authorName = p.author || 'ખેડૂત મિત્ર';
+      const isPostOwner = authorName.toLowerCase() === getSavedUserName().toLowerCase();
 
       return `
       <div style="background:#1e293b; border-radius:14px; padding:14px; color:#fff; border:1px solid #334155;">
         <div style="font-size:13px; color:#fde68a; font-weight:700; margin-bottom:6px;">👤 ${authorName}</div>
-        ${p.text ? `<div style="font-size:15px; line-height:1.5; margin-bottom:6px;">${p.text}</div>` : ''}
-        ${p.image ? `<img src="${p.image}" style="width:100%; border-radius:10px; margin:6px 0; max-height:300px; object-fit:cover;">` : ''}
+        ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:6px;">${p.text}</div>` : ''}
+        ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; border-radius:10px; margin:6px 0; max-height:300px; object-fit:cover; cursor:pointer;">` : ''}
         <div style="text-align:right; font-size:10.5px; color:#94a3b8; margin-bottom:8px;">${p.time}</div>
 
         <!-- કમેન્ટ સેક્શન -->
@@ -2583,11 +2766,14 @@ window.repostMyAd = async function(id) {
             ${p.comments.length > 1 ? `<span style="font-size:11.5px; color:#fbbf24;">${isExpanded ? 'ઓછા જુઓ ▲' : 'બધા જવાબો જુઓ ▼'}</span>` : ''}
           </div>
 
-          ${commentsToShow.map(c => `
+          ${commentsToShow.map((c, idx) => `
             <div onclick="toggleKsComments(${p.id})" style="background:#0f172a; padding:8px 10px; border-radius:10px; margin-bottom:6px; cursor:pointer;">
-              <div style="font-size:11.5px; color:#fde68a; font-weight:700; margin-bottom:2px;">${c.author || 'ખેડૂત મિત્ર'}</div>
-              ${c.text ? `<div style="font-size:14px;">${c.text}</div>` : ''}
-              ${c.image ? `<img src="${c.image}" style="max-width:100%; max-height:180px; border-radius:8px; margin-top:6px;">` : ''}
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-size:11.5px; color:#fde68a; font-weight:700; margin-bottom:2px;">${c.author || 'ખેડૂત મિત્ર'}</div>
+                ${isPostOwner ? `<button onclick="event.stopPropagation(); deleteKsComment(${p.id}, ${idx})" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;">🗑️</button>` : ''}
+              </div>
+              ${c.text ? `<div style="font-size:15px;">${c.text}</div>` : ''}
+              ${c.image ? `<img src="${c.image}" onclick="event.stopPropagation(); viewKsFullPhoto(this.src)" style="max-width:100%; max-height:180px; border-radius:8px; margin-top:6px; cursor:pointer;">` : ''}
               <div style="text-align:right; font-size:10px; color:#64748b; margin-top:3px;">${c.time}</div>
             </div>
           `).join('')}
@@ -2610,6 +2796,7 @@ window.repostMyAd = async function(id) {
     }).join('');
   }
 </script>
+
 
 
 
