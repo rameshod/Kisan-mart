@@ -2610,19 +2610,33 @@ window.repostMyAd = async function(id) {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
-      if (type === 'post') {
-        ksCurrentPostImg = e.target.result;
-        const img = document.getElementById('ksPreviewImg');
-        img.src = ksCurrentPostImg;
-        document.getElementById('ksPreviewWrap').style.display = 'block';
-      } else {
-        ksCommentImgs[postId] = e.target.result;
-        const prev = document.getElementById('cPrev-' + postId);
-        if (prev) { prev.src = e.target.result; prev.style.display = 'block'; }
-      }
+      const imgObj = new Image();
+      imgObj.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxWidth = 800; // ફોટો ક્લિયર રહે અને સાઈઝ નાની થાય
+        const scale = Math.min(1, maxWidth / imgObj.width);
+        canvas.width = imgObj.width * scale;
+        canvas.height = imgObj.height * scale;
+        canvas.getContext('2d').drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
+
+        if (type === 'post') {
+          ksCurrentPostImg = compressedDataUrl;
+          const img = document.getElementById('ksPreviewImg');
+          img.src = ksCurrentPostImg;
+          document.getElementById('ksPreviewWrap').style.display = 'block';
+        } else {
+          ksCommentImgs[postId] = compressedDataUrl;
+          const prev = document.getElementById('cPrev-' + postId);
+          if (prev) { prev.src = compressedDataUrl; prev.style.display = 'block'; }
+        }
+      };
+      imgObj.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
+
 
   async function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
