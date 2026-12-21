@@ -88,7 +88,6 @@ nav{
  left:0;
  right:0;
  background:#0d5c2f;
-
  box-shadow:0 -2px 10px #0002;
  display:flex;
  justify-content:space-around;
@@ -102,10 +101,7 @@ nav button{
   font-size:12px;
 }
 nav button.active{color:#ffffff;font-weight:bold}
-
-
 nav button span{display:block;font-size:22px}
-
 .hidden{display:none!important}
 .notice{background:#edf5e9;padding:14px;border-radius:12px}
 #message, #auth-modal{
@@ -118,7 +114,7 @@ nav button span{display:block;font-size:22px}
  z-index:20;
  padding:20px;
 }
- #message { z-index: 30; }
+#message { z-index: 30; }
 .dialog{
  background:white;
  border-radius:16px;
@@ -133,7 +129,6 @@ nav button span{display:block;font-size:22px}
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
-
 .cat-card {
   display: flex;
   flex-direction: column;
@@ -156,21 +151,18 @@ nav button span{display:block;font-size:22px}
   line-height: 1.3;
   color: #183c29;
 }
-.cat-card::after {
-  content: none;
-}
+.cat-card::after { content: none; }
 
 /* Side Menu (☰) */
 .menu-btn {
   background: transparent;
   color: #ffffff;
   font-size: 24px;
-    border: none;
+  border: none;
   cursor: pointer;
 }
 .side-drawer {
   position: fixed;
-
   top: 0;
   left: -280px;
   width: 260px;
@@ -183,6 +175,7 @@ nav button span{display:block;font-size:22px}
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-y: auto;
 }
 .side-drawer.open { left: 0; }
 .drawer-overlay {
@@ -275,6 +268,7 @@ nav button span{display:block;font-size:22px}
   padding: 10px;
 }
 .photo-viewer.open { display: flex; }
+
 /* શહેરી બજાર બેનર અને લિસ્ટ */
 .shaheri-banner {
   background: linear-gradient(135deg, #07552e, #15803d);
@@ -308,8 +302,7 @@ body.dark-mode .shaheri-list-item {
   border-color: #334155 !important;
   color: #f1f5f9 !important;
 }
-
- .photo-viewer img {
+.photo-viewer img {
   max-width: 100%;
   max-height: 92%;
   border-radius: 8px;
@@ -327,6 +320,7 @@ body.dark-mode .shaheri-list-item {
   font-weight: bold;
   padding: 0;
 }
+
 /* Dark Mode Styles */
 body.dark-mode {
   background: #0f172a !important;
@@ -377,21 +371,9 @@ body.dark-mode #weather-details {
   color: #f1f5f9 !important;
 }
 
-/* બધા ફોન્ટ જરાક મોટા કરવા માટે */
-html {
-  font-size: 18px !important;
-}
-
-body {
-  font-size: 17px !important;
-  line-height: 1.5 !important;
-}
-
-input, select, textarea, button {
-  font-size: 16px !important;
-}
-
-/* નાના લખાણ (નીચેનું મેનુ, કેટેગરી કાર્ડ અને યાર્ડ ભાવ) મોટા કરવા */
+html { font-size: 18px !important; }
+body { font-size: 17px !important; line-height: 1.5 !important; }
+input, select, textarea, button { font-size: 16px !important; }
 nav button,
 .cat-card .cat-label,
 #mandi-list div,
@@ -409,7 +391,6 @@ nav button,
   display: block;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
-
 </style>
 </head>
 
@@ -418,27 +399,20 @@ nav button,
 <header>
   <div style="display:flex; align-items:center; gap:8px;">
     <button class="menu-btn" onclick="toggleDrawer(true)"><i class="fa-solid fa-bars"></i></button>
-
     <div>
-     <h2 style="display:flex; align-items:center; gap:8px;">
-  <img src="icon-512.png" alt="Logo" style="width:30px; height:30px; border-radius:8px;">
-  Kisan Mart
-</h2>
- 
+      <h2 style="display:flex; align-items:center; gap:8px;">
+        <img src="icon-512.png" alt="Logo" style="width:30px; height:30px; border-radius:8px;">
+        Kisan Mart
+      </h2>
       <small>ખેડૂતનું પોતાનું બજાર</small>
     </div>
   </div>
-
-     
-  
-
-
 </header>
 
 <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
 <div id="side-drawer" class="side-drawer">
   <h3 style="margin:0 0 8px 0;">☰ મેનુ</h3>
-   <div id="auth-header" style="display:flex; flex-direction:column; gap:8px; padding:10px; background:#f2f8f4; border-radius:10px; margin-bottom:10px; border:1px solid #cce3d4;">
+  <div id="auth-header" style="display:flex; flex-direction:column; gap:8px; padding:10px; background:#f2f8f4; border-radius:10px; margin-bottom:10px; border:1px solid #cce3d4;">
     <button id="login-btn" class="light" onclick="toggleAuthModal(true); toggleDrawer(false);" style="width:100%; background:#0d5c2f; color:#fff;">લૉગિન / રજિસ્ટ્રેશન</button>
     <div id="profile-container" style="display:none; flex-direction:column; gap:8px;">
       <span id="user-display" style="font-weight:bold; font-size:14px; color:#183c29;"></span>
@@ -448,410 +422,342 @@ nav button,
       </div>
     </div>
   </div>
-<button id="themeToggleBtn" onclick="toggleTheme()" style="background:#15803d; color:#ffffff; font-weight:bold;"> 🌙 Dark Mode</button>
- <button onclick="openSellByMode(); toggleDrawer(false)"><i class="fa-solid fa-bullhorn"></i> જાહેરાત મૂકો</button>
-<button onclick="openPage('buyers'); toggleDrawer(false)"><i class="fa-solid fa-magnifying-glass"></i> ખરીદદાર શોધો</button>
-<button onclick="openPage('favorites'); toggleDrawer(false)"><i class="fa-solid fa-heart"></i> મનપસંદ</button>
-<button onclick="openPage('myads'); toggleDrawer(false)"><i class="fa-solid fa-list-ul"></i> મારી જાહેરાત</button>
-<button onclick="openPage('deal'); toggleDrawer(false)"><i class="fa-solid fa-handshake"></i> સીધો સોદો</button>
-<button onclick="openPage('help'); toggleDrawer(false)"><i class="fa-solid fa-circle-question"></i> સહાય</button>
-<button onclick="window.location.href='privacy.html'"><i class="fa-solid fa-lock"></i> Privacy Policy</button>
-<button onclick="window.location.href='terms.html'"><i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions</button>
-
- <button onclick="toggleDrawer(false)" style="margin-top:auto; background:#fee2e2; color:#991b1b;">✕ બંધ કરો</button>
+  <button id="themeToggleBtn" onclick="toggleTheme()" style="background:#15803d; color:#ffffff; font-weight:bold;"> 🌙 Dark Mode</button>
+  <button onclick="openSellByMode(); toggleDrawer(false)"><i class="fa-solid fa-bullhorn"></i> જાહેરાત મૂકો</button>
+  <button onclick="openPage('buyers'); toggleDrawer(false)"><i class="fa-solid fa-magnifying-glass"></i> ખરીદદાર શોધો</button>
+  <button onclick="openPage('favorites'); toggleDrawer(false)"><i class="fa-solid fa-heart"></i> મનપસંદ</button>
+  <button onclick="openPage('myads'); toggleDrawer(false)"><i class="fa-solid fa-list-ul"></i> મારી જાહેરાત</button>
+  <button onclick="openPage('deal'); toggleDrawer(false)"><i class="fa-solid fa-handshake"></i> સીધો સોદો</button>
+  <button onclick="openPage('help'); toggleDrawer(false)"><i class="fa-solid fa-circle-question"></i> સહાય</button>
+  <button onclick="window.location.href='privacy.html'"><i class="fa-solid fa-lock"></i> Privacy Policy</button>
+  <button onclick="window.location.href='terms.html'"><i class="fa-solid fa-file-contract"></i> Terms &amp; Conditions</button>
+  <button onclick="toggleDrawer(false)" style="margin-top:auto; background:#fee2e2; color:#991b1b;">✕ બંધ કરો</button>
 </div>
 
 <main class="container">
 <!-- HOME -->
 <section id="home">
-<!-- કિસાન સાથી બેનર (કોમ્પેક્ટ + એક લાઈનમાં ટેગ્સ) -->
-<div onclick="openKisanSathi()" style="
-  background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
-  border: 1px solid #fcd34d;
-  border-radius: 14px;
-  padding: 13px 14px;
-  margin: 8px 0 12px 0;
-  color: #78350f;
-  cursor: pointer;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-">
-  <div style="min-width:0; flex:1;">
-    <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
-      <span style="font-size:22px;">🤝</span>
-      <span style="font-size:21px; font-weight:900; color:#78350f;">કિસાન સાથી</span>
-    </div>
-    <div style="font-size:12.5px; color:#92400e; font-weight:600; line-height:1.35;">
-      ખેતીની સમસ્યા પૂછો — બીજા ખેડૂતો પાસેથી જવાબ મેળવો
-    </div>
-    <div style="display:flex; gap:5px; flex-wrap:nowrap; margin-top:7px; overflow-x:auto;">
-      <span style="background:rgba(180,83,9,0.12); color:#78350f; font-size:10.5px; padding:3px 7px; border-radius:12px; font-weight:700; border:1px solid rgba(180,83,9,0.2); white-space:nowrap;">🌾 પાક રોગ</span>
-      <span style="background:rgba(180,83,9,0.12); color:#78350f; font-size:10.5px; padding:3px 7px; border-radius:12px; font-weight:700; border:1px solid rgba(180,83,9,0.2); white-space:nowrap;">🐛 જીવાત</span>
-      <span style="background:rgba(180,83,9,0.12); color:#78350f; font-size:10.5px; padding:3px 7px; border-radius:12px; font-weight:700; border:1px solid rgba(180,83,9,0.2); white-space:nowrap;">💧 પિયત</span>
-    </div>
-  </div>
-  <div style="
-    background:#d97706;
-    color:#ffffff;
-    font-weight:800;
-    font-size:13.5px;
-    padding:9px 14px;
-    border-radius:10px;
-    white-space:nowrap;
-    box-shadow:0 3px 8px rgba(217,119,6,0.3);
+  <!-- કિસાન સાથી બેનર -->
+  <div onclick="openKisanSathi()" style="
+    background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+    border: 1px solid #fcd34d;
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin: 8px 0 12px 0;
+    color: #78350f;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   ">
-    પૂછો →
-  </div>
-</div>
-
-
-
-<div class="section">
-  <h3><i class="fa-solid fa-layer-group"></i> કેટેગરી મુજબ શોધો</h3>
-<div class="cat-grid">
-  <div class="cat-card" onclick="openCategory('all')">
-    <span class="cat-icon">📋</span>
-    <span class="cat-label">બધી જાહેરાતો</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('khetutpadan')">
-    <span class="cat-icon">🌾</span>
-    <span class="cat-label">ખેત ઉત્પાદન</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('gaybhes')">
-    <span class="cat-icon">🐄</span>
-    <span class="cat-label">ગાય ભેંસ</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('ghodakutra')">
-    <span class="cat-icon">🐎</span>
-    <span class="cat-label">ઘોડા કુતરા</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('thrasar')">
-    <span class="cat-icon">⚙️</span>
-    <span class="cat-label">થ્રેસર ઓપનર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('khetojar')">
-    <span class="cat-icon">🛠️</span>
-    <span class="cat-label">ખેત ઓજાર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('trolly')">
-    <span class="cat-icon">🚛</span>
-    <span class="cat-label">ટ્રોલી</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('fuvara')">
-    <span class="cat-icon">💧</span>
-    <span class="cat-label">ફુવારા લાઈન ડ્રીપ</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('tractor')">
-    <span class="cat-icon">🚜</span>
-    <span class="cat-label">ટ્રેક્ટર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('nanutractor')">
-    <span class="cat-icon">🚜</span>
-    <span class="cat-label">નાનું ટ્રેક્ટર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('twowheel')">
-    <span class="cat-icon">🏍️</span>
-    <span class="cat-label">ટુ વ્હીલર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('fourwheel')">
-    <span class="cat-icon">🚗</span>
-    <span class="cat-label">ફોર વ્હીલર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('rixachhakdo')">
-    <span class="cat-icon">🛺</span>
-    <span class="cat-label">રિક્ષા છકડો</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('anyvahan')">
-    <span class="cat-icon">🚚</span>
-    <span class="cat-label">અન્ય વાહન</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('jamin')">
-    <span class="cat-icon">🗺️</span>
-    <span class="cat-label">જમીન લે-વેચ</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('makan')">
-    <span class="cat-icon">🏠</span>
-    <span class="cat-label">મકાન દુકાન પ્લોટ</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('jcb')">
-    <span class="cat-icon">🏗️</span>
-    <span class="cat-label">JCB કે હિટાચી</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('motor')">
-    <span class="cat-icon">⚡</span>
-    <span class="cat-label">મોટર</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('scrap')">
-    <span class="cat-icon">♻️</span>
-    <span class="cat-label">ભંગાર સ્ક્રેપ</span>
-  </div>
-  <div class="cat-card" onclick="openCategory('anyvastu')">
-    <span class="cat-icon">📦</span>
-    <span class="cat-label">અન્ય વસ્તુ</span>
-  </div>
-</div>
-
-  </div>
-
-<!-- શહેરી બજાર બેનર -->
-
-<div onclick="openPage('shaheri')" style="
-  background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0ea5e9 100%);
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 16px;
-  padding: 16px;
-  margin: 14px 0;
-  color: #ffffff;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(55, 48, 163, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: relative;
-  overflow: hidden;
-">
-  <div>
-    <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
-      <span style="font-size:24px;">🛍️</span>
-      <span style="font-size:22px; font-weight:800; letter-spacing:0.4px;">શહેરી બજાર</span>
-    </div>
-    <div style="font-size:12.5px; color:#e0e7ff; margin-bottom:10px;">
-      શહેરમાં ખરીદો અને વેચો — સરળ અને સીધું
-    </div>
-    <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:11px;">
-      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">📱 મોબાઈલ</span>
-      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">🪑 ફર્નિચર</span>
-      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">⚡ ઈલેક્ટ્રિક</span>
-      <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">👕 કપડાં</span>
-    </div>
-  </div>
-  <div style="
-    background: #ffffff;
-    color: #3730a3;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 10px 15px;
-    border-radius: 12px;
-    white-space: nowrap;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-  ">
-    જુઓ →
-  </div>
-</div>
-
-
-<!-- લાઇવ યાર્ડ ભાવ કાર્ડ -->
-<div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px;">
-  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-    <b style="font-size:15px;">📢 આજના યાર્ડ ભાવ (₹/ક્વિન્ટલ)</b>
-    <select id="mandi-district" onchange="loadMandiPrices(this.value)" style="padding:4px 8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
-      <option value="Rajkot">રાજકોટ</option>
-      <option value="Ahmedabad">અમદાવાદ</option>
-      <option value="Amreli">અમરેલી</option>
-      <option value="Anand">આણંદ</option>
-      <option value="Banaskantha">બનાસકાંઠા</option>
-      <option value="Bharuch">ભરૂચ</option>
-      <option value="Bhavnagar">ભાવનગર</option>
-      <option value="Botad">બોટાદ</option>
-      <option value="Dahod">દાહોદ</option>
-      <option value="Gandhinagar">ગાંધીનગર</option>
-      <option value="Gir Somnath">ગીર સોમનાથ</option>
-      <option value="Jamnagar">જામનગર</option>
-      <option value="Junagadh">જૂનાગઢ</option>
-      <option value="Kheda">ખેડા</option>
-      <option value="Kutch">કચ્છ</option>
-      <option value="Mehsana">મહેસાણા</option>
-      <option value="Morbi">મોરબી</option>
-      <option value="Navsari">નવસારી</option>
-      <option value="Panchmahal">પંચમહાલ</option>
-      <option value="Patan">પાટણ</option>
-      <option value="Porbandar">પોરબંદર</option>
-      <option value="Sabarkantha">સાબરકાંઠા</option>
-      <option value="Surat">સુરત</option>
-      <option value="Surendranagar">સુરેન્દ્રનગર</option>
-      <option value="Vadodara">વડોદરા</option>
-      <option value="Valsad">વલસાડ</option>
-    </select>
-  </div>
-  <div id="mandi-list" style="max-height:190px; overflow-y:auto; font-size:13px; line-height:1.6;">
-    ભાવ લોડ થઈ રહ્યા છે...
-  </div>
-</div>
-
-
-<div id="weather-card" style="background:#1e293b; color:#fff; border-radius:16px; padding:16px; border:1px solid #334155; margin-bottom:14px;">
-  <!-- લાલ બોર્ડર અને લાલ અક્ષરવાળું ચેતવણી બોક્સ (જરૂર હોય ત્યારે જ દેખાશે) -->
-  <div id="wAlertBox" style="display:none; background:rgba(220,38,38,0.12); border:1px solid #ef4444; color:#fca5a5; padding:10px 12px; border-radius:10px; font-weight:700; font-size:13.5px; margin-bottom:12px; line-height:1.45;"></div>
-
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-    <div>
-      <div id="weather-title" style="font-size:13px; color:#94a3b8;">હવામાન લોડ થાય છે...</div>
-      <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
-        <span id="wTemp" style="font-size:32px; font-weight:800; color:#fbbf24;">--°C</span>
-        <span id="weather-icon" style="font-size:32px; line-height:1;">⏳</span>
+    <div style="min-width:0; flex:1;">
+      <div style="display:flex; align-items:center; gap:6px; margin-bottom:3px;">
+        <span style="font-size:22px;">🤝</span>
+        <span style="font-size:21px; font-weight:900; color:#78350f;">કિસાન સાથી</span>
+      </div>
+      <div style="font-size:12.5px; color:#92400e; font-weight:600; line-height:1.35;">
+        ખેતીની સમસ્યા પૂછો — બીજા ખેડૂતો પાસેથી જવાબ મેળવો
+      </div>
+      <div style="display:flex; gap:5px; flex-wrap:nowrap; margin-top:7px; overflow-x:auto;">
+        <span style="background:rgba(180,83,9,0.12); color:#78350f; font-size:10.5px; padding:3px 7px; border-radius:12px; font-weight:700; border:1px solid rgba(180,83,9,0.2); white-space:nowrap;">🌾 પાક રોગ</span>
+        <span style="background:rgba(180,83,9,0.12); color:#78350f; font-size:10.5px; padding:3px 7px; border-radius:12px; font-weight:700; border:1px solid rgba(180,83,9,0.2); white-space:nowrap;">🐛 જીવાત</span>
+        <span style="background:rgba(180,83,9,0.12); color:#78350f; font-size:10.5px; padding:3px 7px; border-radius:12px; font-weight:700; border:1px solid rgba(180,83,9,0.2); white-space:nowrap;">💧 પિયત</span>
       </div>
     </div>
-    <div style="background:#0f172a; padding:8px 12px; border-radius:10px; text-align:center; border:1px solid #334155;">
-      <div style="font-size:11px; color:#94a3b8;">વરસાદની શક્યતા</div>
-      <div id="wRainProb" style="font-size:18px; font-weight:700; color:#38bdf8;">💧 --%</div>
+    <div style="background:#d97706; color:#ffffff; font-weight:800; font-size:13.5px; padding:9px 14px; border-radius:10px; white-space:nowrap; box-shadow:0 3px 8px rgba(217,119,6,0.3);">
+      પૂછો →
     </div>
   </div>
 
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13.5px;">
-    <div style="background:#0f172a; padding:10px; border-radius:10px;">
-      💧 ભેજ: <b id="wHumidity">--%</b>
-    </div>
-    <div style="background:#0f172a; padding:10px; border-radius:10px;">
-      💨 પવન: <b id="wWind">-- km/h</b>
-    </div>
-    <div style="background:#0f172a; padding:10px; border-radius:10px;">
-      🌅 સૂર્યોદય: <b id="wSunrise">--:--</b>
-    </div>
-    <div style="background:#0f172a; padding:10px; border-radius:10px;">
-      🌇 સૂર્યાસ્ત: <b id="wSunset">--:--</b>
+  <div class="section">
+    <h3><i class="fa-solid fa-layer-group"></i> કેટેગરી મુજબ શોધો</h3>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="openCategory('all', 'kisan')">
+        <span class="cat-icon">📋</span>
+        <span class="cat-label">બધી જાહેરાતો</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('khetutpadan', 'kisan')">
+        <span class="cat-icon">🌾</span>
+        <span class="cat-label">ખેત ઉત્પાદન</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('gaybhes', 'kisan')">
+        <span class="cat-icon">🐄</span>
+        <span class="cat-label">ગાય ભેંસ</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('ghodakutra', 'kisan')">
+        <span class="cat-icon">🐎</span>
+        <span class="cat-label">ઘોડા કુતરા</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('thrasar', 'kisan')">
+        <span class="cat-icon">⚙️</span>
+        <span class="cat-label">થ્રેસર ઓપનર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('khetojar', 'kisan')">
+        <span class="cat-icon">🛠️</span>
+        <span class="cat-label">ખેત ઓજાર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('rotavator_orni', 'kisan')">
+        <span class="cat-icon">⚙️</span>
+        <span class="cat-label">રોટાવેટર ઓરણી</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('biyaran_dava', 'kisan')">
+        <span class="cat-icon">🌱</span>
+        <span class="cat-label">બિયારણ દવા</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('nursery_ropa', 'kisan')">
+        <span class="cat-icon">🌿</span>
+        <span class="cat-label">નર્સરી રોપા</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('trolly', 'kisan')">
+        <span class="cat-icon">🚛</span>
+        <span class="cat-label">ટ્રોલી</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('fuvara', 'kisan')">
+        <span class="cat-icon">💧</span>
+        <span class="cat-label">ફુવારા લાઈન ડ્રીપ</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('tractor', 'kisan')">
+        <span class="cat-icon">🚜</span>
+        <span class="cat-label">ટ્રેક્ટર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('nanutractor', 'kisan')">
+        <span class="cat-icon">🚜</span>
+        <span class="cat-label">નાનું ટ્રેક્ટર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('twowheel', 'kisan')">
+        <span class="cat-icon">🏍️</span>
+        <span class="cat-label">ટુ વ્હીલર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('fourwheel', 'kisan')">
+        <span class="cat-icon">🚗</span>
+        <span class="cat-label">ફોર વ્હીલર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('rixachhakdo', 'kisan')">
+        <span class="cat-icon">🛺</span>
+        <span class="cat-label">રિક્ષા છકડો</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('truck_bus', 'kisan')">
+        <span class="cat-icon">🚌</span>
+        <span class="cat-label">ટ્રક બસ</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('bhade_vahan', 'kisan')">
+        <span class="cat-icon">🚐</span>
+        <span class="cat-label">ભાડે વાહન</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('anyvahan', 'kisan')">
+        <span class="cat-icon">🚚</span>
+        <span class="cat-label">અન્ય વાહન</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('jamin', 'kisan')">
+        <span class="cat-icon">🗺️</span>
+        <span class="cat-label">જમીન લે-વેચ</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('makan', 'kisan')">
+        <span class="cat-icon">🏠</span>
+        <span class="cat-label">મકાન દુકાન પ્લોટ</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('nokri_vyavasay', 'kisan')">
+        <span class="cat-icon">💼</span>
+        <span class="cat-label">નોકરી વ્યવસાય</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('jcb', 'kisan')">
+        <span class="cat-icon">🏗️</span>
+        <span class="cat-label">JCB કે હિટાચી</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('motor', 'kisan')">
+        <span class="cat-icon">⚡</span>
+        <span class="cat-label">મોટર</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('scrap', 'kisan')">
+        <span class="cat-icon">♻️</span>
+        <span class="cat-label">ભંગાર સ્ક્રેપ</span>
+      </div>
+      <div class="cat-card" onclick="openCategory('anyvastu', 'kisan')">
+        <span class="cat-icon">📦</span>
+        <span class="cat-label">અન્ય વસ્તુ</span>
+      </div>
     </div>
   </div>
 
-  <div id="wFarmerTip" style="margin-top:10px; background:#0f172a; padding:10px 12px; border-radius:10px; font-size:13px; color:#e2e8f0; border:1px solid #334155;">
-    🌾 <b>ખેડૂત સલાહ:</b> હવામાનની વિગત લોડ થઈ રહી છે...
+  <!-- શહેરી બજાર બેનર -->
+  <div onclick="openPage('shaheri')" style="
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #0ea5e9 100%);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(55, 48, 163, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  ">
+    <div>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:5px;">
+        <span style="font-size:24px;">🛍️</span>
+        <span style="font-size:22px; font-weight:800; letter-spacing:0.4px;">શહેરી બજાર</span>
+      </div>
+      <div style="font-size:12.5px; color:#e0e7ff; margin-bottom:10px;">
+        શહેરમાં ખરીદો અને વેચો — સરળ અને સીધું
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; font-size:11px;">
+        <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">📱 મોબાઈલ</span>
+        <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">🪑 ફર્નિચર</span>
+        <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">⚡ ઈલેક્ટ્રિક</span>
+        <span style="background:rgba(255,255,255,0.16); padding:3px 9px; border-radius:20px;">👕 કપડાં</span>
+      </div>
+    </div>
+    <div style="background:#ffffff; color:#3730a3; font-weight:800; font-size:13px; padding:10px 15px; border-radius:12px; white-space:nowrap; box-shadow:0 4px 10px rgba(0,0,0,0.15);">
+      જુઓ →
+    </div>
   </div>
-</div>
 
+  <!-- લાઇવ યાર્ડ ભાવ કાર્ડ -->
+  <div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <b style="font-size:15px;">📢 આજના યાર્ડ ભાવ (₹/ક્વિન્ટલ)</b>
+      <select id="mandi-district" onchange="loadMandiPrices(this.value)" style="padding:4px 8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
+        <option value="Rajkot">રાજકોટ</option>
+        <option value="Ahmedabad">અમદાવાદ</option>
+        <option value="Amreli">અમરેલી</option>
+        <option value="Anand">આણંદ</option>
+        <option value="Banaskantha">બનાસકાંઠા</option>
+        <option value="Bharuch">ભરૂચ</option>
+        <option value="Bhavnagar">ભાવનગર</option>
+        <option value="Botad">બોટાદ</option>
+        <option value="Dahod">દાહોદ</option>
+        <option value="Gandhinagar">ગાંધીનગર</option>
+        <option value="Gir Somnath">ગીર સોમનાથ</option>
+        <option value="Jamnagar">જામનગર</option>
+        <option value="Junagadh">જૂનાગઢ</option>
+        <option value="Kheda">ખેડા</option>
+        <option value="Kutch">કચ્છ</option>
+        <option value="Mehsana">મહેસાણા</option>
+        <option value="Morbi">મોરબી</option>
+        <option value="Navsari">નવસારી</option>
+        <option value="Panchmahal">પંચમહાલ</option>
+        <option value="Patan">પાટણ</option>
+        <option value="Porbandar">પોરબંદર</option>
+        <option value="Sabarkantha">સાબરકાંઠા</option>
+        <option value="Surat">સુરત</option>
+        <option value="Surendranagar">સુરેન્દ્રનગર</option>
+        <option value="Vadodara">વડોદરા</option>
+        <option value="Valsad">વલસાડ</option>
+      </select>
+    </div>
+    <div id="mandi-list" style="max-height:190px; overflow-y:auto; font-size:13px; line-height:1.6;">
+      ભાવ લોડ થઈ રહ્યા છે...
+    </div>
+  </div>
 
+  <!-- હવામાન કાર્ડ -->
+  <div id="weather-card" style="background:#1e293b; color:#fff; border-radius:16px; padding:16px; border:1px solid #334155; margin-bottom:14px;">
+    <div id="wAlertBox" style="display:none; background:rgba(220,38,38,0.12); border:1px solid #ef4444; color:#fca5a5; padding:10px 12px; border-radius:10px; font-weight:700; font-size:13.5px; margin-bottom:12px; line-height:1.45;"></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+      <div>
+        <div id="weather-title" style="font-size:13px; color:#94a3b8;">હવામાન લોડ થાય છે...</div>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+          <span id="wTemp" style="font-size:32px; font-weight:800; color:#fbbf24;">--°C</span>
+          <span id="weather-icon" style="font-size:32px; line-height:1;">⏳</span>
+        </div>
+      </div>
+      <div style="background:#0f172a; padding:8px 12px; border-radius:10px; text-align:center; border:1px solid #334155;">
+        <div style="font-size:11px; color:#94a3b8;">વરસાદની શક્યતા</div>
+        <div id="wRainProb" style="font-size:18px; font-weight:700; color:#38bdf8;">💧 --%</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13.5px;">
+      <div style="background:#0f172a; padding:10px; border-radius:10px;">
+        💧 ભેજ: <b id="wHumidity">--%</b>
+      </div>
+      <div style="background:#0f172a; padding:10px; border-radius:10px;">
+        💨 પવન: <b id="wWind">-- km/h</b>
+      </div>
+      <div style="background:#0f172a; padding:10px; border-radius:10px;">
+        🌅 સૂર્યોદય: <b id="wSunrise">--:--</b>
+      </div>
+      <div style="background:#0f172a; padding:10px; border-radius:10px;">
+        🌇 સૂર્યાસ્ત: <b id="wSunset">--:--</b>
+      </div>
+    </div>
+
+    <div id="wFarmerTip" style="margin-top:10px; background:#0f172a; padding:10px 12px; border-radius:10px; font-size:13px; color:#e2e8f0; border:1px solid #334155;">
+      🌾 <b>ખેડૂત સલાહ:</b> હવામાનની વિગત લોડ થઈ રહી છે...
+    </div>
+  </div>
 </section>
 
 <!-- SELL -->
 <section id="sell" class="hidden">
  <div class="section">
-  <h2>🌾 ઉત્પાદન મૂકો</h2>
+  <h2 id="sellTitle">🌾 ઉત્પાદન મૂકો</h2>
   <form id="productForm">
-   <label>ઉત્પાદનનું નામ</label>
-   <input id="pname" placeholder="દા.ત. ઘઉં" required>
-
+   <!-- ૧. પહેલા કેટેગરી -->
    <label>કેટેગરી</label>
-   <select id="pcategory">
-  <option value="khetutpadan">🌾 ખેત ઉત્પાદન</option>
-  <option value="gaybhes">🐄 ગાય ભેંસ</option>
-  <option value="ghodakutra">🐎 ઘોડા કુતરા</option>
-  <option value="thresar">⚙️ થ્રેસર ઓપનર</option>
-  <option value="khetojar">🛠️ ખેત ઓજાર</option>
-  <option value="trolly">🛻 ટ્રોલી</option>
-  <option value="fuvara">💧 ફુવારા લાઇન ડ્રીપ</option>
-  <option value="tractor">🚜 ટ્રેક્ટર</option>
-  <option value="nanutractor">🚜 નાનું ટ્રેક્ટર</option>
-  <option value="twowheel">🏍️ ટુ વ્હીલ</option>
-  <option value="fourwheel">🚗 ફોર વ્હીલ</option>
-  <option value="rixachhakdo">🛺 રીક્ષા છકડો</option>
-  <option value="anyvahan">🚚 અન્ય વાહન સાધન</option>
-  <option value="jamin">🗺️ જમીન લે-વેચ</option>
-  <option value="makan">🏠 મકાન દુકાન પ્લોટ</option>
-  <option value="jcb">🏗️ JCB ક્રેન હિટાચી</option>
-  <option value="motor">🔌 મોટર પંપ બંબા</option>
-  <option value="scrap">♻️ ભંગાર સ્ક્રેપ</option>
-  <option value="anyvastu">📦 અન્ય વસ્તુ</option>
-  <option value="sb_mobile">📱 શહેરી: મોબાઈલ</option>
-  <option value="sb_electric">🔌 શહેરી: ઈલેક્ટ્રિક સામાન</option>
-  <option value="sb_furniture">🛋️ શહેરી: ફર્નિચર</option>
-  <option value="sb_gharvakhri">🏠 શહેરી: ઘરવખરી</option>
-  <option value="sb_office">💻 શહેરી: ઓફિસ સામાન</option>
-  <option value="sb_kapda">👕 શહેરી: કપડાં</option>
-  <option value="sb_fashion">👜 શહેરી: ફેશન</option>
-  <option value="sb_toys_books">🧸 શહેરી: રમકડાં અને પુસ્તકો</option>
-  <option value="sb_anya">📦 શહેરી: અન્ય</option>
-
+   <select id="pcategory" required>
+     <!-- JS દ્વારા Kisan અથવા Shaheri મુજબ ઓટોમેટિક ભરાશે -->
    </select>
 
+   <!-- ૨. નામ અને માહિતી એક જ બોક્સમાં -->
+   <label>નામ અને માહિતી</label>
+   <textarea id="pnameDesc" rows="4" placeholder="દા.ત. ઘઉં — 50 કિલો સારી ગુણવત્તાના..." required></textarea>
 
+   <!-- ૩. કિંમત -->
    <label>કિંમત (રૂપિયા)</label>
    <input id="pprice" type="number" min="1" placeholder="કિંમત લખો" required>
 
-   <label>જથ્થો</label>
-   <input id="pqty" placeholder="દા.ત. 50 કિલો" required>
-
+   <!-- ૪. ગામ / શહેર -->
    <label>ગામ / શહેર</label>
-   <input id="plocation" placeholder="તમારું ગામ લખો" required>
+   <input id="plocation" placeholder="તમારું ગામ કે શહેર લખો" required>
 
-   <label>સંપર્ક નંબર</label>
-   <input id="pphone" type="tel" inputmode="numeric"
-    pattern="[0-9]{10}" maxlength="10"
-    placeholder="10 આંકડાનો નંબર" required>
+   <!-- ૫. ફોટો -->
+   <label style="display:block; margin-top:10px; font-weight:bold;">
+     ઉત્પાદનનો ફોટો (વૈકલ્પિક):
+   </label>
+   <input type="file" id="pimage" accept="image/*" multiple style="margin-top:6px;" />
+   <small style="display:block; opacity:0.75; margin-top:4px; margin-bottom:12px;">તમે એકસાથે વધુમાં વધુ 5 ફોટા પસંદ કરી શકો છો.</small>
 
-   <label>વધુ માહિતી</label>
-   <textarea id="pdescription" placeholder="ઉત્પાદન વિશે માહિતી"></textarea>
-<label style="display:block; margin-top:10px; font-weight:bold;">
-  ઉત્પાદનનો ફોટો (વૈકલ્પિક):
-</label>
-<input type="file" id="pimage" accept="image/*" multiple style="margin-top:6px;" />
-<small style="display:block; opacity:0.75; margin-top:4px;">તમે એકસાથે વધુમાં વધુ 5 ફોટા પસંદ કરી શકો છો.</small>
-
-
-   <button class="green" type="submit">જાહેરાત ઉમેરો</button>
+   <button class="green" type="submit" style="width:100%;">જાહેરાત ઉમેરો</button>
   </form>
  </div>
 </section>
+
 <!-- SHAHERI BAJAR -->
 <section id="shaheri" class="hidden">
   <div class="section">
     <h2 style="margin-top:0;">🏪 શહેરી બજાર</h2>
-    <input placeholder="શહેરી બજારમાં શોધો..." oninput="document.getElementById('searchProduct').value=this.value; openCategory('all');">
+    <input id="shaheriQuickSearch" placeholder="શહેરી બજારમાં શોધો..." oninput="document.getElementById('searchProduct').value=this.value; openCategory('all', 'shaheri');">
     
-    <div class="shaheri-list-item" onclick="openCategory('sb_mobile')"><span>📱 મોબાઈલ</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_electric')"><span>🔌 ઈલેક્ટ્રિક સામાન</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_furniture')"><span>🛋️ ફર્નિચર</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_gharvakhri')"><span>🏠 ઘરવખરી</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_office')"><span>💻 ઓફિસ સામાન</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_kapda')"><span>👕 કપડાં</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_fashion')"><span>👜 ફેશન</span><span>›</span></div>
-    <div class="shaheri-list-item" onclick="openCategory('sb_toys_books')"><span>🧸 રમકડાં અને પુસ્તકો</span><span>›</span></div>
-   <div class="shaheri-list-item" onclick="openCategory('sb_anya')"><span>📦 અન્ય</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_mobile', 'shaheri')"><span>📱 મોબાઈલ</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_electric', 'shaheri')"><span>🔌 ઈલેક્ટ્રિક સામાન</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_furniture', 'shaheri')"><span>🛋️ ફર્નિચર</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_gharvakhri', 'shaheri')"><span>🏠 ઘરવખરી</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_office', 'shaheri')"><span>💻 ઓફિસ સામાન</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_kapda', 'shaheri')"><span>👕 કપડાં</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_fashion', 'shaheri')"><span>👜 ફેશન</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_toys_books', 'shaheri')"><span>🧸 રમકડાં અને પુસ્તકો</span><span>›</span></div>
+    <div class="shaheri-list-item" onclick="openCategory('sb_anya', 'shaheri')"><span>📦 અન્ય</span><span>›</span></div>
 
-  <button class="green" type="button" style="width:100%; margin-top:10px;" onclick="openSellByMode()">+ અહીં વસ્તુ વેચો (જાહેરાત મૂકો)</button>
-</div>
+    <button class="green" type="button" style="width:100%; margin-top:10px;" onclick="currentMarketMode='shaheri'; openSellByMode();">+ અહીં વસ્તુ વેચો (શહેરી બજાર)</button>
+  </div>
 </section>
 
+<!-- MARKET -->
 <section id="market" class="hidden">
  <div class="section">
-  <h2>🛒 ઉત્પાદન બજાર</h2>
-  <input id="searchProduct" placeholder="ઉત્પાદન શોધો..."
-   oninput="renderProducts()">
+  <h2 id="marketTitle">🛒 ઉત્પાદન બજાર</h2>
+  <input id="searchProduct" placeholder="ઉત્પાદન શોધો..." oninput="renderProducts()">
   <select id="category-filter" onchange="renderProducts()">
-  <option value="all">બધી કેટેગરી (All)</option>
-  <option value="khetutpadan">🌾 ખેત ઉત્પાદન</option>
-  <option value="gaybhes">🐄 ગાય ભેંસ</option>
-  <option value="ghodakutra">🐎 ઘોડા કુતરા</option>
-  <option value="thresar">⚙️ થ્રેસર ઓપનર</option>
-  <option value="khetojar">🛠️ ખેત ઓજાર</option>
-  <option value="trolly">🛻 ટ્રોલી</option>
-  <option value="fuvara">💧 ફુવારા લાઇન ડ્રીપ</option>
-  <option value="tractor">🚜 ટ્રેક્ટર</option>
-  <option value="nanutractor">🚜 નાનું ટ્રેક્ટર</option>
-  <option value="twowheel">🏍️ ટુ વ્હીલ</option>
-  <option value="fourwheel">🚗 ફોર વ્હીલ</option>
-  <option value="rixachhakdo">🛺 રીક્ષા છકડો</option>
-  <option value="anyvahan">🚚 અન્ય વાહન સાધન</option>
-  <option value="jamin">🗺️ જમીન લે-વેચ</option>
-  <option value="makan">🏠 મકાન દુકાન પ્લોટ</option>
-  <option value="jcb">🏗️ JCB ક્રેન હિટાચી</option>
-  <option value="motor">🔌 મોટર પંપ બંબા</option>
-  <option value="scrap">♻️ ભંગાર સ્ક્રેપ</option>
-   <option value="sb_mobile">📱 શહેરી: મોબાઈલ</option>
-  <option value="sb_electric">🔌 શહેરી: ઈલેક્ટ્રિક સામાન</option>
-  <option value="sb_furniture">🛋️ શહેરી: ફર્નિચર</option>
-  <option value="sb_gharvakhri">🏠 શહેરી: ઘરવખરી</option>
-  <option value="sb_office">💻 શહેરી: ઓફિસ સામાન</option>
-  <option value="sb_kapda">👕 શહેરી: કપડાં</option>
-  <option value="sb_fashion">👜 શહેરી: ફેશન</option>
-  <option value="sb_toys_books">🧸 શહેરી: રમકડાં અને પુસ્તકો</option>
-  <option value="sb_anya">📦 શહેરી: અન્ય</option>
-
-   <option value="anyvastu">📦 અન્ય વસ્તુ</option>
-</select>
-
-
+    <!-- JS દ્વારા Kisan અથવા Shaheri મુજબ ઓટોમેટિક ભરાશે -->
+  </select>
   <div id="marketProducts"></div>
  </div>
 </section>
@@ -869,7 +775,7 @@ nav button,
  <div class="section">
   <h2>📋 મારી જાહેરાત</h2>
   <div id="myProducts"></div>
-  <button class="green" onclick="openPage('sell')">+ નવી જાહેરાત</button>
+  <button class="green" onclick="openSellByMode()">+ નવી જાહેરાત</button>
  </div>
 </section>
 
@@ -878,8 +784,7 @@ nav button,
  <div class="section">
   <h2>🔍 ખરીદદાર શોધો</h2>
   <p>બજારમાં ઉપલબ્ધ ઉત્પાદનો શોધીને વેચનારનો સંપર્ક કરો.</p>
-  <input id="buyerSearch" placeholder="ઉત્પાદનનું નામ લખો"
-   oninput="buyerFind()">
+  <input id="buyerSearch" placeholder="ઉત્પાદનનું નામ લખો" oninput="buyerFind()">
   <div id="buyerResults"></div>
  </div>
 </section>
@@ -890,9 +795,7 @@ nav button,
   <h2>🤝 સીધો સોદો</h2>
   <p>ઉત્પાદન પસંદ કરીને વેચનારનો સંપર્ક કરો.</p>
   <p>કિંમત અને જથ્થા અંગે સીધી વાતચીત કરી શકો છો.</p>
-  <button class="green" onclick="openPage('market')">
-   ઉત્પાદન પસંદ કરો
-  </button>
+  <button class="green" onclick="openCategory('all', 'kisan')">ઉત્પાદન પસંદ કરો</button>
  </div>
 </section>
 
@@ -906,12 +809,9 @@ nav button,
   <p>ઉત્પાદનની બાજુમાં આવેલ ❤️ દબાવો.</p>
   <h3>ખરીદદારનો સંપર્ક કેવી રીતે કરવો?</h3>
   <p>ઉત્પાદન પસંદ કરીને સંપર્ક નંબરનો ઉપયોગ કરો.</p>
-  <button class="green" onclick="showMessage('સહાય','વધુ સહાય સુવિધા ટૂંક સમયમાં ઉમેરાશે.')">
-   વધુ મદદ
-  </button>
+  <button class="green" onclick="showMessage('સહાય','વધુ સહાય સુવિધા ટૂંક સમયમાં ઉમેરાશે.')">વધુ મદદ</button>
  </div>
 </section>
-
 </main>
 
 <!-- MESSAGE BOX -->
@@ -923,12 +823,12 @@ nav button,
  </div>
 </div>
 
-<!-- FIREBASE GOOGLE & EMAIL LOGIN MODAL -->
+<!-- FIREBASE GOOGLE LOGIN MODAL (નામ + જિલ્લો + મોબાઈલ નંબર) -->
 <div id="auth-modal">
   <div class="dialog">
     <h2>કિસાન માર્ટ લૉગિન</h2>
 
-    <label>ખેડૂતનું નામ</label>
+    <label>તમારું નામ</label>
     <input type="text" id="farmerName" placeholder="તમારું પૂરું નામ લખો">
 
     <label>ગુજરાતનો જિલ્લો</label>
@@ -969,6 +869,9 @@ nav button,
       <option value="Valsad">વલસાડ (Valsad)</option>
     </select>
 
+    <label>મોબાઈલ નંબર</label>
+    <input type="tel" id="farmerPhone" inputmode="numeric" maxlength="10" placeholder="10 આંકડાનો મોબાઈલ નંબર">
+
     <button class="light" onclick="loginWithGoogle()" style="width:100%; border:1px solid #08733d; font-weight:bold; margin-top:12px;">
       G Google થી સીધું લૉગિન કરો
     </button>
@@ -978,7 +881,6 @@ nav button,
     </button>
   </div>
 </div>
-
 
 <!-- BOTTOM MENU -->
 <nav>
@@ -1003,7 +905,7 @@ nav button,
 <div id="detail-modal" class="detail-modal">
   <button class="light" onclick="closeAdDetail()" style="margin-bottom:12px;">← પાછા જાઓ</button>
   <h2 id="det-title" style="margin:0 0 8px 0;"></h2>
-  <p id="det-desc" style="color:#d1d5db; line-height:1.5; margin:0 0 12px 0;"></p>
+  <p id="det-desc" style="color:#d1d5db; line-height:1.5; margin:0 0 12px 0; white-space:pre-line;"></p>
   
   <div style="display:flex; justify-content:space-between; align-items:center; background:#243247; padding:12px; border-radius:10px; margin-bottom:12px;">
     <span id="det-loc" style="font-size:14px;"></span>
@@ -1031,13 +933,77 @@ nav button,
   <img id="pv-img" src="" alt="Full Size Photo" onclick="event.stopPropagation()">
 </div>
 
-<!-- 1. સામાન્ય બટનો (Firebase વગર પણ 100% ચાલશે) -->
+<!-- 1. સામાન્ય બટનો & Category Logic -->
 <script>
+const KISAN_CATEGORIES = [
+  { value: "khetutpadan", label: "🌾 ખેત ઉત્પાદન", icon: "🌾" },
+  { value: "gaybhes", label: "🐄 ગાય ભેંસ", icon: "🐄" },
+  { value: "ghodakutra", label: "🐎 ઘોડા કુતરા", icon: "🐎" },
+  { value: "thresar", label: "⚙️ થ્રેસર ઓપનર", icon: "⚙️" },
+  { value: "khetojar", label: "🛠️ ખેત ઓજાર", icon: "🛠️" },
+  { value: "rotavator_orni", label: "⚙️ રોટાવેટર / ઓરણી", icon: "⚙️" },
+  { value: "biyaran_dava", label: "🌱 બિયારણ / દવા", icon: "🌱" },
+  { value: "nursery_ropa", label: "🌿 નર્સરી / રોપા", icon: "🌿" },
+  { value: "trolly", label: "🛻 ટ્રોલી", icon: "🛻" },
+  { value: "fuvara", label: "💧 ફુવારા લાઇન ડ્રીપ", icon: "💧" },
+  { value: "tractor", label: "🚜 ટ્રેક્ટર", icon: "🚜" },
+  { value: "nanutractor", label: "🚜 નાનું ટ્રેક્ટર", icon: "🚜" },
+  { value: "twowheel", label: "🏍️ ટુ વ્હીલ", icon: "🏍️" },
+  { value: "fourwheel", label: "🚗 ફોર વ્હીલ", icon: "🚗" },
+  { value: "rixachhakdo", label: "🛺 રીક્ષા છકડો", icon: "🛺" },
+  { value: "truck_bus", label: "🚌 ટ્રક / બસ", icon: "🚌" },
+  { value: "bhade_vahan", label: "🚐 ભાડે વાહન", icon: "🚐" },
+  { value: "anyvahan", label: "🚚 અન્ય વાહન સાધન", icon: "🚚" },
+  { value: "jamin", label: "🗺️ જમીન લે-વેચ", icon: "🗺️" },
+  { value: "makan", label: "🏠 મકાન દુકાન પ્લોટ", icon: "🏠" },
+  { value: "nokri_vyavasay", label: "💼 નોકરી / વ્યવસાય", icon: "💼" },
+  { value: "jcb", label: "🏗️ JCB ક્રેન હિટાચી", icon: "🏗️" },
+  { value: "motor", label: "🔌 મોટર પંપ બંબા", icon: "🔌" },
+  { value: "scrap", label: "♻️ ભંગાર સ્ક્રેપ", icon: "♻️" },
+  { value: "anyvastu", label: "📦 અન્ય વસ્તુ", icon: "📦" }
+];
+
+const SHAHERI_CATEGORIES = [
+  { value: "sb_mobile", label: "📱 મોબાઈલ", icon: "📱" },
+  { value: "sb_electric", label: "🔌 ઈલેક્ટ્રિક સામાન", icon: "🔌" },
+  { value: "sb_furniture", label: "🛋️ ફર્નિચર", icon: "🛋️" },
+  { value: "sb_gharvakhri", label: "🏠 ઘરવખરી", icon: "🏠" },
+  { value: "sb_office", label: "💻 ઓફિસ સામાન", icon: "💻" },
+  { value: "sb_kapda", label: "👕 કપડાં", icon: "👕" },
+  { value: "sb_fashion", label: "👜 ફેશન", icon: "👜" },
+  { value: "sb_toys_books", label: "🧸 રમકડાં અને પુસ્તકો", icon: "🧸" },
+  { value: "sb_anya", label: "📦 અન્ય", icon: "📦" }
+];
+
+function isShaheriCategory(cat) {
+  return String(cat || "").startsWith("sb_");
+}
+
+function getCategoryIcon(cat) {
+  const all = KISAN_CATEGORIES.concat(SHAHERI_CATEGORIES);
+  const found = all.find(c => c.value === cat);
+  return found ? found.icon : "";
+}
+
+function populateCategoryFilter(mode) {
+  const filter = document.getElementById("category-filter");
+  if (!filter) return;
+  const list = mode === "shaheri" ? SHAHERI_CATEGORIES : KISAN_CATEGORIES;
+  const titleEl = document.getElementById("marketTitle");
+  if (titleEl) {
+    titleEl.textContent = mode === "shaheri" ? "🏪 શહેરી બજાર" : "🛒 ઉત્પાદન બજાર";
+  }
+  filter.innerHTML =
+    '<option value="all">બધી કેટેગરી (All)</option>' +
+    list.map(c => '<option value="' + c.value + '">' + c.label + '</option>').join('');
+}
+
 let products = [];
 let favorites = JSON.parse(localStorage.getItem("kisanFavorites") || "[]");
 let currentUser = null;
 let currentMarketMode = 'kisan'; // 'kisan' | 'shaheri'
- function toggleDrawer(show) {
+
+function toggleDrawer(show) {
   var d = document.getElementById("side-drawer");
   var o = document.getElementById("drawer-overlay");
   if (show) {
@@ -1046,10 +1012,12 @@ let currentMarketMode = 'kisan'; // 'kisan' | 'shaheri'
   } else {
     if (d) d.classList.remove("open");
     if (o) o.classList.remove("open");
-   }
+  }
 }
 
 function openSearch() {
+  if (currentMarketMode !== "shaheri") currentMarketMode = "kisan";
+  populateCategoryFilter(currentMarketMode);
   openPage('market');
   setTimeout(function() {
     var s = document.getElementById("searchProduct");
@@ -1059,6 +1027,7 @@ function openSearch() {
     }
   }, 100);
 }
+
 function openAdDetail(id) {
   var p = products.find(function(x) { return String(x.id) === String(id); });
   if (!p) return;
@@ -1078,7 +1047,14 @@ function openAdDetail(id) {
   priceEl.textContent = "₹ " + Number(p.price || 0).toLocaleString("en-IN");
   priceEl.style.fontSize = "22px";
 
-  document.getElementById("det-qty").textContent = "જથ્થો: " + (p.qty || "-");
+  var qtyEl = document.getElementById("det-qty");
+  if (p.qty && p.qty.trim()) {
+    qtyEl.textContent = "જથ્થો: " + p.qty;
+    qtyEl.style.display = "block";
+  } else {
+    qtyEl.style.display = "none";
+  }
+
   document.getElementById("det-owner").textContent = "👤 " + (p.sellerName || p.ownerName || "ખેડૂત મિત્ર");
 
   var cleanPhone = String(p.phone || "").replace(/\D/g, "");
@@ -1108,8 +1084,6 @@ function openAdDetail(id) {
   document.getElementById("detail-modal").classList.add("open");
 }
 
-  
-
 function closeAdDetail() {
   document.getElementById("detail-modal").classList.remove("open");
 }
@@ -1128,7 +1102,7 @@ function saveFavorites() {
 }
 
 function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, function(c) {
+  return String(value || "").replace(/[&<>"']/g, function(c) {
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
 }
@@ -1145,14 +1119,15 @@ function goBackPage() {
   }
 }
 
- function openPage(page) {
+function openPage(page) {
   document.querySelectorAll("main section").forEach(function(s) {
     s.classList.add("hidden");
   });
   var target = document.getElementById(page);
   if (target) target.classList.remove("hidden");
+
   if (page === 'shaheri') currentMarketMode = 'shaheri';
-  else if (page === 'home' || page === 'market') currentMarketMode = 'kisan';
+  else if (page === 'home') currentMarketMode = 'kisan';
 
   document.querySelectorAll("nav button").forEach(function(b) {
     b.classList.remove("active");
@@ -1165,11 +1140,14 @@ function goBackPage() {
 
   if (page === "favorites") renderFavorites();
   if (page === "myads") renderMyAds();
-  if (page === "market") renderProducts();
+  if (page === "market") {
+    populateCategoryFilter(currentMarketMode);
+    renderProducts();
+  }
   if (page === "home") renderHome();
   if (page === "buyers") buyerFind();
 
-    var backBtn = document.getElementById("floatingBackBtn");
+  var backBtn = document.getElementById("floatingBackBtn");
   if (backBtn) {
     if (page === "home") {
       pageHistory = ["home"];
@@ -1184,43 +1162,29 @@ function goBackPage() {
 
   window.scrollTo(0, 0);
 }
+
 function openSellByMode() {
   var catSelect = document.getElementById('pcategory');
-  if (catSelect && !catSelect.dataset.kisanOptions) {
-    catSelect.dataset.kisanOptions = catSelect.innerHTML;
+  var sellTitle = document.getElementById('sellTitle');
+  var list = currentMarketMode === 'shaheri' ? SHAHERI_CATEGORIES : KISAN_CATEGORIES;
+  if (sellTitle) {
+    sellTitle.textContent = currentMarketMode === 'shaheri' ? "🏪 શહેરી બજારમાં વસ્તુ મૂકો" : "🌾 ઉત્પાદન મૂકો";
   }
-
-  var shaheriValues = [
-    'sb_mobile',
-    'sb_electric',
-    'sb_furniture',
-    'sb_gharvakhri',
-    'sb_office',
-    'sb_kapda',
-    'sb_fashion',
-    'sb_toys_books',
-    'sb_anya'
-  ];
-
   if (catSelect) {
-    if (currentMarketMode === 'shaheri') {
-      var temp = document.createElement('select');
-      temp.innerHTML = catSelect.dataset.kisanOptions || catSelect.innerHTML;
-      var filtered = Array.prototype.slice.call(temp.options).filter(function(opt) {
-        return shaheriValues.indexOf(opt.value) !== -1;
-      });
-      catSelect.innerHTML = filtered.map(function(opt) { return opt.outerHTML; }).join('');
-    } else if (catSelect.dataset.kisanOptions) {
-      catSelect.innerHTML = catSelect.dataset.kisanOptions;
-    }
+    catSelect.innerHTML = list.map(function(c) {
+      return '<option value="' + c.value + '">' + c.label + '</option>';
+    }).join('');
   }
-
-  if (typeof openPage === 'function') {
-    openPage('sell');
-  }
+  openPage('sell');
 }
 
- function openCategory(catValue) {
+function openCategory(catValue, mode) {
+  if (mode) {
+    currentMarketMode = mode;
+  } else {
+    currentMarketMode = isShaheriCategory(catValue) ? 'shaheri' : 'kisan';
+  }
+  populateCategoryFilter(currentMarketMode);
   openPage("market");
   var filter = document.getElementById("category-filter");
   if (filter) {
@@ -1240,7 +1204,16 @@ function closeMessage() {
 }
 
 function toggleAuthModal(show) {
-  document.getElementById("auth-modal").style.display = show ? "flex" : "none";
+  var modal = document.getElementById("auth-modal");
+  modal.style.display = show ? "flex" : "none";
+  if (show) {
+    var nameInp = document.getElementById("farmerName");
+    var distInp = document.getElementById("farmerDistrict");
+    var phoneInp = document.getElementById("farmerPhone");
+    if (nameInp && !nameInp.value) nameInp.value = localStorage.getItem("kisanName") || "";
+    if (distInp && !distInp.value) distInp.value = localStorage.getItem("kisanDistrict") || "";
+    if (phoneInp && !phoneInp.value) phoneInp.value = localStorage.getItem("kisanPhone") || "";
+  }
 }
 
 var ADMIN_EMAILS = [
@@ -1278,7 +1251,7 @@ function shareAd(id) {
   }
 }
 
- function productCard(p) {
+function productCard(p) {
   var liked = favorites.includes(p.id);
   var safeId = escapeText(p.id);
   var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
@@ -1290,17 +1263,7 @@ function shareAd(id) {
       '</div>'
     : "";
 
-  var catIcons = {
-    khetutpadan: "🌾", gaybhes: "🐄", ghodakutra: "🐎", thresar: "⚙️",
-    khetojar: "🛠️", trolly: "🛻", fuvara: "💧", tractor: "🚜",
-    nanutractor: "🚜", twowheel: "🏍️", fourwheel: "🚗", rixachhakdo: "🛺",
-    anyvahan: "🚚", jamin: "🗺️", makan: "🏠", jcb: "🏗️",
-    motor: "🔌", scrap: "♻️", anyvastu: "📦",
-    sb_mobile: "📱", sb_electric: "🔌", sb_furniture: "🛋️",
-    sb_gharvakhri: "🏠", sb_office: "💻", sb_kapda: "👕",
-    sb_fashion: "👜", sb_toys_books: "🧸", sb_anya: "📦"
-  };
-  var catIcon = catIcons[p.category] ? (catIcons[p.category] + " ") : "";
+  var catIcon = getCategoryIcon(p.category) ? (getCategoryIcon(p.category) + " ") : "";
 
   var cleanPhone = String(p.phone || "").replace(/\D/g, "");
   var waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
@@ -1324,7 +1287,7 @@ function shareAd(id) {
       '</button>' +
     '</div>' +
     '<p class="price" style="font-size:19px; margin:6px 0;">₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
-    '<p style="margin:4px 0;">જથ્થો: ' + escapeText(p.qty) + ' • 📍 ' + escapeText(p.location) + '</p>' +
+    '<p style="margin:4px 0;">📍 ' + escapeText(p.location) + (p.qty ? ' • જથ્થો: ' + escapeText(p.qty) : '') + '</p>' +
     '<div style="display:flex; gap:8px; margin-top:10px;">' +
       '<button class="green" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')" style="flex:1; padding:11px 8px; font-size:15px;">📞 સંપર્ક કરો</button>' +
       waBtn +
@@ -1334,13 +1297,12 @@ function shareAd(id) {
   '</div>';
 }
 
-
-
 function renderHome() {
   var el = document.getElementById("homeProducts");
   if (!el) return;
-  el.innerHTML = products.length
-    ? products.slice(0, 3).map(productCard).join("")
+  var kisanList = products.filter(function(p) { return !isShaheriCategory(p.category); });
+  el.innerHTML = kisanList.length
+    ? kisanList.slice(0, 3).map(productCard).join("")
     : "હજુ કોઈ ઉત્પાદન ઉપલબ્ધ નથી.";
 }
 
@@ -1360,12 +1322,19 @@ function renderProducts(resetLimit) {
     lastMarketCat = cat;
   }
 
+  // Kisan ane Shaheri sampurna alag filter
   var list = products.filter(function(p) {
-    return (p.name || "").toLowerCase().includes(q) && (cat === "all" || p.category === cat);
+    var inMode = (currentMarketMode === 'shaheri') ? isShaheriCategory(p.category) : !isShaheriCategory(p.category);
+    if (!inMode) return false;
+    var matchText = ((p.name || "") + " " + (p.description || "") + " " + (p.location || "")).toLowerCase().includes(q);
+    var matchCat = (cat === "all" || p.category === cat);
+    return matchText && matchCat;
   });
 
   if (!list.length) {
-    el.innerHTML = "કોઈ ઉમેરા મળ્યું નથી.";
+    el.innerHTML = currentMarketMode === 'shaheri'
+      ? "શહેરી બજારમાં હજુ કોઈ જાહેરાત મળી નથી."
+      : "કોઈ જાહેરાત મળી નથી.";
     return;
   }
 
@@ -1386,13 +1355,13 @@ window.addEventListener("scroll", function() {
   }
 });
 
-
 function renderFavorites() {
   var el = document.getElementById("favoriteProducts");
   if (!el) return;
   var list = products.filter(function(p) { return favorites.includes(p.id); });
   el.innerHTML = list.length ? list.map(productCard).join("") : "હજુ મનપસંદમાં કોઈ ઉત્પાદન નથી.";
 }
+
 function formatAdDate(ts) {
   if (!ts) return "";
   var d = new Date(Number(ts));
@@ -1422,9 +1391,8 @@ function renderMyAds() {
           (p.image ? '<img src="' + p.image + '" loading="lazy" style="width:100%; max-height:180px; object-fit:cover; border-radius:8px; margin-bottom:8px;">' : '') +
           '<h3>' + escapeText(p.name) + '</h3>' +
           '<p>₹ ' + Number(p.price).toLocaleString("en-IN") + ' • ' + escapeText(p.location || "") + '</p>' +
-                    (p.createdAt ? '<p style="font-size:12px; opacity:0.75; margin-top:2px;">🕒 ' + formatAdDate(p.createdAt) + '</p>' : '') +
-
-         '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">' +
+          (p.createdAt ? '<p style="font-size:12px; opacity:0.75; margin-top:2px;">🕒 ' + formatAdDate(p.createdAt) + '</p>' : '') +
+          '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">' +
             '<button class="green" onclick="event.stopPropagation(); openMyAdDetail(\'' + safeId + '\')">વિગત / Edit</button>' +
             '<button class="light" onclick="event.stopPropagation(); repostMyAd(\'' + safeId + '\')">🔄 Repost</button>' +
             '<button class="light" onclick="event.stopPropagation(); deleteProduct(\'' + safeId + '\')">દૂર કરો</button>' +
@@ -1433,7 +1401,6 @@ function renderMyAds() {
       }).join("")
     : "હજુ સુધી કોઈ જાહેરાત મૂકી નથી.";
 }
-
 
 function toggleFavorite(id) {
   if (favorites.includes(id)) {
@@ -1450,17 +1417,20 @@ function toggleFavorite(id) {
 function contactSeller(id) {
   var p = products.find(function(x) { return x.id === id; });
   if (!p) return;
-  showMessage("વેચનારનો સંપર્ક", "સંપર્ક નંબર: " + p.phone + " | સ્થાન: " + p.location);
+  showMessage("વેચનારનો સંપર્ક", "સંપર્ક નંબર: " + (p.phone || "-") + " | સ્થાન: " + (p.location || "-"));
 }
 
 function buyerFind() {
   var el = document.getElementById("buyerResults");
   if (!el) return;
   var q = (document.getElementById("buyerSearch").value || "").toLowerCase();
-  var list = products.filter(function(p) { return (p.name || "").toLowerCase().includes(q); });
+  var list = products.filter(function(p) {
+    return !isShaheriCategory(p.category) && ((p.name || "") + " " + (p.description || "")).toLowerCase().includes(q);
+  });
   el.innerHTML = list.length ? list.map(productCard).join("") : "મળતી માહિતી ઉપલબ્ધ નથી.";
 }
- // ગુજરાતના બધા 33 જિલ્લાઓના Latitude & Longitude
+
+// ગુજરાતના બધા 33 જિલ્લાઓના Latitude & Longitude
 var gujaratCoords = {
   "Ahmedabad": [23.02, 72.57], "Amreli": [21.60, 71.22], "Anand": [22.56, 72.93],
   "Aravalli": [23.52, 73.30], "Banaskantha": [24.17, 72.44], "Bharuch": [21.70, 72.99],
@@ -1529,7 +1499,6 @@ function loadWeather() {
       document.getElementById("wSunrise").textContent = sunrise;
       document.getElementById("wSunset").textContent = sunset;
 
-      // લાલ અક્ષર અને લાલ બોર્ડરવાળી ચેતવણી
       var alerts = [];
       if (rainProb >= 60) alerts.push("⚠️ ચેતવણી: આજે વરસાદની વધુ શક્યતા (" + rainProb + "%) છે, પાકની કાળજી લો.");
       if (windSpeed >= 25) alerts.push("⚠️ ચેતવણી: પવનની ઝડપ વધુ (" + windSpeed + " km/h) છે, દવા છાંટવાનું ટાળો.");
@@ -1546,7 +1515,6 @@ function loadWeather() {
         }
       }
 
-      // ખેડૂત સલાહ
       var tipEl = document.getElementById("wFarmerTip");
       if (tipEl) {
         if (rainProb >= 60 || windSpeed >= 25) {
@@ -1564,10 +1532,9 @@ function loadWeather() {
     });
 }
 
-
-// પેજ ખૂલે ત્યારે તરત હવામાન લોડ કરો અને દર 15 મિનિટે ઓટો-અપડેટ કરો
 loadWeather();
 setInterval(loadWeather, 15 * 60 * 1000);
+
 // લાઇવ માર્કેટિંગ યાર્ડ ભાવ (Agmarknet / data.gov.in)
 var MANDI_API_KEY = "579b464db66ec23bdd0000013d6a0a2c6cae4a227bc14f6111e4ccde";
 var MANDI_RESOURCE_ID = "9ef84268-d588-465a-a308-a864a43d0070";
@@ -1612,132 +1579,35 @@ function loadMandiPrices(selectedDistrict) {
 }
 
 var cropGujaratiMap = {
-  // અગાઉના પાક
-  "wheat": "ઘઉં",
-  "corriander seed": "ધાણા",
-  "coriander(leaves)": "લીલા ધાણા",
-  "coriander": "ધાણા",
-  "beans": "વાલ / બીન્સ",
-  "kulthi(horse gram)": "કળથી",
-  "ground nut seed": "મગફળી / શીંગદાણા",
-  "groundnut": "મગફળી",
-  "cotton": "કપાસ",
-  "cumin": "જીરું",
-  "cumin seed": "જીરું",
-  "castor seed": "એરંડા",
-  "castor": "એરંડા",
-  "bajra": "બાજરી",
-  "bajra(pearl millet/cumbu)": "બાજરી",
-  "sesame": "તલ",
-  "sesamum(sesame,gingelly,til)": "તલ",
-  "bengal gram(gram)(whole)": "ચણા",
-  "gram": "ચણા",
-  "green gram(moong)(whole)": "મગ",
-  "moong": "મગ",
-  "onion": "ડુંગળી",
-  "garlic": "લસણ",
-  "potato": "બટાકા",
-  "tomato": "ટામેટા",
-  "soyabean": "સોયાબીન",
-  "mustard": "રાયડો",
-
-  // અગાઉ ઉમેરેલા પાક
-  "jowar": "જુવાર",
-  "sorghum": "જુવાર",
-  "bhindi": "ભીંડા",
-  "ladies finger": "ભીંડા",
-  "okra": "ભીંડા",
-  "bengal gram": "ચણા",
-  "chickpeas": "ચણા",
-  "kabuli chana": "કાબુલી ચણા",
-  "kabuli chana(chickpeas-white)": "કાબુલી ચણા",
-  "white gram": "સફેદ ચણા",
-  "chana safed": "સફેદ ચણા",
-  "green chilli": "લીલા મરચાં",
-  "dry chillies": "સૂકા મરચાં",
-  "chilli": "મરચાં",
-  "green gram": "મગ",
-  "black gram": "અડદ",
-  "urd": "અડદ",
-  "red gram": "તુવેર",
-  "arhar": "તુવેર",
-  "tur": "તુવેર",
-  "mustard seed": "રાયડો",
-  "sunflower": "સૂર્યમુખી",
-  "sunflower seed": "સૂર્યમુખી",
-  "mango": "કેરી",
-  "banana": "કેળાં",
-  "pomegranate": "દાડમ",
-  "apple": "સફરજન",
-  "sapota": "ચીકુ",
-  "chikoo": "ચીકુ",
-  "coconut": "નાળિયેર",
-
-  // નવા ઉમેરેલા પાક, શાકભાજી અને ફળો
-  "lemon": "લીંબુ",
-  "lime": "લીંબુ",
-  "cucumber": "કાકડી",
-  "kheera": "ખીરા / કાકડી",
-  "bitter gourd": "કારેલા",
-  "bitterguard": "કારેલા",
-  "fenugreek": "મેથી",
-  "methi": "મેથી",
-  "brinjal": "રીંગણ",
-  "eggplant": "રીંગણ",
-  "custard apple": "સીતાફળ",
-  "sitafal": "સીતાફળ",
-  "bottle gourd": "દૂધી",
-  "ginger": "આદુ",
-  "turmeric": "હળદર",
-  "radish": "મૂળા",
-  "watermelon": "તરબૂચ",
-  "muskmelon": "ટેટી",
-  "carrot": "ગાજર",
-  "papaya": "પપૈયા",
-  "cluster beans": "ગુવાર",
-  "guar": "ગુવાર",
-  "maize": "મકાઈ",
-  "corn": "મકાઈ",
-  // ૧૭ નવા નામો
-  "paddy": "ડાંગર",
-  "cabbage": "કોબીજ",
-  "cobij": "કોબીજ",
-  "watermelon": "તરબૂચ",
-  "tarbuch": "તરબૂચ",
-  "radish": "મૂળા",
-  "mula": "મૂળા",
-  "fenugreek seeds": "મેથીદાણા",
-  "methidana": "મેથીદાણા",
-  "cumin seed": "જીરું",
-  "cummin seed": "જીરું",
-  "red gram": "તુવેર",
-  "red chilli": "લાલ મરચાં",
-  "lal marchu": "લાલ મરચાં",
-  "cauliflower": "ફૂલકોબી",
-  "banana": "કેળાં",
-  "keda": "કેળાં",
-  "green banana": "લીલા કેળાં",
-  "lila keda": "લીલા કેળાં",
-  "cucumber": "કાકડી",
-  "khirakakdi": "ખીરા કાકડી",
-  "spinach": "પાલક",
-  "cluster beans seed": "ગુવારબીજ",
-  "guarbij": "ગુવારબીજ",
-  "raw gram": "કાચા ચણા",
-  "gramraw": "કાચા ચણા",
-  "sunhemp": "શણ"
-
+  "wheat": "ઘઉં", "corriander seed": "ધાણા", "coriander(leaves)": "લીલા ધાણા", "coriander": "ધાણા",
+  "beans": "વાલ / બીન્સ", "kulthi(horse gram)": "કળથી", "ground nut seed": "મગફળી / શીંગદાણા",
+  "groundnut": "મગફળી", "cotton": "કપાસ", "cumin": "જીરું", "cumin seed": "જીરું", "cummin seed": "જીરું",
+  "castor seed": "એરંડા", "castor": "એરંડા", "bajra": "બાજરી", "bajra(pearl millet/cumbu)": "બાજરી",
+  "sesame": "તલ", "sesamum(sesame,gingelly,til)": "તલ", "bengal gram(gram)(whole)": "ચણા",
+  "gram": "ચણા", "green gram(moong)(whole)": "મગ", "moong": "મગ", "onion": "ડુંગળી",
+  "garlic": "લસણ", "potato": "બટાકા", "tomato": "ટામેટા", "soyabean": "સોયાબીન", "mustard": "રાયડો",
+  "jowar": "જુવાર", "sorghum": "જુવાર", "bhindi": "ભીંડા", "ladies finger": "ભીંડા", "okra": "ભીંડા",
+  "bengal gram": "ચણા", "chickpeas": "ચણા", "kabuli chana": "કાબુલી ચણા", "kabuli chana(chickpeas-white)": "કાબુલી ચણા",
+  "white gram": "સફેદ ચણા", "chana safed": "સફેદ ચણા", "green chilli": "લીલા મરચાં", "dry chillies": "સૂકા મરચાં",
+  "chilli": "મરચાં", "green gram": "મગ", "black gram": "અડદ", "urd": "અડદ", "red gram": "તુવેર",
+  "arhar": "તુવેર", "tur": "તુવેર", "mustard seed": "રાયડો", "sunflower": "સૂર્યમુખી",
+  "sunflower seed": "સૂર્યમુખી", "mango": "કેરી", "banana": "કેળાં", "pomegranate": "દાડમ",
+  "apple": "સફરજન", "sapota": "ચીકુ", "chikoo": "ચીકુ", "coconut": "નાળિયેર", "lemon": "લીંબુ",
+  "lime": "લીંબુ", "cucumber": "કાકડી", "kheera": "ખીરા / કાકડી", "bitter gourd": "કારેલા",
+  "bitterguard": "કારેલા", "fenugreek": "મેથી", "methi": "મેથી", "brinjal": "રીંગણ", "eggplant": "રીંગણ",
+  "custard apple": "સીતાફળ", "sitafal": "સીતાફળ", "bottle gourd": "દૂધી", "ginger": "આદુ",
+  "turmeric": "હળદર", "radish": "મૂળા", "watermelon": "તરબૂચ", "muskmelon": "ટેટી", "carrot": "ગાજર",
+  "papaya": "પપૈયા", "cluster beans": "ગુવાર", "guar": "ગુવાર", "maize": "મકાઈ", "corn": "મકાઈ",
+  "paddy": "ડાંગર", "cabbage": "કોબીજ", "cobij": "કોબીજ", "tarbuch": "તરબૂચ", "mula": "મૂળા",
+  "fenugreek seeds": "મેથીદાણા", "methidana": "મેથીદાણા", "red chilli": "લાલ મરચાં", "lal marchu": "લાલ મરચાં",
+  "cauliflower": "ફૂલકોબી", "keda": "કેળાં", "green banana": "લીલા કેળાં", "lila keda": "લીલા કેળાં",
+  "khirakakdi": "ખીરા કાકડી", "spinach": "પાલક", "cluster beans seed": "ગુવારબીજ", "guarbij": "ગુવારબીજ",
+  "raw gram": "કાચા ચણા", "gramraw": "કાચા ચણા", "sunhemp": "શણ"
 };
 
-
 var marketGujaratiMap = {
-  "jasdan apmc": "જસદણ APMC",
-  "rajkot": "રાજકોટ",
-  "gondal": "ગોંડલ",
-  "jetpur": "જેતપુર",
-  "morbi": "મોરબી",
-  "amreli": "અમરેલી",
-  "junagadh": "જૂનાગઢ"
+  "jasdan apmc": "જસદણ APMC", "rajkot": "રાજકોટ", "gondal": "ગોંડલ",
+  "jetpur": "જેતપુર", "morbi": "મોરબી", "amreli": "અમરેલી", "junagadh": "જૂનાગઢ"
 };
 
 function translateMandiText(text, mapObj) {
@@ -1745,13 +1615,10 @@ function translateMandiText(text, mapObj) {
   if (!raw) return "";
   var norm = raw.toLowerCase().replace(/\s+/g, " ");
   if (mapObj[norm]) return mapObj[norm];
-
   var base = norm.split("(")[0].trim();
   if (mapObj[base]) return mapObj[base];
-
   var noSpaceComma = norm.replace(/\s*,\s*/g, ",");
   if (mapObj[noSpaceComma]) return mapObj[noSpaceComma];
-
   return raw;
 }
 
@@ -1760,7 +1627,6 @@ function renderMandiList(records, listEl, district) {
     listEl.innerHTML = "આજે <b>" + escapeText(district) + "</b> ના કોઈ યાર્ડ ભાવ અપડેટ થયા નથી. ઉપરથી બીજો જિલ્લો પસંદ કરી જુઓ.";
     return;
   }
-
   var html = "";
   for (var i = 0; i < records.length; i++) {
     var r = records[i];
@@ -1771,24 +1637,19 @@ function renderMandiList(records, listEl, district) {
               '<div style="text-align:right; color:#4ade80; font-weight:bold; white-space:nowrap; font-size:13px;">₹' + escapeText(r.min_price) + ' – ₹' + escapeText(r.max_price) + '</div>' +
             '</div>';
   }
-listEl.innerHTML = html;
+  listEl.innerHTML = html;
 }
 
-
-// પેજ ખૂલે ત્યારે ઓટોમેટિક યાર્ડ ભાવ લોડ કરો
 loadMandiPrices();
-
 </script>
 
-<!-- 2. Firebase (Google/Email Login & બધાના ફોનમાં દેખાતા Products) -->
+<!-- 2. Firebase (Google Login & બધાના ફોનમાં દેખાતા Products) -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1801,13 +1662,11 @@ import {
   addDoc,
   getDocs,
   deleteDoc,
-    query,
+  query,
   orderBy,
   updateDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
- 
-// તમારું Firebase Web App Config અહીં મૂકો
 const firebaseConfig = {
   apiKey: "AIzaSyB1nKBko4XsikdBzW5UbI3h0VCh1HB9Y5M",
   authDomain: "kisan-mart-ac869.firebaseapp.com",
@@ -1818,7 +1677,6 @@ const firebaseConfig = {
   appId: "1:48069243064:web:e6f50156618d4d5359444d",
   measurementId: "G-NHTPNS2QG7"
 };
-
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -1849,11 +1707,12 @@ async function loadProducts() {
   buyerFind();
 }
 
-async function saveUserProfile(user, farmerName, farmerDistrict) {
+async function saveUserProfile(user, farmerName, farmerDistrict, farmerPhone) {
   await setDoc(doc(db, "users", user.uid), {
     email: user.email || "",
     name: farmerName || user.displayName || "",
     district: farmerDistrict || "",
+    phone: farmerPhone || "",
     updatedAt: new Date().toISOString()
   }, { merge: true });
 }
@@ -1861,65 +1720,38 @@ async function saveUserProfile(user, farmerName, farmerDistrict) {
 window.loginWithGoogle = async () => {
   const farmerName = document.getElementById("farmerName").value.trim();
   const farmerDistrict = document.getElementById("farmerDistrict").value;
+  const farmerPhone = document.getElementById("farmerPhone").value.replace(/\D/g, "");
 
   if (!farmerName) {
-    alert("કૃપા કરીને ખેડૂતનું નામ લખો.");
+    alert("કૃપા કરીને તમારું નામ લખો.");
     return;
   }
   if (!farmerDistrict) {
     alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
     return;
   }
+  if (farmerPhone.length !== 10) {
+    alert("કૃપા કરીને 10 આંકડાનો સાચો મોબાઈલ નંબર લખો.");
+    return;
+  }
 
   try {
     const res = await signInWithPopup(auth, googleProvider);
-    await saveUserProfile(res.user, farmerName, farmerDistrict);
+    await saveUserProfile(res.user, farmerName, farmerDistrict, farmerPhone);
     localStorage.setItem("kisanName", farmerName);
     localStorage.setItem("kisanDistrict", farmerDistrict);
+    localStorage.setItem("kisanPhone", farmerPhone);
     toggleAuthModal(false);
+    loadWeather();
+    loadMandiPrices(farmerDistrict);
   } catch (err) {
     alert("Login Error: " + err.message);
-  }
-};
-
-    
-
-window.registerWithEmail = async () => {
-  const email = document.getElementById("auth-email").value.trim();
-  const password = document.getElementById("auth-password").value;
-  const role = document.getElementById("user-role").value;
-  if (!email || password.length < 6) {
-    return showMessage("ભૂલ", "સાચું Email અને ઓછામાં ઓછો 6 અક્ષરનો Password લખો.");
-  }
-  try {
-    const res = await createUserWithEmailAndPassword(auth, email, password);
-    await saveUserProfile(res.user, role);
-    toggleAuthModal(false);
-    showMessage("સફળતા", "તમારું નવું એકાઉન્ટ બની ગયું છે!");
-  } catch (err) {
-    showMessage("ભૂલ", "રજીસ્ટ્રેશનમાં ભૂલ: " + err.message);
-  }
-};
-
-window.loginWithEmail = async () => {
-  const email = document.getElementById("auth-email").value.trim();
-  const password = document.getElementById("auth-password").value;
-  if (!email || !password) {
-    return showMessage("ભૂલ", "Email અને Password બંને લખો.");
-  }
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    toggleAuthModal(false);
-    showMessage("સફળતા", "સફળતાપૂર્વક લોગિન થઈ ગયું!");
-  } catch (err) {
-    showMessage("ભૂલ", "લોગિન ભૂલ: Email અથવા Password ખોટો છે.");
   }
 };
 
 window.deleteProduct = async (id) => {
   if (!confirm("શું તમે આ જાહેરાત દૂર કરવા માંગો છો?")) return;
   try {
-
     await deleteDoc(doc(db, "products", id));
     favorites = favorites.filter((x) => x !== id);
     saveFavorites();
@@ -1946,30 +1778,30 @@ onAuthStateChanged(auth, async (user) => {
   const userDisplay = document.getElementById("user-display");
 
   if (user) {
-    let roleText = "યુઝર";
-            let fullName = user.displayName || "";
-        try {
-          const userDoc = await getDoc(doc(db, "users", user.uid));
-          if (userDoc.exists()) {
-            const uData = userDoc.data();
-            if (uData.name) fullName = uData.name;
-            else if (uData.fullName) fullName = uData.fullName;
-            roleText = uData.role === "farmer" ? "ખેડૂત" : "ખરીદદાર";
-          }
-        } catch (e) {}
-        if (!fullName) {
-          fullName = (user.email || "").split("@")[0];
+    let fullName = user.displayName || "";
+    try {
+      const userDoc = await getDoc(doc(db, "users", user.uid));
+      if (userDoc.exists()) {
+        const uData = userDoc.data();
+        if (uData.name) {
+          fullName = uData.name;
+          localStorage.setItem("kisanName", uData.name);
         }
-        if (loginBtn) loginBtn.style.display = "none";
-        if (profileContainer) profileContainer.style.display = "flex";
-        if (userDisplay) userDisplay.innerText = fullName;
-
+        if (uData.district) localStorage.setItem("kisanDistrict", uData.district);
+        if (uData.phone) localStorage.setItem("kisanPhone", uData.phone);
+      }
+    } catch (e) {}
+    if (!fullName) fullName = (user.email || "").split("@")[0];
+    if (loginBtn) loginBtn.style.display = "none";
+    if (profileContainer) profileContainer.style.display = "flex";
+    if (userDisplay) userDisplay.innerText = fullName;
   } else {
     if (loginBtn) loginBtn.style.display = "block";
     if (profileContainer) profileContainer.style.display = "none";
   }
   renderMyAds();
 });
+
 function compressImage(file) {
   return new Promise((resolve) => {
     const reader = new FileReader();
@@ -1978,13 +1810,11 @@ function compressImage(file) {
       img.onload = () => {
         const canvas = document.createElement("canvas");
         const maxWidth = 600;
-
         const scale = Math.min(1, maxWidth / img.width);
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         resolve(canvas.toDataURL("image/jpeg", 0.5));
-
       };
       img.src = e.target.result;
     };
@@ -1999,37 +1829,51 @@ document.getElementById("productForm").addEventListener("submit", async function
     return showMessage("લોગિન જરૂરી", "જાહેરાત મૂકવા માટે પહેલાં લોગિન કરો.");
   }
 
-  const fileInput = document.getElementById("pimage");
-let imageList = [];
-if (fileInput && fileInput.files && fileInput.files.length > 0) {
-  const maxFiles = Math.min(fileInput.files.length, 5);
-  for (let i = 0; i < maxFiles; i++) {
-    const compressed = await compressImage(fileInput.files[i]);
-    if (compressed) imageList.push(compressed);
+  let savedPhone = localStorage.getItem("kisanPhone") || "";
+  if (!savedPhone) {
+    try {
+      const userDoc = await getDoc(doc(db, "users", auth.currentUser.uid));
+      if (userDoc.exists() && userDoc.data().phone) {
+        savedPhone = userDoc.data().phone;
+        localStorage.setItem("kisanPhone", savedPhone);
+      }
+    } catch (err) {}
   }
-}
-const imageData = imageList[0] || "";
 
+  if (!savedPhone || String(savedPhone).replace(/\D/g, "").length !== 10) {
+    toggleAuthModal(true);
+    return showMessage("મોબાઈલ નંબર જરૂરી", "કૃપા કરીને લૉગિન વખતે તમારો 10 આંકડાનો મોબાઈલ નંબર ઉમેરો.");
+  }
+
+  const fileInput = document.getElementById("pimage");
+  let imageList = [];
+  if (fileInput && fileInput.files && fileInput.files.length > 0) {
+    const maxFiles = Math.min(fileInput.files.length, 5);
+    for (let i = 0; i < maxFiles; i++) {
+      const compressed = await compressImage(fileInput.files[i]);
+      if (compressed) imageList.push(compressed);
+    }
+  }
+  const imageData = imageList[0] || "";
+
+  const combinedText = document.getElementById("pnameDesc").value.trim();
+  const firstLine = combinedText.split("\n")[0].trim();
 
   const p = {
-    name: document.getElementById("pname").value.trim(),
+    name: firstLine || combinedText,
+    description: combinedText,
     category: document.getElementById("pcategory").value,
     price: Number(document.getElementById("pprice").value),
-    qty: document.getElementById("pqty").value.trim(),
+    qty: "",
     location: document.getElementById("plocation").value.trim(),
-    phone: document.getElementById("pphone").value.trim(),
-    description: document.getElementById("pdescription").value.trim(),
+    phone: savedPhone,
     image: imageData,
-     images: imageList,
-
-   ownerUid: auth.currentUser.uid,
-         sellerName: auth.currentUser.displayName || (auth.currentUser.email || "").split("@")[0],
-
-   createdAt: Date.now()
+    images: imageList,
+    ownerUid: auth.currentUser.uid,
+    sellerName: localStorage.getItem("kisanName") || auth.currentUser.displayName || (auth.currentUser.email || "").split("@")[0],
+    createdAt: Date.now()
   };
 
-
-  
   try {
     await addDoc(collection(db, "products"), p);
     this.reset();
@@ -2056,13 +1900,14 @@ window.toggleTheme = function () {
     if (btn) btn.textContent = "☀️ White Mode";
   }
 })();
+
 function ensureMyAdModal() {
   var m = document.getElementById("myAdManageModal");
   if (m) return m;
   m = document.createElement("div");
   m.id = "myAdManageModal";
   m.style.cssText = "display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:2000; align-items:center; justify-content:center; padding:12px;";
-  m.innerHTML = '<div id="myAdManageBox" class="card" style="width:100%; max-width:460px; max-height:90vh; overflow-y:auto; padding:16px; border-radius:12px; position:relative;"></div>';
+  m.innerHTML = '<div id="myAdManageBox" class="card" style="width:100%; max-width:460px; max-height:90vh; overflow-y:auto; padding:16px; border-radius:12px; position:relative; background:#fff; color:#183c29;"></div>';
   m.onclick = function(e) { if (e.target === m) closeMyAdModal(); };
   document.body.appendChild(m);
   return m;
@@ -2085,20 +1930,6 @@ function markCategoryReposted(category) {
   if (!currentUser) return;
   var catKey = "repostLimit_" + currentUser.uid + "_" + (category || "other");
   localStorage.setItem(catKey, String(Date.now()));
-}
-
-function formatAdDate(ts) {
-  if (!ts) return "";
-  var d = new Date(Number(ts));
-  if (isNaN(d.getTime())) return "";
-  var day = String(d.getDate()).padStart(2, "0");
-  var month = String(d.getMonth() + 1).padStart(2, "0");
-  var year = d.getFullYear();
-  var hours = d.getHours();
-  var mins = String(d.getMinutes()).padStart(2, "0");
-  var ampm = hours >= 12 ? "PM" : "AM";
-  hours = hours % 12 || 12;
-  return day + "/" + month + "/" + year + " • " + String(hours).padStart(2, "0") + ":" + mins + " " + ampm;
 }
 
 window._editRemovePhoto = false;
@@ -2138,7 +1969,7 @@ window.openMyAdDetail = function(id) {
     '<button onclick="closeMyAdModal()" style="float:right; padding:4px 10px;">✕</button>' +
     '<h3>' + escapeText(p.name) + '</h3>' +
     (dateStr ? '<p style="font-size:12px; opacity:0.75; margin-top:-6px;">🕒 ' + dateStr + '</p>' : '') +
-        ((function() {
+    ((function() {
       var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
       if (!imgs.length) return '';
       return '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0; margin:6px 0;">' +
@@ -2147,12 +1978,10 @@ window.openMyAdDetail = function(id) {
         }).join('') +
       '</div>';
     })()) +
-
     '<p><b>કિંમત:</b> ₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
-    '<p><b>જથ્થો:</b> ' + escapeText(p.qty || "-") + '</p>' +
     '<p><b>ગામ/શહેર:</b> ' + escapeText(p.location || "-") + '</p>' +
     '<p><b>ફોન:</b> ' + escapeText(p.phone || "-") + '</p>' +
-    '<p><b>વિગત:</b> ' + escapeText(p.description || "-") + '</p>' +
+    '<p style="white-space:pre-line;"><b>વિગત:</b> ' + escapeText(p.description || "-") + '</p>' +
     '<div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">' +
       '<button class="green" onclick="openEditMyAd(\'' + safeId + '\')">✏️ Edit કરો</button>' +
       '<button class="light" onclick="repostMyAd(\'' + safeId + '\')">🔄 Repost કરો (ફરી ઉપર લાવો)</button>' +
@@ -2172,12 +2001,9 @@ window.openEditMyAd = function(id) {
   box.innerHTML =
     '<button onclick="closeMyAdModal()" style="float:right; padding:4px 10px;">✕</button>' +
     '<h3>જાહેરાત Edit કરો</h3>' +
-    '<label>નામ</label><input id="edit_name" value="' + escapeText(p.name || "") + '">' +
+    '<label>નામ અને માહિતી</label><textarea id="edit_desc" rows="4">' + escapeText(p.description || p.name || "") + '</textarea>' +
     '<label>કિંમત (₹)</label><input id="edit_price" type="number" value="' + Number(p.price || 0) + '">' +
-    '<label>જથ્થો</label><input id="edit_qty" value="' + escapeText(p.qty || "") + '">' +
     '<label>ગામ/શહેર</label><input id="edit_location" value="' + escapeText(p.location || "") + '">' +
-    '<label>ફોન નંબર</label><input id="edit_phone" value="' + escapeText(p.phone || "") + '">' +
-    '<label>વિગત</label><textarea id="edit_desc" rows="3">' + escapeText(p.description || "") + '</textarea>' +
     '<label style="margin-top:8px; display:block;">ફોટો (નવો ઉમેરો / બદલો / દૂર કરો)</label>' +
     '<div id="edit_photo_wrap" style="display:' + (p.image ? 'block' : 'none') + '; margin:6px 0;">' +
       '<img id="edit_photo_preview" src="' + (p.image || '') + '" style="width:100%; max-height:180px; object-fit:cover; border-radius:8px;">' +
@@ -2200,20 +2026,22 @@ window.saveEditedAd = async function(id, alsoRepost) {
     return showMessage("મર્યાદા", "આ કેટેગરીની ૧ જાહેરાત તમે આજે Repost કરી દીધી છે. હવે ૨૪ કલાક પછી ફરી Repost કરી શકશો.");
   }
 
+  var combined = document.getElementById("edit_desc").value.trim();
   var data = {
-    name: document.getElementById("edit_name").value.trim(),
+    name: combined.split("\n")[0].trim() || combined,
+    description: combined,
     price: Number(document.getElementById("edit_price").value) || 0,
-    qty: document.getElementById("edit_qty").value.trim(),
-    location: document.getElementById("edit_location").value.trim(),
-    phone: document.getElementById("edit_phone").value.trim(),
-    description: document.getElementById("edit_desc").value.trim()
+    location: document.getElementById("edit_location").value.trim()
   };
 
   var photoInput = document.getElementById("edit_photo_input");
   if (photoInput && photoInput.files && photoInput.files[0]) {
-    data.image = await compressImage(photoInput.files[0]);
+    var img = await compressImage(photoInput.files[0]);
+    data.image = img;
+    data.images = [img];
   } else if (window._editRemovePhoto) {
     data.image = "";
+    data.images = [];
   }
 
   if (alsoRepost) data.createdAt = Date.now();
@@ -2251,17 +2079,16 @@ window.repostMyAd = async function(id) {
   }
 };
 
- loadProducts();
+loadProducts();
 </script>
 
-<!-- Floating Back Button (Corner ma) -->
+<!-- Floating Back Button -->
 <button id="floatingBackBtn" onclick="goBackPage()" style="
   display: none;
   position: fixed;
-    top: 14px;
+  top: 14px;
   right: 14px;
   z-index: 1001;
-
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -2275,11 +2102,13 @@ window.repostMyAd = async function(id) {
   align-items: center;
   justify-content: center;
 ">←</button>
+
 <script>
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("service-worker.js");
   }
 </script>
+
 <!-- Kisan Mart Automatic Install Popup -->
 <div id="kmInstallModal" style="
   display: none;
@@ -2293,44 +2122,15 @@ window.repostMyAd = async function(id) {
   padding: 16px;
   box-sizing: border-box;
 ">
-  <div style="
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 24px 20px;
-    max-width: 340px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    font-family: Arial, sans-serif;
-  ">
-    <img src="icon-512.png" alt="Kisan Mart" style="width: 72px; height: 72px; border-radius: 16px; margin-bottom: 12px;">
-    <h3 style="margin: 0 0 8px; color: #1b5e20; font-size: 20px;">Kisan Mart App</h3>
-    <p style="margin: 0 0 20px; color: #444; font-size: 14px; line-height: 1.5;">
+  <div style="background:#ffffff; border-radius:16px; padding:24px 20px; max-width:340px; width:100%; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.3); font-family:Arial,sans-serif;">
+    <img src="icon-512.png" alt="Kisan Mart" style="width:72px; height:72px; border-radius:16px; margin-bottom:12px;">
+    <h3 style="margin:0 0 8px; color:#1b5e20; font-size:20px;">Kisan Mart App</h3>
+    <p style="margin:0 0 20px; color:#444; font-size:14px; line-height:1.5;">
       ખેડૂતોનું પોતાનું બજાર — હવે તમારા મોબાઇલમાં એપની જેમ વાપરો! ઝડપી અને સરળ.
     </p>
-    <button id="kmInstallNowBtn" style="
-      width: 100%;
-      background: #1b5e20;
-      color: #ffffff;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 10px;
-    ">📲 હમણાં ઇન્સ્ટોલ કરો</button>
-    <button id="kmInstallCloseBtn" style="
-      width: 100%;
-      background: #f1f5f9;
-      color: #333;
-      border: none;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 14px;
-      cursor: pointer;
-    ">પછીથી</button>
-    <p id="kmManualHelp" style="display:none; margin: 12px 0 0; font-size: 12px; color: #555; line-height: 1.4;">
+    <button id="kmInstallNowBtn" style="width:100%; background:#1b5e20; color:#ffffff; border:none; padding:12px; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; margin-bottom:10px;">📲 હમણાં ઇન્સ્ટોલ કરો</button>
+    <button id="kmInstallCloseBtn" style="width:100%; background:#f1f5f9; color:#333; border:none; padding:10px; border-radius:10px; font-size:14px; cursor:pointer;">પછીથી</button>
+    <p id="kmManualHelp" style="display:none; margin:12px 0 0; font-size:12px; color:#555; line-height:1.4;">
       તમારા બ્રાઉઝરના ઉપરના <b>ત્રણ ટપકાં (⋮)</b> પર ક્લિક કરો અને <b>"Add to Home screen"</b> અથવા <b>"Install app"</b> પસંદ કરો.
     </p>
   </div>
@@ -2342,142 +2142,30 @@ window.repostMyAd = async function(id) {
   const kmInstallBtn = document.getElementById('kmInstallNowBtn');
   const kmCloseBtn = document.getElementById('kmInstallCloseBtn');
   const kmManualHelp = document.getElementById('kmManualHelp');
-
-  // ચેક કરો કે યુઝર પહેલેથી App મોડમાં તો નથી ખોલી રહ્યો ને
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
-  // Chrome નું ઇન્સ્ટોલ ઓપ્શન પકડો
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     kmDeferredPrompt = e;
   });
 
-  // પેજ ખુલે એટલે 2 સેકન્ડ પછી પોપ-અપ બતાવો (એકવાર 'પછીથી' દબાવ્યું હોય તો પણ નવી સેશનમાં બતાવશે)
   window.addEventListener('load', () => {
     if (!isStandalone && !sessionStorage.getItem('kmPopupClosed')) {
-      setTimeout(() => {
-        kmModal.style.display = 'flex';
-      }, 2000);
+      setTimeout(() => { kmModal.style.display = 'flex'; }, 2000);
     }
   });
 
-  // 'હમણાં ઇન્સ્ટોલ કરો' બટન
   kmInstallBtn.addEventListener('click', async () => {
     if (kmDeferredPrompt) {
       kmDeferredPrompt.prompt();
       const { outcome } = await kmDeferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        kmModal.style.display = 'none';
-      }
+      if (outcome === 'accepted') kmModal.style.display = 'none';
       kmDeferredPrompt = null;
     } else {
-      // જો ઓટો-ઇન્સ્ટોલ સપોર્ટ ન હોય તો મેન્યુઅલ ગાઇડ બતાવો
       kmManualHelp.style.display = 'block';
     }
   });
 
-  // 'પછીથી' બટન
-  kmCloseBtn.addEventListener('click', () => {
-    kmModal.style.display = 'none';
-    sessionStorage.setItem('kmPopupClosed', 'true');
-  });
- <!-- Kisan Mart Automatic Install Popup -->
-<div id="kmInstallModal" style="
-  display: none;
-  position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.65);
-  z-index: 10000;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  box-sizing: border-box;
-">
-  <div style="
-    background: #ffffff;
-    border-radius: 16px;
-    padding: 24px 20px;
-    max-width: 340px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    font-family: Arial, sans-serif;
-  ">
-    <img src="icon-512.png" alt="Kisan Mart" style="width: 72px; height: 72px; border-radius: 16px; margin-bottom: 12px;">
-    <h3 style="margin: 0 0 8px; color: #1b5e20; font-size: 20px;">Kisan Mart App</h3>
-    <p style="margin: 0 0 20px; color: #444; font-size: 14px; line-height: 1.5;">
-      ખેડૂતોનું પોતાનું બજાર — હવે તમારા મોબાઇલમાં એપની જેમ વાપરો! ઝડપી અને સરળ.
-    </p>
-    <button id="kmInstallNowBtn" style="
-      width: 100%;
-      background: #1b5e20;
-      color: #ffffff;
-      border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 10px;
-    ">📲 હમણાં ઇન્સ્ટોલ કરો</button>
-    <button id="kmInstallCloseBtn" style="
-      width: 100%;
-      background: #f1f5f9;
-      color: #333;
-      border: none;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 14px;
-      cursor: pointer;
-    ">પછીથી</button>
-    <p id="kmManualHelp" style="display:none; margin: 12px 0 0; font-size: 12px; color: #555; line-height: 1.4;">
-      તમારા બ્રાઉઝરના ઉપરના <b>ત્રણ ટપકાં (⋮)</b> પર ક્લિક કરો અને <b>"Add to Home screen"</b> અથવા <b>"Install app"</b> પસંદ કરો.
-    </p>
-  </div>
-</div>
-
-<script>
-  let kmDeferredPrompt = null;
-  const kmModal = document.getElementById('kmInstallModal');
-  const kmInstallBtn = document.getElementById('kmInstallNowBtn');
-  const kmCloseBtn = document.getElementById('kmInstallCloseBtn');
-  const kmManualHelp = document.getElementById('kmManualHelp');
-
-  // ચેક કરો કે યુઝર પહેલેથી App મોડમાં તો નથી ખોલી રહ્યો ને
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-  // Chrome નું ઇન્સ્ટોલ ઓપ્શન પકડો
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    kmDeferredPrompt = e;
-  });
-
-  // પેજ ખુલે એટલે 2 સેકન્ડ પછી પોપ-અપ બતાવો (એકવાર 'પછીથી' દબાવ્યું હોય તો પણ નવી સેશનમાં બતાવશે)
-  window.addEventListener('load', () => {
-    if (!isStandalone && !sessionStorage.getItem('kmPopupClosed')) {
-      setTimeout(() => {
-        kmModal.style.display = 'flex';
-      }, 2000);
-    }
-  });
-
-  // 'હમણાં ઇન્સ્ટોલ કરો' બટન
-  kmInstallBtn.addEventListener('click', async () => {
-    if (kmDeferredPrompt) {
-      kmDeferredPrompt.prompt();
-      const { outcome } = await kmDeferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        kmModal.style.display = 'none';
-      }
-      kmDeferredPrompt = null;
-    } else {
-      // જો ઓટો-ઇન્સ્ટોલ સપોર્ટ ન હોય તો મેન્યુઅલ ગાઇડ બતાવો
-      kmManualHelp.style.display = 'block';
-    }
-  });
-
-  // 'પછીથી' બટન
   kmCloseBtn.addEventListener('click', () => {
     kmModal.style.display = 'none';
     sessionStorage.setItem('kmPopupClosed', 'true');
@@ -2486,7 +2174,6 @@ window.repostMyAd = async function(id) {
 
 <!-- કિસાન સાથી મોડલ -->
 <div id="kisanSathiModal" style="display:none; position:fixed; inset:0; background:#0f172a; z-index:9999; overflow-y:auto; padding-bottom:90px;">
-  <!-- Header -->
   <div style="position:sticky; top:0; background:#fef3c7; color:#78350f; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
     <div style="display:flex; align-items:center; gap:10px; min-width:0;">
       <button onclick="closeKisanSathi()" style="background:rgba(120,53,15,0.12); border:none; color:#78350f; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; flex-shrink:0;">←</button>
@@ -2495,34 +2182,24 @@ window.repostMyAd = async function(id) {
         <div style="font-size:11.5px; color:#92400e; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">સમસ્યા લખો, ફોટો મૂકો અને સલાહ મેળવો</div>
       </div>
     </div>
-    <!-- જમણી બાજુ ઉપર ખૂણામાં નાનું 'મારા પ્રશ્નો' બટન -->
     <button onclick="openMyKsPosts()" style="background:#d97706; color:#fff; border:none; padding:7px 11px; border-radius:9px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; flex-shrink:0; box-shadow:0 2px 6px rgba(217,119,6,0.35);">📋 મારા</button>
   </div>
 
-  <!-- બધી પોસ્ટનું લિસ્ટ -->
   <div id="ksFeed" style="padding:14px; display:flex; flex-direction:column; gap:14px;"></div>
 
-  <!-- નીચેનું + (Plus) બટન -->
   <button onclick="openKsPostBox()" style="position:fixed; right:18px; bottom:24px; width:58px; height:58px; border-radius:50%; background:#d97706; color:#fff; border:none; font-size:32px; font-weight:bold; box-shadow:0 6px 18px rgba(217,119,6,0.45); cursor:pointer; z-index:10001;">+</button>
 
-  <!-- નવી સમસ્યા લખવાનું / Edit કરવાનું બોક્સ -->
-    <div id="ksPostOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:10004; align-items:flex-end; justify-content:center;">
-
+  <div id="ksPostOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:10004; align-items:flex-end; justify-content:center;">
     <div style="background:#1e293b; width:100%; max-width:500px; border-radius:20px 20px 0 0; padding:18px; color:#fff;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 id="ksPostBoxTitle" style="margin:0; font-size:17px;">તમારી સમસ્યા લખો</h3>
         <button onclick="closeKsPostBox()" style="background:none; border:none; color:#cbd5e1; font-size:22px; cursor:pointer;">✕</button>
       </div>
-  
       <textarea id="ksText" rows="4" placeholder="અહીં તમારી ખેતીની સમસ્યા વિગતથી લખો..." style="width:100%; box-sizing:border-box; padding:12px; border-radius:12px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:16px; outline:none;"></textarea>
-
-      <!-- પસંદ કરેલો ફોટો પ્રિવ્યૂ -->
       <div id="ksPreviewWrap" style="display:none; position:relative; margin-top:10px;">
         <img id="ksPreviewImg" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; cursor:pointer;" onclick="viewKsFullPhoto(this.src)">
         <button onclick="removeKsPostPreviewImg()" style="position:absolute; top:6px; right:6px; background:#dc2626; color:#fff; border:none; border-radius:50%; width:28px; height:28px; font-weight:bold; cursor:pointer;">✕</button>
       </div>
-
-      <!-- Camera અને Gallery બટન -->
       <div style="display:flex; gap:10px; margin-top:12px;">
         <label style="flex:1; background:#334155; padding:10px; border-radius:10px; text-align:center; font-size:14px; font-weight:600; cursor:pointer;">
           📷 કેમેરા
@@ -2533,12 +2210,10 @@ window.repostMyAd = async function(id) {
           <input type="file" accept="image/*" style="display:none;" onchange="handleKsImage(event, 'post')">
         </label>
       </div>
-
       <button id="ksSubmitBtn" onclick="submitKsPost()" style="width:100%; margin-top:14px; padding:12px; border-radius:12px; border:none; background:#d97706; color:#fff; font-size:16px; font-weight:800; cursor:pointer;">પોસ્ટ કરો</button>
     </div>
   </div>
 
-  <!-- મારા પ્રશ્નો (My Posts) મોડલ -->
   <div id="ksMyPostsModal" style="display:none; position:fixed; inset:0; background:#0f172a; z-index:10003; overflow-y:auto; padding-bottom:30px;">
     <div style="position:sticky; top:0; background:#fef3c7; color:#78350f; padding:12px 14px; display:flex; align-items:center; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
       <button onclick="closeMyKsPosts()" style="background:rgba(120,53,15,0.12); border:none; color:#78350f; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer;">←</button>
@@ -2550,7 +2225,6 @@ window.repostMyAd = async function(id) {
     <div id="ksMyPostsFeed" style="padding:14px; display:flex; flex-direction:column; gap:14px;"></div>
   </div>
 
-  <!-- મોટો ફોટો જોવા માટે -->
   <div id="ksPhotoViewer" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:10005; align-items:center; justify-content:center; padding:16px;">
     <img id="ksFullImg" src="" style="max-width:100%; max-height:90vh; border-radius:10px; object-fit:contain;">
     <button style="position:fixed; top:16px; right:16px; background:#fff; color:#000; border:none; border-radius:50%; width:36px; height:36px; font-size:18px; font-weight:bold; cursor:pointer;">✕</button>
@@ -2564,7 +2238,6 @@ window.repostMyAd = async function(id) {
   let ksExpandedPosts = {};
   let ksPosts = [];
 
-  // ખરાબ / અશ્લીલ શબ્દોનું લિસ્ટ (Bad Words Filter)
   const KS_BAD_WORDS = [
     'gandu', 'madarchod', 'bhenchod', 'bhosdi', 'chutiya', 'loda', 'lauda', 'lund', 'randi', 'kutta', 'kamina', 'harami', 'mc', 'bc',
     'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'sex', 'porn',
@@ -2586,22 +2259,15 @@ window.repostMyAd = async function(id) {
   function getSavedUserName() {
     let saved = localStorage.getItem('kisanName') || '';
     if (saved.trim()) return saved.trim();
-
     const userDisp = document.getElementById('user-display');
     if (userDisp && userDisp.innerText.trim()) return userDisp.innerText.trim();
-
     if (typeof currentUser !== 'undefined' && currentUser) {
-      if (currentUser.displayName && currentUser.displayName.trim()) {
-        return currentUser.displayName.trim();
-      }
-      if (currentUser.email) {
-        return currentUser.email.split('@')[0];
-      }
+      if (currentUser.displayName && currentUser.displayName.trim()) return currentUser.displayName.trim();
+      if (currentUser.email) return currentUser.email.split('@')[0];
     }
     return localStorage.getItem('ksUserName') || localStorage.getItem('userName') || '';
   }
 
-  // Firebase Firestore માંથી બધી પોસ્ટ લાવો
   async function loadKsPosts() {
     const feed = document.getElementById('ksFeed');
     if (!window.ksDb) {
@@ -2611,10 +2277,7 @@ window.repostMyAd = async function(id) {
     try {
       const q = window.ksQuery(window.ksCollection(window.ksDb, "kisanSathiPosts"), window.ksOrderBy("createdAt", "desc"));
       const snapshot = await window.ksGetDocs(q);
-      ksPosts = snapshot.docs.map(docSnap => ({
-        id: docSnap.id,
-        ...docSnap.data()
-      }));
+      ksPosts = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
     } catch (err) {
       console.error("Kisan Sathi load error:", err);
     }
@@ -2629,7 +2292,6 @@ window.repostMyAd = async function(id) {
   function closeKisanSathi() {
     document.getElementById('kisanSathiModal').style.display = 'none';
   }
-
   function viewKsFullPhoto(src) {
     if (!src) return;
     document.getElementById('ksFullImg').src = src;
@@ -2651,12 +2313,8 @@ window.repostMyAd = async function(id) {
       submitBtn.textContent = 'ફેરફાર સેવ કરો';
       textInput.value = post.text || '';
       ksCurrentPostImg = post.image || '';
-      if (ksCurrentPostImg) {
-        img.src = ksCurrentPostImg;
-        wrap.style.display = 'block';
-      } else {
-        wrap.style.display = 'none';
-      }
+      if (ksCurrentPostImg) { img.src = ksCurrentPostImg; wrap.style.display = 'block'; }
+      else wrap.style.display = 'none';
     } else {
       titleEl.textContent = 'તમારી સમસ્યા લખો';
       submitBtn.textContent = 'પોસ્ટ કરો';
@@ -2664,7 +2322,6 @@ window.repostMyAd = async function(id) {
       ksCurrentPostImg = '';
       wrap.style.display = 'none';
     }
-
     document.getElementById('ksPostOverlay').style.display = 'flex';
     setTimeout(() => textInput.focus(), 100);
   }
@@ -2696,18 +2353,16 @@ window.repostMyAd = async function(id) {
       const imgObj = new Image();
       imgObj.onload = function() {
         const canvas = document.createElement('canvas');
-        const maxWidth = 800; // ફોટો ક્લિયર રહે અને સાઈઝ નાની થાય
+        const maxWidth = 800;
         const scale = Math.min(1, maxWidth / imgObj.width);
         canvas.width = imgObj.width * scale;
         canvas.height = imgObj.height * scale;
         canvas.getContext('2d').drawImage(imgObj, 0, 0, canvas.width, canvas.height);
-
         const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
 
         if (type === 'post') {
           ksCurrentPostImg = compressedDataUrl;
-          const img = document.getElementById('ksPreviewImg');
-          img.src = ksCurrentPostImg;
+          document.getElementById('ksPreviewImg').src = ksCurrentPostImg;
           document.getElementById('ksPreviewWrap').style.display = 'block';
         } else {
           ksCommentImgs[postId] = compressedDataUrl;
@@ -2720,7 +2375,6 @@ window.repostMyAd = async function(id) {
     reader.readAsDataURL(file);
   }
 
-
   async function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
     const userName = getSavedUserName() || 'ખેડૂત મિત્ર';
@@ -2729,12 +2383,10 @@ window.repostMyAd = async function(id) {
       alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
       return;
     }
-
     if (!text && !ksCurrentPostImg) {
       alert('કૃપા કરીને સમસ્યા લખો અથવા ફોટો પસંદ કરો.');
       return;
     }
-
     if (!window.ksDb) {
       alert('ડેટાબેઝ કનેક્ટ થઈ રહ્યું છે, થોડી સેકન્ડ પછી ફરી પ્રયત્ન કરો.');
       return;
@@ -2747,18 +2399,13 @@ window.repostMyAd = async function(id) {
     try {
       if (ksEditingPostId) {
         await window.ksUpdateDoc(window.ksDoc(window.ksDb, "kisanSathiPosts", String(ksEditingPostId)), {
-          author: userName,
-          text: text,
-          image: ksCurrentPostImg
+          author: userName, text: text, image: ksCurrentPostImg
         });
       } else {
         await window.ksAddDoc(window.ksCollection(window.ksDb, "kisanSathiPosts"), {
-          author: userName,
-          text: text,
-          image: ksCurrentPostImg,
+          author: userName, text: text, image: ksCurrentPostImg,
           time: new Date().toLocaleString('gu-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
-          createdAt: Date.now(),
-          comments: []
+          createdAt: Date.now(), comments: []
         });
       }
       closeKsPostBox();
@@ -2788,9 +2435,7 @@ window.repostMyAd = async function(id) {
     const updatedComments = [...(post.comments || [])];
     updatedComments.splice(commentIndex, 1);
     try {
-      await window.ksUpdateDoc(window.ksDoc(window.ksDb, "kisanSathiPosts", String(postId)), {
-        comments: updatedComments
-      });
+      await window.ksUpdateDoc(window.ksDoc(window.ksDb, "kisanSathiPosts", String(postId)), { comments: updatedComments });
       await loadKsPosts();
     } catch (err) {
       alert('કમેન્ટ ડિલીટ કરવામાં ભૂલ: ' + err.message);
@@ -2813,8 +2458,7 @@ window.repostMyAd = async function(id) {
 
     if (myList.length === 0) {
       feed.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:40px 20px;">
-        <div style="font-size:38px; margin-bottom:10px;">📭</div>
-        તમે હજુ કોઈ પ્રશ્ન મૂક્યો નથી.
+        <div style="font-size:38px; margin-bottom:10px;">📭</div>તમે હજુ કોઈ પ્રશ્ન મૂક્યો નથી.
       </div>`;
       return;
     }
@@ -2829,7 +2473,6 @@ window.repostMyAd = async function(id) {
           <button onclick="openKsPostBox('${p.id}')" style="flex:1; background:#2563eb; color:#fff; border:none; padding:9px; border-radius:9px; font-weight:700; cursor:pointer;">✏️ Edit / ફોટો બદલો</button>
           <button onclick="deleteKsPost('${p.id}')" style="flex:1; background:#dc2626; color:#fff; border:none; padding:9px; border-radius:9px; font-weight:700; cursor:pointer;">🗑️ ડિલીટ કરો</button>
         </div>
-
         ${(p.comments && p.comments.length > 0) ? `
           <div style="border-top:1px solid #334155; margin-top:10px; padding-top:8px;">
             <div style="font-size:12px; color:#cbd5e1; margin-bottom:6px; font-weight:700;">💬 જવાબો (${p.comments.length})</div>
@@ -2854,32 +2497,23 @@ window.repostMyAd = async function(id) {
     const text = input.value.trim();
     const img = ksCommentImgs[postId] || '';
     if (!text && !img) return;
-
     if (containsBadWords(text)) {
       alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
       return;
     }
-
     let userName = getSavedUserName();
     if (!userName) {
       userName = (prompt('તમારું નામ લખો:') || '').trim() || 'ખેડૂત મિત્ર';
       localStorage.setItem('ksUserName', userName);
     }
-
     const post = ksPosts.find(p => String(p.id) === String(postId));
     if (!post) return;
-
     const updatedComments = [...(post.comments || []), {
-      author: userName,
-      text: text,
-      image: img,
+      author: userName, text: text, image: img,
       time: new Date().toLocaleTimeString('gu-IN', {hour:'2-digit', minute:'2-digit'})
     }];
-
     try {
-      await window.ksUpdateDoc(window.ksDoc(window.ksDb, "kisanSathiPosts", String(postId)), {
-        comments: updatedComments
-      });
+      await window.ksUpdateDoc(window.ksDoc(window.ksDb, "kisanSathiPosts", String(postId)), { comments: updatedComments });
       ksCommentImgs[postId] = '';
       ksExpandedPosts[postId] = true;
       await loadKsPosts();
@@ -2913,18 +2547,14 @@ window.repostMyAd = async function(id) {
           <div style="font-size:13px; color:#fde68a; font-weight:700;">👤 ${authorName}</div>
           ${isAdmin ? `<button onclick="deleteKsPost('${p.id}')" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Admin</button>` : ''}
         </div>
-
         ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:6px;">${p.text}</div>` : ''}
         ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; border-radius:10px; margin:6px 0; max-height:300px; object-fit:cover; cursor:pointer;">` : ''}
         <div style="text-align:right; font-size:10.5px; color:#94a3b8; margin-bottom:8px;">${p.time || ''}</div>
-
-        <!-- કમેન્ટ સેક્શન -->
         <div style="border-top:1px solid #334155; padding-top:10px;">
           <div onclick="toggleKsComments('${p.id}')" style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#cbd5e1; margin-bottom:8px; font-weight:700; cursor:pointer;">
             <span>💬 જવાબો (${comments.length})</span>
             ${comments.length > 1 ? `<span style="font-size:11.5px; color:#fbbf24;">${isExpanded ? 'ઓછા જુઓ ▲' : 'બધા જવાબો જુઓ ▼'}</span>` : ''}
           </div>
-
           ${commentsToShow.map((c, idx) => `
             <div onclick="toggleKsComments('${p.id}')" style="background:#0f172a; padding:8px 10px; border-radius:10px; margin-bottom:6px; cursor:pointer;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2936,9 +2566,7 @@ window.repostMyAd = async function(id) {
               <div style="text-align:right; font-size:10px; color:#64748b; margin-top:3px;">${c.time || ''}</div>
             </div>
           `).join('')}
-
           <img id="cPrev-${p.id}" style="display:none; width:80px; height:80px; object-fit:cover; border-radius:8px; margin:6px 0;">
-
           <div style="display:flex; gap:6px; align-items:center; margin-top:8px;">
             <label style="background:#334155; padding:8px; border-radius:8px; cursor:pointer; font-size:15px;" title="કેમેરા">
               📷<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleKsImage(event, 'comment', '${p.id}')">
@@ -2955,3 +2583,5 @@ window.repostMyAd = async function(id) {
     }).join('');
   }
 </script>
+</body>
+</html>
