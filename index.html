@@ -412,7 +412,11 @@ nav button,
 <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
 <div id="side-drawer" class="side-drawer">
   <h3 style="margin:0 0 8px 0;">☰ મેનુ</h3>
-  <div id="auth-header" style="display:flex; flex-direction:column; gap:8px; padding:10px; background:#f2f8f4; border-radius:10px; margin-bottom:10px; border:1px solid #cce3d4;">
+   <!-- Fakta Admin mate j Live Online Users count -->
+  <div id="admin-online-box" style="display:none; padding:10px 12px; background:#dcfce7; color:#14532d; border:1px solid #86efac; border-radius:10px; margin-bottom:8px; font-weight:bold; font-size:14px; text-align:center;">
+    🟢 હાલ ઓનલાઈન યુઝર્સ: <span id="admin-online-count">...</span>
+  </div>
+ <div id="auth-header" style="display:flex; flex-direction:column; gap:8px; padding:10px; background:#f2f8f4; border-radius:10px; margin-bottom:10px; border:1px solid #cce3d4;">
     <button id="login-btn" class="light" onclick="toggleAuthModal(true); toggleDrawer(false);" style="width:100%; background:#0d5c2f; color:#fff;">લૉગિન / રજિસ્ટ્રેશન</button>
     <div id="profile-container" style="display:none; flex-direction:column; gap:8px;">
       <span id="user-display" style="font-weight:bold; font-size:14px; color:#183c29;"></span>
@@ -619,7 +623,8 @@ nav button,
   </div>
 
   <!-- લાઇવ યાર્ડ ભાવ કાર્ડ -->
-  <div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px;">
+  <div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px; background:linear-gradient(135deg, #ffccd5 0%, #ffe5b4 100%); color:#2c1825; border-radius:16px; border:1px solid rgba(255,255,255,0.4);">
+
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
       <b style="font-size:15px;">📢 આજના યાર્ડ ભાવ (₹/ક્વિન્ટલ)</b>
       <select id="mandi-district" onchange="loadMandiPrices(this.value)" style="padding:4px 8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
@@ -801,17 +806,77 @@ nav button,
 
 <!-- HELP -->
 <section id="help" class="hidden">
- <div class="section">
-  <h2>❓ સહાય કેન્દ્ર</h2>
-  <h3>ઉત્પાદન કેવી રીતે મૂકવું?</h3>
-  <p>વેચો પર ક્લિક કરો, ઉત્પાદનની માહિતી ભરો અને જાહેરાત ઉમેરો.</p>
-  <h3>મનપસંદ કેવી રીતે કરવું?</h3>
-  <p>ઉત્પાદનની બાજુમાં આવેલ ❤️ દબાવો.</p>
-  <h3>ખરીદદારનો સંપર્ક કેવી રીતે કરવો?</h3>
-  <p>ઉત્પાદન પસંદ કરીને સંપર્ક નંબરનો ઉપયોગ કરો.</p>
-  <button class="green" onclick="showMessage('સહાય','વધુ સહાય સુવિધા ટૂંક સમયમાં ઉમેરાશે.')">વધુ મદદ</button>
- </div>
+  <div class="section">
+    <h2 style="margin-top:0; color:#08733d;">❓ સહાય / મદદ (એપનો ઉપયોગ કેવી રીતે કરવો)</h2>
+    <p style="font-size:14px; color:#555; margin-bottom:14px;">
+      કિસાન માર્ટ એપની દરેક સુવિધાની સરળ માહિતી નીચે આપેલી છે:
+    </p>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #f59e0b;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">🤖 ૧. કિસાન સાથી (AI મદદગાર)</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        હોમ પેજ પર <b>"કિસાન સાથી"</b> બટન પર ક્લિક કરીને તમે ખેતી, પાક, રોગ-જીવાત, ખાતર કે દવા વિશે ગુજરાતીમાં પ્રશ્ન પૂછી શકો છો અને તરત જ જવાબ મેળવી શકો છો.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #15803d;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">📢 ૨. ઓનલાઈન વેચાણ (જાહેરાત મૂકો)</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        નીચે મેનુમાં <b>"+" (વેચો)</b> બટન અથવા સાઈડ મેનુમાં <b>"જાહેરાત મૂકો"</b> પર ક્લિક કરો. વસ્તુની કેટેગરી પસંદ કરો, નામ, કિંમત, જથ્થો, ગામ/શહેર લખો અને વધુમાં વધુ <b>૫ ફોટા</b> ઉમેરીને જાહેરાત મૂકો.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #2563eb;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">🏙️ ૩. શહેરી બજાર</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        મોબાઈલ, ઇલેક્ટ્રોનિક, ફર્નિચર, ઘરવખરી, કપડાં, રમકડાં કે અન્ય શહેરી વસ્તુઓ ખરીદવા કે વેચવા માટે <b>"શહેરી બજાર"</b> વિભાગનો ઉપયોગ કરો.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #0284c7;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">🌤️ ૪. હવામાનની માહિતી</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        તમારા પસંદ કરેલા જિલ્લા મુજબ આજનું તાપમાન અને હવામાનની લાઈવ માહિતી હોમ પેજ પર આપોઆપ બતાવવામાં આવે છે.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #16a34a;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">📊 ૫. આજના બજાર ભાવ (માર્કેટિંગ યાર્ડ)</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        હોમ પેજ પર જિલ્લો પસંદ કરીને તમારા વિસ્તારના તાજા પાકના બજાર ભાવ (ઓછામાં ઓછો અને વધુમાં વધુ ભાવ) જોઈ શકો છો.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #e11d48;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">❤️ ૬. મનપસંદ (Favorites)</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        કોઈ જાહેરાત ગમે તો તેના પર રહેલા <b>દિલ (❤️)</b> આઈકન પર ક્લિક કરો. તે વસ્તુ તમારા <b>"મનપસંદ"</b> લિસ્ટમાં સેવ થઈ જશે જેથી પછીથી તરત મળી જાય.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:10px; border-left:4px solid #7c3aed;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">✏️ ૭. જાહેરાત Edit, Repost અને Delete કરવી</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        મેનુમાંથી <b>"મારી જાહેરાતો"</b> ખોલો અને તમારી જાહેરાત પર ક્લિક કરો. ત્યાંથી તમે:<br>
+        • <b>Edit કરો:</b> કિંમત, વિગત, ગામ કે ફોટો બદલી શકો છો.<br>
+        • <b>Repost કરો:</b> તમારી જાહેરાતને ફરીથી ઉપર લાવી શકો છો.<br>
+        • <b>Delete કરો:</b> વસ્તુ વેચાઈ જાય પછી જાહેરાત કાઢી શકો છો.
+      </p>
+    </div>
+
+    <div class="card" style="padding:12px; margin-bottom:14px; border-left:4px solid #0f766e;">
+      <h3 style="margin:0 0 6px 0; font-size:16px;">🔐 ૮. લૉગિન અને સલામતી</h3>
+      <p style="margin:0; font-size:14px; line-height:1.5;">
+        જાહેરાત મૂકવા માટે તમારા <b>Google (Gmail)</b> એકાઉન્ટથી લૉગિન કરો. પહેલીવાર જ તમારું નામ, જિલ્લો અને મોબાઈલ નંબર ભરવાનો રહેશે.
+      </p>
+    </div>
+
+    <button class="green" onclick="openPage('home')" style="width:100%;">
+      🏠 હોમ પેજ પર જાઓ
+    </button>
+  </div>
 </section>
+
 </main>
 
 <!-- MESSAGE BOX -->
@@ -828,59 +893,77 @@ nav button,
   <div class="dialog">
     <h2>કિસાન માર્ટ લૉગિન</h2>
 
-    <label>તમારું નામ</label>
-    <input type="text" id="farmerName" placeholder="તમારું પૂરું નામ લખો">
+    <!-- Step 1: Pela Google Login -->
+    <div id="auth-step-google">
+      <p style="font-size:14px; color:#555; margin-bottom:14px;">
+        તમારા Google (Gmail) એકાઉન્ટથી સીધું લૉગિન કરો. જો તમે પહેલીવાર આવો છો તો જ તમારી વિગતો પૂછવામાં આવશે.
+      </p>
+      <button class="light" onclick="loginWithGoogle()" style="width:100%; border:1px solid #08733d; font-weight:bold; padding:14px;">
+        G Google થી સીધું લૉગિન કરો
+      </button>
+    </div>
 
-    <label>ગુજરાતનો જિલ્લો</label>
-    <select id="farmerDistrict">
-      <option value="">-- જિલ્લો પસંદ કરો --</option>
-      <option value="Ahmedabad">અમદાવાદ (Ahmedabad)</option>
-      <option value="Amreli">અમરેલી (Amreli)</option>
-      <option value="Anand">આણંદ (Anand)</option>
-      <option value="Aravalli">અરવલ્લી (Aravalli)</option>
-      <option value="Banaskantha">બનાસકાંઠા (Banaskantha)</option>
-      <option value="Bharuch">ભરૂચ (Bharuch)</option>
-      <option value="Bhavnagar">ભાવનગર (Bhavnagar)</option>
-      <option value="Botad">બોટાદ (Botad)</option>
-      <option value="Chhota Udepur">છોટા ઉદેપુર (Chhota Udepur)</option>
-      <option value="Dahod">દાહોદ (Dahod)</option>
-      <option value="Dang">ડાંગ (Dang)</option>
-      <option value="Devbhumi Dwarka">દેવભૂમિ દ્વારકા (Devbhumi Dwarka)</option>
-      <option value="Gandhinagar">ગાંધીનગર (Gandhinagar)</option>
-      <option value="Gir Somnath">ગીર સોમનાથ (Gir Somnath)</option>
-      <option value="Jamnagar">જામનગર (Jamnagar)</option>
-      <option value="Junagadh">જૂનાગઢ (Junagadh)</option>
-      <option value="Kheda">ખેડા (Kheda)</option>
-      <option value="Kutch">કચ્છ (Kutch)</option>
-      <option value="Mahisagar">મહીસાગર (Mahisagar)</option>
-      <option value="Mehsana">મહેસાણા (Mehsana)</option>
-      <option value="Morbi">મોરબી (Morbi)</option>
-      <option value="Narmada">નર્મદા (Narmada)</option>
-      <option value="Navsari">નવસારી (Navsari)</option>
-      <option value="Panchmahal">પંચમહાલ (Panchmahal)</option>
-      <option value="Patan">પાટણ (Patan)</option>
-      <option value="Porbandar">પોરબંદર (Porbandar)</option>
-      <option value="Rajkot">રાજકોટ (Rajkot)</option>
-      <option value="Sabarkantha">સાબરકાંઠા (Sabarkantha)</option>
-      <option value="Surat">સુરત (Surat)</option>
-      <option value="Surendranagar">સુરેન્દ્રનગર (Surendranagar)</option>
-      <option value="Tapi">તાપી (Tapi)</option>
-      <option value="Vadodara">વડોદરા (Vadodara)</option>
-      <option value="Valsad">વલસાડ (Valsad)</option>
-    </select>
+    <!-- Step 2: Fakta First-Time User mate j khulse -->
+    <div id="auth-step-profile" style="display:none;">
+      <p style="font-size:14px; color:#08733d; font-weight:bold; margin-bottom:10px;">
+        સ્વાગત છે! પહેલીવાર લૉગિન માટે આ ૩ વિગત ભરો:
+      </p>
 
-    <label>મોબાઈલ નંબર</label>
-    <input type="tel" id="farmerPhone" inputmode="numeric" maxlength="10" placeholder="10 આંકડાનો મોબાઈલ નંબર">
+      <label>તમારું નામ</label>
+      <input type="text" id="farmerName" placeholder="તમારું પૂરું નામ લખો">
 
-    <button class="light" onclick="loginWithGoogle()" style="width:100%; border:1px solid #08733d; font-weight:bold; margin-top:12px;">
-      G Google થી સીધું લૉગિન કરો
-    </button>
+      <label>ગુજરાતનો જિલ્લો</label>
+      <select id="farmerDistrict">
+        <option value="">-- જિલ્લો પસંદ કરો --</option>
+        <option value="Ahmedabad">અમદાવાદ (Ahmedabad)</option>
+        <option value="Amreli">અમરેલી (Amreli)</option>
+        <option value="Anand">આણંદ (Anand)</option>
+        <option value="Aravalli">અરવલ્લી (Aravalli)</option>
+        <option value="Banaskantha">બનાસકાંઠા (Banaskantha)</option>
+        <option value="Bharuch">ભરૂચ (Bharuch)</option>
+        <option value="Bhavnagar">ભાવનગર (Bhavnagar)</option>
+        <option value="Botad">બોટાદ (Botad)</option>
+        <option value="Chhota Udepur">છોટા ઉદેપુર (Chhota Udepur)</option>
+        <option value="Dahod">દાહોદ (Dahod)</option>
+        <option value="Dang">ડાંગ (Dang)</option>
+        <option value="Devbhumi Dwarka">દેવભૂમિ દ્વારકા (Devbhumi Dwarka)</option>
+        <option value="Gandhinagar">ગાંધીનગર (Gandhinagar)</option>
+        <option value="Gir Somnath">ગીર સોમનાથ (Gir Somnath)</option>
+        <option value="Jamnagar">જામનગર (Jamnagar)</option>
+        <option value="Junagadh">જૂનાગઢ (Junagadh)</option>
+        <option value="Kheda">ખેડા (Kheda)</option>
+        <option value="Kutch">કચ્છ (Kutch)</option>
+        <option value="Mahisagar">મહીસાગર (Mahisagar)</option>
+        <option value="Mehsana">મહેસાણા (Mehsana)</option>
+        <option value="Morbi">મોરબી (Morbi)</option>
+        <option value="Narmada">નર્મદા (Narmada)</option>
+        <option value="Navsari">નવસારી (Navsari)</option>
+        <option value="Panchmahal">પંચમહાલ (Panchmahal)</option>
+        <option value="Patan">પાટણ (Patan)</option>
+        <option value="Porbandar">પોરબંદર (Porbandar)</option>
+        <option value="Rajkot">રાજકોટ (Rajkot)</option>
+        <option value="Sabarkantha">સાબરકાંઠા (Sabarkantha)</option>
+        <option value="Surat">સુરત (Surat)</option>
+        <option value="Surendranagar">સુરેન્દ્રનગર (Surendranagar)</option>
+        <option value="Tapi">તાપી (Tapi)</option>
+        <option value="Vadodara">વડોદરા (Vadodara)</option>
+        <option value="Valsad">વલસાડ (Valsad)</option>
+      </select>
+
+      <label>મોબાઈલ નંબર</label>
+      <input type="tel" id="farmerPhone" inputmode="numeric" maxlength="10" placeholder="10 આંકડાનો મોબાઈલ નંબર">
+
+      <button class="green" onclick="saveFirstTimeProfile()" style="width:100%; margin-top:12px;">
+        ✅ વિગત સેવ કરીને આગળ વધો
+      </button>
+    </div>
 
     <button class="light" onclick="toggleAuthModal(false)" style="width:100%; margin-top:8px;">
       બંધ કરો
     </button>
   </div>
 </div>
+
 
 <!-- BOTTOM MENU -->
 <nav>
@@ -1009,6 +1092,10 @@ function toggleDrawer(show) {
   if (show) {
     if (d) d.classList.add("open");
     if (o) o.classList.add("open");
+     if (typeof window.updateAdminOnlineCount === "function") {
+      window.updateAdminOnlineCount();
+    }
+
   } else {
     if (d) d.classList.remove("open");
     if (o) o.classList.remove("open");
@@ -1206,7 +1293,10 @@ function closeMessage() {
 function toggleAuthModal(show) {
   var modal = document.getElementById("auth-modal");
   modal.style.display = show ? "flex" : "none";
-  if (show) {
+       if (show) {
+    document.getElementById("auth-step-google").style.display = "block";
+    document.getElementById("auth-step-profile").style.display = "none";
+
     var nameInp = document.getElementById("farmerName");
     var distInp = document.getElementById("farmerDistrict");
     var phoneInp = document.getElementById("farmerPhone");
@@ -1718,36 +1808,65 @@ async function saveUserProfile(user, farmerName, farmerDistrict, farmerPhone) {
 }
 
 window.loginWithGoogle = async () => {
-  const farmerName = document.getElementById("farmerName").value.trim();
-  const farmerDistrict = document.getElementById("farmerDistrict").value;
-  const farmerPhone = document.getElementById("farmerPhone").value.replace(/\D/g, "");
-
-  if (!farmerName) {
-    alert("કૃપા કરીને તમારું નામ લખો.");
-    return;
-  }
-  if (!farmerDistrict) {
-    alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
-    return;
-  }
-  if (farmerPhone.length !== 10) {
-    alert("કૃપા કરીને 10 આંકડાનો સાચો મોબાઈલ નંબર લખો.");
-    return;
-  }
-
   try {
     const res = await signInWithPopup(auth, googleProvider);
-    await saveUserProfile(res.user, farmerName, farmerDistrict, farmerPhone);
-    localStorage.setItem("kisanName", farmerName);
-    localStorage.setItem("kisanDistrict", farmerDistrict);
-    localStorage.setItem("kisanPhone", farmerPhone);
-    toggleAuthModal(false);
-    loadWeather();
-    loadMandiPrices(farmerDistrict);
+    const userRef = doc(db, "users", res.user.uid);
+    const userSnap = await getDoc(userRef);
+
+    // Check karo ke Firebase ma details pele thi save che ke nahi
+    if (userSnap.exists()) {
+      const data = userSnap.data();
+      if (data.name && data.district && data.phone) {
+        // Juno user: seedhu login kari do, fari nahi puchhvanu
+        localStorage.setItem("kisanName", data.name);
+        localStorage.setItem("kisanDistrict", data.district);
+        localStorage.setItem("kisanPhone", data.phone);
+        toggleAuthModal(false);
+        loadWeather();
+        loadMandiPrices(data.district);
+        showMessage("સ્વાગત છે", "તમે સફળતાપૂર્વક લૉગિન થઈ ગયા છો!");
+        return;
+      }
+    }
+
+    // Navo (First-time) user: Step 2 form batavo
+    document.getElementById("auth-step-google").style.display = "none";
+    document.getElementById("auth-step-profile").style.display = "block";
+    const nameInp = document.getElementById("farmerName");
+    if (nameInp && !nameInp.value) nameInp.value = res.user.displayName || "";
   } catch (err) {
     alert("Login Error: " + err.message);
   }
 };
+
+window.saveFirstTimeProfile = async () => {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const farmerName = document.getElementById("farmerName").value.trim();
+  const farmerDistrict = document.getElementById("farmerDistrict").value;
+  const farmerPhone = document.getElementById("farmerPhone").value.replace(/\D/g, "");
+
+  if (!farmerName) return alert("કૃપા કરીને તમારું નામ લખો.");
+  if (!farmerDistrict) return alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
+  if (farmerPhone.length !== 10) return alert("કૃપા કરીને 10 આંકડાનો સાચો મોબાઈલ નંબર લખો.");
+
+  try {
+    await saveUserProfile(user, farmerName, farmerDistrict, farmerPhone);
+    localStorage.setItem("kisanName", farmerName);
+    localStorage.setItem("kisanDistrict", farmerDistrict);
+    localStorage.setItem("kisanPhone", farmerPhone);
+    const displayEl = document.getElementById("user-display");
+    if (displayEl) displayEl.innerText = farmerName;
+    toggleAuthModal(false);
+    loadWeather();
+    loadMandiPrices(farmerDistrict);
+    showMessage("સફળતા", "તમારી વિગતો સેવ થઈ ગઈ છે!");
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+};
+
 
 window.deleteProduct = async (id) => {
   if (!confirm("શું તમે આ જાહેરાત દૂર કરવા માંગો છો?")) return;
@@ -2078,6 +2197,63 @@ window.repostMyAd = async function(id) {
     showMessage("ભૂલ", "Repost કરવામાં ભૂલ: " + err.message);
   }
 };
+// --- ADMIN LIVE ONLINE USERS TRACKER ---
+let onlinePresenceTimer = null;
+
+function updateMyOnlineStatus(user) {
+  if (!user) return;
+  try {
+    setDoc(doc(db, "onlineUsers", user.uid), {
+      email: user.email || "",
+      lastActive: Date.now()
+    }, { merge: true });
+  } catch (e) {}
+}
+
+window.updateAdminOnlineCount = async () => {
+  const box = document.getElementById("admin-online-box");
+  const countEl = document.getElementById("admin-online-count");
+  if (!box || !countEl) return;
+
+  if (!isAdminUser()) {
+    box.style.display = "none";
+    return;
+  }
+
+  box.style.display = "block";
+  try {
+    const snap = await getDocs(collection(db, "onlineUsers"));
+    const twoMinutesAgo = Date.now() - (2 * 60 * 1000);
+    let activeCount = 0;
+    snap.forEach((docSnap) => {
+      const data = docSnap.data();
+      if (data.lastActive && Number(data.lastActive) >= twoMinutesAgo) {
+        activeCount++;
+      }
+    });
+    countEl.textContent = activeCount;
+  } catch (err) {
+    countEl.textContent = "0";
+  }
+};
+
+// User online che te dar 1 minute e update karse
+onAuthStateChanged(auth, (user) => {
+  if (onlinePresenceTimer) {
+    clearInterval(onlinePresenceTimer);
+    onlinePresenceTimer = null;
+  }
+  if (user) {
+    updateMyOnlineStatus(user);
+    onlinePresenceTimer = setInterval(() => {
+      if (auth.currentUser) updateMyOnlineStatus(auth.currentUser);
+    }, 60 * 1000);
+    window.updateAdminOnlineCount();
+  } else {
+    const box = document.getElementById("admin-online-box");
+    if (box) box.style.display = "none";
+  }
+});
 
 loadProducts();
 </script>
