@@ -406,6 +406,90 @@ nav button,
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
+/* Custom Photo Dropdown Styles */
+.custom-dd {
+  position: relative;
+  width: 100%;
+  margin: 7px 0 14px;
+  user-select: none;
+}
+.custom-dd-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 13px;
+  border: 1px solid #ccd8cd;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #183c29;
+  cursor: pointer;
+  font-size: 16px;
+}
+body.dark-mode .custom-dd-trigger {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+.custom-dd-selected {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.custom-dd-selected img,
+.custom-dd-option img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.custom-dd-list {
+  display: none;
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #ccd8cd;
+  border-radius: 9px;
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 500;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+body.dark-mode .custom-dd-list {
+  background: #1e293b !important;
+  border-color: #475569 !important;
+}
+.custom-dd-list.open {
+  display: block;
+}
+.custom-dd-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  cursor: pointer;
+  border-bottom: 1px solid #e0e9df;
+  color: #183c29;
+  font-size: 15px;
+}
+body.dark-mode .custom-dd-option {
+  border-bottom-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+.custom-dd-option:last-child {
+  border-bottom: none;
+}
+.custom-dd-option:hover,
+.custom-dd-option:active {
+  background: #e4f1e6;
+}
+body.dark-mode .custom-dd-option:hover,
+body.dark-mode .custom-dd-option:active {
+  background: #166534 !important;
+}
 
 </style>
 </head>
@@ -726,9 +810,15 @@ nav button,
   <form id="productForm">
    <!-- ૧. પહેલા કેટેગરી -->
    <label>કેટેગરી</label>
-   <select id="pcategory" required>
-     <!-- JS દ્વારા Kisan અથવા Shaheri મુજબ ઓટોમેટિક ભરાશે -->
-   </select>
+      <div class="custom-dd" id="dd-pcategory">
+     <input type="hidden" id="pcategory" required>
+     <div class="custom-dd-trigger" onclick="toggleCustomDD('dd-pcategory')">
+       <div class="custom-dd-selected" id="dd-pcategory-selected">કેટેગરી પસંદ કરો</div>
+       <span>▼</span>
+     </div>
+     <div class="custom-dd-list" id="dd-pcategory-list"></div>
+   </div>
+
 
    <!-- ૨. નામ અને માહિતી એક જ બોક્સમાં -->
    <label>નામ અને માહિતી</label>
@@ -779,9 +869,17 @@ nav button,
  <div class="section">
   <h2 id="marketTitle">🛒 ઉત્પાદન બજાર</h2>
   <input id="searchProduct" placeholder="ઉત્પાદન શોધો..." oninput="renderProducts()">
-  <select id="category-filter" onchange="renderProducts()">
-    <!-- JS દ્વારા Kisan અથવા Shaheri મુજબ ઓટોમેટિક ભરાશે -->
-  </select>
+    <div class="custom-dd" id="dd-filter">
+    <input type="hidden" id="category-filter" value="all">
+    <div class="custom-dd-trigger" onclick="toggleCustomDD('dd-filter')">
+      <div class="custom-dd-selected" id="dd-filter-selected">
+        <img src="all-ads.png" alt=""><span>બધી કેટેગરી (All)</span>
+      </div>
+      <span>▼</span>
+    </div>
+    <div class="custom-dd-list" id="dd-filter-list"></div>
+  </div>
+
   <div id="marketProducts"></div>
  </div>
 </section>
@@ -1039,32 +1137,33 @@ nav button,
 <!-- 1. સામાન્ય બટનો & Category Logic -->
 <script>
 const KISAN_CATEGORIES = [
-  { value: "khetutpadan", label: "🌾 ખેત ઉત્પાદન", icon: "🌾" },
-  { value: "gaybhes", label: "🐄 ગાય ભેંસ", icon: "🐄" },
-  { value: "ghodakutra", label: "🐎 ઘોડા કુતરા", icon: "🐎" },
-  { value: "thresar", label: "⚙️ થ્રેસર ઓપનર", icon: "⚙️" },
-  { value: "khetojar", label: "🛠️ ખેત ઓજાર", icon: "🛠️" },
-  { value: "rotavator_orni", label: "⚙️ રોટાવેટર / ઓરણી", icon: "⚙️" },
-  { value: "biyaran_dava", label: "🌱 બિયારણ / દવા", icon: "🌱" },
-  { value: "nursery_ropa", label: "🌿 નર્સરી / રોપા", icon: "🌿" },
-  { value: "trolly", label: "🛻 ટ્રોલી", icon: "🛻" },
-  { value: "fuvara", label: "💧 ફુવારા લાઇન ડ્રીપ", icon: "💧" },
-  { value: "tractor", label: "🚜 ટ્રેક્ટર", icon: "🚜" },
-  { value: "nanutractor", label: "🚜 નાનું ટ્રેક્ટર", icon: "🚜" },
-  { value: "twowheel", label: "🏍️ ટુ વ્હીલ", icon: "🏍️" },
-  { value: "fourwheel", label: "🚗 ફોર વ્હીલ", icon: "🚗" },
-  { value: "rixachhakdo", label: "🛺 રીક્ષા છકડો", icon: "🛺" },
-  { value: "truck_bus", label: "🚌 ટ્રક / બસ", icon: "🚌" },
-  { value: "bhade_vahan", label: "🚐 ભાડે વાહન", icon: "🚐" },
-  { value: "anyvahan", label: "🚚 અન્ય વાહન સાધન", icon: "🚚" },
-  { value: "jamin", label: "🗺️ જમીન લે-વેચ", icon: "🗺️" },
-  { value: "makan", label: "🏠 મકાન દુકાન પ્લોટ", icon: "🏠" },
-  { value: "nokri_vyavasay", label: "💼 નોકરી / વ્યવસાય", icon: "💼" },
-  { value: "jcb", label: "🏗️ JCB ક્રેન હિટાચી", icon: "🏗️" },
-  { value: "motor", label: "🔌 મોટર પંપ બંબા", icon: "🔌" },
-  { value: "scrap", label: "♻️ ભંગાર સ્ક્રેપ", icon: "♻️" },
-  { value: "anyvastu", label: "📦 અન્ય વસ્તુ", icon: "📦" }
+  { value: "khetutpadan", label: "ખેત ઉત્પાદન", img: "khet-utpadan.jpg", icon: "🌾" },
+  { value: "gaybhes", label: "ગાય ભેંસ", img: "cow-buffalo.jpg", icon: "🐄" },
+  { value: "ghodakutra", label: "ઘોડા કુતરા", img: "horse-dog.jpg", icon: "🐎" },
+  { value: "thrasar", label: "થ્રેસર ઓપનર", img: "thresher.jpeg", icon: "⚙️" },
+  { value: "khetojar", label: "ખેત ઓજાર", img: "khet-ojar.jpeg", icon: "🛠️" },
+  { value: "rotavator_orni", label: "રોટાવેટર / ઓરણી", img: "rotavator.jpg", icon: "⚙️" },
+  { value: "biyaran_dava", label: "બિયારણ / દવા", img: "seeds-medicine.jpeg", icon: "🌱" },
+  { value: "nursery_ropa", label: "નર્સરી / રોપા", img: "nursery.jpeg", icon: "🌿" },
+  { value: "trolly", label: "ટ્રોલી", img: "trolley.jpeg", icon: "🛻" },
+  { value: "fuvara", label: "ફુવારા લાઇન ડ્રીપ", img: "drip-irrigation.jpg", icon: "💧" },
+  { value: "tractor", label: "ટ્રેક્ટર", img: "tractor.jpg", icon: "🚜" },
+  { value: "nanutractor", label: "નાનું ટ્રેક્ટર", img: "mini-tractor.jpeg", icon: "🚜" },
+  { value: "twowheel", label: "ટુ વ્હીલ", img: "two-wheeler.jpeg", icon: "🏍️" },
+  { value: "fourwheel", label: "ફોર વ્હીલ", img: "four-wheeler.jpeg", icon: "🚗" },
+  { value: "rixachhakdo", label: "રીક્ષા છકડો", img: "rickshaw-chakdo.jpeg", icon: "🛺" },
+  { value: "truck_bus", label: "ટ્રક / બસ", img: "truck-bus.jpeg", icon: "🚌" },
+  { value: "bhade_vahan", label: "ભાડે વાહન", img: "rent-vehicle.jpeg", icon: "🚐" },
+  { value: "anyvahan", label: "અન્ય વાહન સાધન", img: "other-vehicle.jpg", icon: "🚚" },
+  { value: "jamin", label: "જમીન લે-વેચ", img: "land.jpeg", icon: "🗺️" },
+  { value: "makan", label: "મકાન દુકાન પ્લોટ", img: "property-plot.jpeg", icon: "🏠" },
+  { value: "nokri_vyavasay", label: "નોકરી / વ્યવસાય", img: "job-business.jpeg", icon: "💼" },
+  { value: "jcb", label: "JCB ક્રેન હિટાચી", img: "jcb-hitachi.jpeg", icon: "🏗️" },
+  { value: "motor", label: "મોટર પંપ બંબા", img: "motor.jpeg", icon: "🔌" },
+  { value: "scrap", label: "ભંગાર સ્ક્રેપ", img: "scrap.jpeg", icon: "♻️" },
+  { value: "anyvastu", label: "અન્ય વસ્તુ", img: "other-items.jpeg", icon: "📦" }
 ];
+
 
 const SHAHERI_CATEGORIES = [
   { value: "sb_mobile", label: "📱 મોબાઈલ", icon: "📱" },
@@ -1088,18 +1187,61 @@ function getCategoryIcon(cat) {
   return found ? found.icon : "";
 }
 
+function toggleCustomDD(ddId) {
+  var list = document.getElementById(ddId + "-list");
+  if (!list) return;
+  document.querySelectorAll(".custom-dd-list").forEach(function(el) {
+    if (el !== list) el.classList.remove("open");
+  });
+  list.classList.toggle("open");
+}
+
+function selectCustomDD(ddId, inputId, value, label, img, icon, onChangeFn) {
+  var inp = document.getElementById(inputId);
+  var sel = document.getElementById(ddId + "-selected");
+  var list = document.getElementById(ddId + "-list");
+  if (inp) inp.value = value;
+  if (sel) {
+    sel.innerHTML = img
+      ? '<img src="' + img + '" alt=""><span>' + label + '</span>'
+      : '<span>' + (icon ? icon + ' ' : '') + label + '</span>';
+  }
+  if (list) list.classList.remove("open");
+  if (typeof onChangeFn === "function") onChangeFn();
+}
+
+window.addEventListener("click", function(e) {
+  if (!e.target.closest(".custom-dd")) {
+    document.querySelectorAll(".custom-dd-list").forEach(function(el) {
+      el.classList.remove("open");
+    });
+  }
+});
+
 function populateCategoryFilter(mode) {
-  const filter = document.getElementById("category-filter");
-  if (!filter) return;
-  const list = mode === "shaheri" ? SHAHERI_CATEGORIES : KISAN_CATEGORIES;
-  const titleEl = document.getElementById("marketTitle");
+  var listEl = document.getElementById("dd-filter-list");
+  if (!listEl) return;
+  var list = mode === "shaheri" ? SHAHERI_CATEGORIES : KISAN_CATEGORIES;
+  var titleEl = document.getElementById("marketTitle");
   if (titleEl) {
     titleEl.textContent = mode === "shaheri" ? "🏪 શહેરી બજાર" : "🛒 ઉત્પાદન બજાર";
   }
-  filter.innerHTML =
-    '<option value="all">બધી કેટેગરી (All)</option>' +
-    list.map(c => '<option value="' + c.value + '">' + c.label + '</option>').join('');
+
+  var allItem = { value: "all", label: "બધી કેટેગરી (All)", img: mode === "shaheri" ? "" : "all-ads.png", icon: "📦" };
+  var items = [allItem].concat(list);
+
+  listEl.innerHTML = items.map(function(c) {
+    var imgHtml = c.img ? '<img src="' + c.img + '" alt="">' : '';
+    var textHtml = c.img ? c.label : (c.icon ? c.icon + " " : "") + c.label;
+    return '<div class="custom-dd-option" onclick="selectCustomDD(\'dd-filter\',\'category-filter\',\'' + c.value + '\',\'' + c.label + '\',\'' + (c.img || '') + '\',\'' + (c.icon || '') + '\', renderProducts)">' +
+      imgHtml + '<span>' + textHtml + '</span></div>';
+  }).join("");
+
+  var currentVal = document.getElementById("category-filter").value || "all";
+  var found = items.find(function(x) { return x.value === currentVal; }) || allItem;
+  selectCustomDD("dd-filter", "category-filter", found.value, found.label, found.img || "", found.icon || "");
 }
+
 
 let products = [];
 let favorites = JSON.parse(localStorage.getItem("kisanFavorites") || "[]");
@@ -1271,34 +1413,38 @@ function openPage(page) {
 }
 
 function openSellByMode() {
-  var catSelect = document.getElementById('pcategory');
-  var sellTitle = document.getElementById('sellTitle');
-  var list = currentMarketMode === 'shaheri' ? SHAHERI_CATEGORIES : KISAN_CATEGORIES;
+  var listEl = document.getElementById("dd-pcategory-list");
+  var sellTitle = document.getElementById("sellTitle");
+  var list = currentMarketMode === "shaheri" ? SHAHERI_CATEGORIES : KISAN_CATEGORIES;
   if (sellTitle) {
-    sellTitle.textContent = currentMarketMode === 'shaheri' ? "🏪 શહેરી બજારમાં વસ્તુ મૂકો" : "🌾 ઉત્પાદન મૂકો";
+    sellTitle.textContent = currentMarketMode === "shaheri" ? "🏪 શહેરી બજારમાં વસ્તુ મૂકો" : "🌾 ઉત્પાદન મૂકો";
   }
-  if (catSelect) {
-    catSelect.innerHTML = list.map(function(c) {
-      return '<option value="' + c.value + '">' + c.label + '</option>';
-    }).join('');
+  if (listEl) {
+    listEl.innerHTML = list.map(function(c) {
+      var imgHtml = c.img ? '<img src="' + c.img + '" alt="">' : '';
+      var textHtml = c.img ? c.label : (c.icon ? c.icon + " " : "") + c.label;
+      return '<div class="custom-dd-option" onclick="selectCustomDD(\'dd-pcategory\',\'pcategory\',\'' + c.value + '\',\'' + c.label + '\',\'' + (c.img || '') + '\',\'' + (c.icon || '') + '\')">' +
+        imgHtml + '<span>' + textHtml + '</span></div>';
+    }).join("");
+    if (list.length > 0) {
+      var first = list[0];
+      selectCustomDD("dd-pcategory", "pcategory", first.value, first.label, first.img || "", first.icon || "");
+    }
   }
-  openPage('sell');
+  openPage("sell");
 }
 
 function openCategory(catValue, mode) {
   if (mode) {
     currentMarketMode = mode;
   } else {
-    currentMarketMode = isShaheriCategory(catValue) ? 'shaheri' : 'kisan';
+    currentMarketMode = isShaheriCategory(catValue) ? "shaheri" : "kisan";
   }
-  populateCategoryFilter(currentMarketMode);
+  var inp = document.getElementById("category-filter");
+  if (inp) inp.value = catValue;
   openPage("market");
-  var filter = document.getElementById("category-filter");
-  if (filter) {
-    filter.value = catValue;
-  }
-  renderProducts();
 }
+
 
 function showMessage(title, text) {
   document.getElementById("messageTitle").textContent = title;
