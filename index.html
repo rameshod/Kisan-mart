@@ -2944,5 +2944,25 @@ loadProducts();
     }).join('');
   }
 </script>
+<!-- Kisan Sathi Lightbox Modal + viewKsFullPhoto Fix -->
+<div id="ksImgModal" onclick="closeKsImgModal()" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:14px;">
+  <button type="button" onclick="closeKsImgModal()" style="position:fixed;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:none;background:#ffffff;color:#0f294a;font-size:22px;font-weight:800;cursor:pointer;">&times;</button>
+  <img id="ksImgModalPic" src="" alt="Full Photo" onclick="event.stopPropagation()" style="max-width:100%;max-height:88vh;border-radius:12px;object-fit:contain;box-shadow:0 10px 30px rgba(0,0,0,0.6);">
+</div>
+<script>
+window.viewKsFullPhoto = function(src) {
+  if (!src) return;
+  var m = document.getElementById("ksImgModal");
+  var p = document.getElementById("ksImgModalPic");
+  if (!m || !p) return;
+  p.src = src;
+  m.style.display = "flex";
+};
+window.closeKsImgModal = function() {
+  var m = document.getElementById("ksImgModal");
+  if (m) m.style.display = "none";
+};
+</script>
+
 </body>
 </html>
