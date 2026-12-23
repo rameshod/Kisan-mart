@@ -2594,6 +2594,55 @@ loadProducts();
   let ksCommentImgs = {};
   let ksExpandedPosts = {};
   let ksPosts = [];
+  let ksBlockedUsers = [];
+
+  async function loadBlockedUsers() {
+    if (!window.ksDb) return;
+    try {
+      const snap = await window.ksGetDocs(window.ksCollection(window.ksDb, "blockedUsers"));
+      ksBlockedUsers = snap.docs.map(d => {
+        const data = d.data();
+        return {
+          uid: (data.uid || "").toLowerCase(),
+          email: (data.email || "").toLowerCase(),
+          name: (data.name || "").toLowerCase()
+        };
+      });
+    } catch (e) {
+      console.error("Blocked list error:", e);
+    }
+  }
+
+  function isCurrentUserBlocked() {
+    const myUid = (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) ? currentUser.uid.toLowerCase() : "";
+    const myEmail = (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email.toLowerCase() : "";
+    const myName = (getSavedUserName() || "").trim().toLowerCase();
+
+    return ksBlockedUsers.some(b =>
+      (myUid && b.uid === myUid) ||
+      (myEmail && b.email === myEmail) ||
+      (myName && !myUid && b.name === myName)
+    );
+  }
+
+  async function blockKsUser(uid, email, userName) {
+    if (typeof isAdminUser !== 'function' || !isAdminUser()) return;
+    const label = email || userName || uid || "આ યુઝર";
+    if (!confirm(`શું તમે "${label}" ને Kisan Sathi માંથી કાયમી બ્લોક કરવા માંગો છો?`)) return;
+
+    try {
+      await window.ksAddDoc(window.ksCollection(window.ksDb, "blockedUsers"), {
+        uid: uid || "",
+        email: email || "",
+        name: userName || "",
+        blockedAt: Date.now()
+      });
+      await loadBlockedUsers();
+      alert(`"${label}" ને કાયમી બ્લોક કરી દેવામાં આવ્યા છે.`);
+    } catch (err) {
+      alert("બ્લોક કરવામાં ભૂલ આવી: " + err.message);
+    }
+  }
 
   const KS_BAD_WORDS = [
     'gandu', 'madarchod', 'bhenchod', 'bhosdi', 'chutiya', 'loda', 'lauda', 'lund', 'randi', 'kutta', 'kamina', 'harami', 'mc', 'bc',
@@ -2632,7 +2681,9 @@ loadProducts();
       return;
     }
     try {
-      const q = window.ksQuery(window.ksCollection(window.ksDb, "kisanSathiPosts"), window.ksOrderBy("createdAt", "desc"));
+          await loadBlockedUsers();
+
+     const q = window.ksQuery(window.ksCollection(window.ksDb, "kisanSathiPosts"), window.ksOrderBy("createdAt", "desc"));
       const snapshot = await window.ksGetDocs(q);
       ksPosts = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
     } catch (err) {
@@ -2735,6 +2786,10 @@ loadProducts();
   async function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
     const userName = getSavedUserName() || 'ખેડૂત મિત્ર';
+    if (isCurrentUserBlocked()) {
+      alert('⚠️ એડમિન દ્વારા તમારું એકાઉન્ટ Kisan Sathi માંથી બ્લોક કરવામાં આવ્યું છે.');
+      return;
+    }
 
     if (containsBadWords(text) || containsBadWords(userName)) {
       alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
@@ -2760,7 +2815,11 @@ loadProducts();
         });
       } else {
         await window.ksAddDoc(window.ksCollection(window.ksDb, "kisanSathiPosts"), {
-          author: userName, text: text, image: ksCurrentPostImg,
+                    author: userName,
+          authorUid: (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) ? currentUser.uid : "",
+          authorEmail: (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : "",
+          text: text, image: ksCurrentPostImg,
+
           time: new Date().toLocaleString('gu-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }),
           createdAt: Date.now(), comments: []
         });
@@ -2863,10 +2922,19 @@ loadProducts();
       userName = (prompt('તમારું નામ લખો:') || '').trim() || 'ખેડૂત મિત્ર';
       localStorage.setItem('ksUserName', userName);
     }
+       if (isCurrentUserBlocked()) {
+      alert('⚠️ એડમિન દ્વારા તમને કોમેન્ટ કરવાથી બ્લોક કરવામાં આવ્યા છે.');
+      return;
+    }
+
     const post = ksPosts.find(p => String(p.id) === String(postId));
     if (!post) return;
     const updatedComments = [...(post.comments || []), {
-      author: userName, text: text, image: img,
+            author: userName,
+      authorUid: (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) ? currentUser.uid : "",
+      authorEmail: (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : "",
+      text: text, image: img,
+
       time: new Date().toLocaleTimeString('gu-IN', {hour:'2-digit', minute:'2-digit'})
     }];
     try {
@@ -2902,7 +2970,8 @@ loadProducts();
       <div style="background:#1e293b; border-radius:14px; padding:14px; color:#fff; border:1px solid #334155;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <div style="font-size:13px; color:#fde68a; font-weight:700;">👤 ${authorName}</div>
-          ${isAdmin ? `<button onclick="deleteKsPost('${p.id}')" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Admin</button>` : ''}
+                   ${isAdmin ? `<div style="display:flex; gap:4px;"><button onclick="blockKsUser('${p.authorUid || ''}', '${p.authorEmail || ''}', '${(authorName || '').replace(/'/g, "\\'")}')" style="background:#7f1d1d; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🚫 Block</button><button onclick="deleteKsPost('${p.id}')" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Admin</button></div>` : ''}
+
         </div>
         ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:6px;">${p.text}</div>` : ''}
         ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; border-radius:10px; margin:6px 0; max-height:300px; object-fit:cover; cursor:pointer;">` : ''}
