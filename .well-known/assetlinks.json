@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kisanmart.app",
+      "sha256_cert_fingerprints":
+        ["B6:E3:B1:8E:4C:2D:FD:EE:89:B4:41:2A:BB:E4:49:56:5C:DE:32:A9:AA:D6:B7:59:F0:FF:D0:26:8F:3D:C6:1D"]
+    }
+  }
+]
