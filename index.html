@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#166534">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -2765,10 +2766,28 @@ loadProducts();
     ksExpandedPosts[postId] = !ksExpandedPosts[postId];
     renderKsFeed();
   }
-
-  function handleKsImage(event, type, postId) {
-  const file = event.target.files && event.target.files[0];
+async function handleKsImage(event, type, postId) {
+  let file = event.target.files && event.target.files[0];
   if (!file) return;
+
+  // જો ફોટો HEIC / HEIF હોય તો તેને આપમેળે JPG માં કન્વર્ટ કરો
+  const fileName = (file.name || "").toLowerCase();
+  const isHeic = file.type === "image/heic" || file.type === "image/heif" || fileName.endsWith(".heic") || fileName.endsWith(".heif");
+
+  if (isHeic && typeof heic2any === "function") {
+    try {
+      const convertedBlob = await heic2any({
+        blob: file,
+        toType: "image/jpeg",
+        quality: 0.8
+      });
+      file = Array.isArray(convertedBlob) ? convertedBlob[0] : convertedBlob;
+    } catch (err) {
+      alert("ફોટો કન્વર્ટ કરવામાં ભૂલ આવી. કૃપા કરીને બીજો ફોટો પસંદ કરો.");
+      event.target.value = "";
+      return;
+    }
+  }
 
   const reader = new FileReader();
   reader.onerror = function() {
@@ -2779,7 +2798,7 @@ loadProducts();
   reader.onload = function(e) {
     const imgObj = new Image();
     imgObj.onerror = function() {
-      alert("આ ફોટાનું ફોર્મેટ (જેમ કે HEIC) સપોર્ટ થતું નથી. કૃપા કરીને JPG ફોટો પસંદ કરો.");
+      alert("આ ફોટાનું ફોર્મેટ સપોર્ટ થતું નથી. કૃપા કરીને JPG ફોટો પસંદ કરો.");
       event.target.value = "";
     };
 
@@ -2822,6 +2841,9 @@ loadProducts();
   };
 
   reader.readAsDataURL(file);
+}
+
+  
 }
 
   async function submitKsPost() {
