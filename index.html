@@ -3073,17 +3073,20 @@ if (containsBadWords(text)) {
     }
   }
 
-  function focusKsComment(postId) {
-    ksExpandedPosts[postId] = true;
+    function focusKsComment(postId) {
+    ksExpandedPosts[postId] = !ksExpandedPosts[postId];
     renderKsFeed();
-    setTimeout(() => {
-      const inp = document.getElementById('cInput-' + postId);
-      if (inp) {
-        inp.focus();
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 80);
+    if (ksExpandedPosts[postId]) {
+      setTimeout(() => {
+        const inp = document.getElementById('cInput-' + postId);
+        if (inp) {
+          inp.focus();
+          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 80);
+    }
   }
+
 
   function toggleReplyBox(postId, idx) {
     const key = postId + '_' + idx;
@@ -3188,7 +3191,7 @@ if (containsBadWords(text)) {
         </div>
 
         <!-- Ek j line ma Like / Comment / Share -->
-        <div style="display:flex; gap:6px; border-top:1px solid #334155; border-bottom:1px solid #334155; padding:8px 0; margin-bottom:10px;">
+        <div style="display:flex; gap:6px; border-top:1px solid #334155; border-bottom:1px solid #334155; padding:8px 0; margin-bottom:0px;">
           <button onclick="toggleKsLike('${p.id}')" style="flex:1; background:${isLiked ? '#1e3a8a' : '#0f172a'}; color:${isLiked ? '#93c5fd' : '#e2e8f0'}; border:1px solid #334155; border-radius:8px; padding:8px 4px; font-size:13.5px; font-weight:700; cursor:pointer;">
             ${isLiked ? '❤️' : '🤍'} લાઈક (${likes.length})
           </button>
@@ -3199,6 +3202,7 @@ if (containsBadWords(text)) {
             📤 શેર
           </button>
         </div>
+${isExpanded ? `
 
         <div>
           <div onclick="toggleKsComments('${p.id}')" style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#cbd5e1; margin-bottom:8px; font-weight:700; cursor:pointer;">
@@ -3257,11 +3261,13 @@ if (containsBadWords(text)) {
             </label>
             <input id="cInput-${p.id}" type="text" placeholder="જવાબ લખો..." style="flex:1; min-width:0; padding:8px 10px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:14px; margin:0;">
             <button onclick="addKsComment('${p.id}')" style="background:#d97706; border:none; color:#fff; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer;">મોકલો</button>
+                         </div>
           </div>
-        </div>
+        ` : ''}
       </div>
       `;
     }).join('');
+         
   }
 
 </script>
