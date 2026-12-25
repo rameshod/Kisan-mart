@@ -2975,8 +2975,11 @@ async function handleKsImage(event, type, postId) {
     const input = document.getElementById('cInput-' + postId);
     const text = input.value.trim();
     const img = ksCommentImgs[postId] || '';
-    if (!text && !img) return;
-    if (containsBadWords(text)) {
+       
+if (!text && !img) return;
+if (containsBadWords(text)) {
+
+   
       alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો. ખરાબ શબ્દો ઉમેરી શકાશે નહીં.');
       return;
     }
@@ -2985,19 +2988,17 @@ async function handleKsImage(event, type, postId) {
       userName = (prompt('તમારું નામ લખો:') || '').trim() || 'ખેડૂત મિત્ર';
       localStorage.setItem('ksUserName', userName);
     }
-       if (isCurrentUserBlocked()) {
+    if (isCurrentUserBlocked()) {
       alert('⚠️ એડમિન દ્વારા તમને કોમેન્ટ કરવાથી બ્લોક કરવામાં આવ્યા છે.');
       return;
     }
-
     const post = ksPosts.find(p => String(p.id) === String(postId));
     if (!post) return;
     const updatedComments = [...(post.comments || []), {
-            author: userName,
+      author: userName,
       authorUid: (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) ? currentUser.uid : "",
       authorEmail: (typeof currentUser !== 'undefined' && currentUser && currentUser.email) ? currentUser.email : "",
       text: text, image: img,
-
       time: new Date().toLocaleTimeString('gu-IN', {hour:'2-digit', minute:'2-digit'})
     }];
     try {
@@ -3007,6 +3008,142 @@ async function handleKsImage(event, type, postId) {
       await loadKsPosts();
     } catch (err) {
       alert('કમેન્ટ મોકલવામાં ભૂલ: ' + err.message);
+    }
+  }
+
+      let ksOpenReply = {};
+
+  function getMyLikeKey() {
+    if (typeof currentUser !== 'undefined' && currentUser && currentUser.uid) {
+      return currentUser.uid;
+    }
+    let key = localStorage.getItem('ksDeviceLikeId');
+    if (!key) {
+      key = 'guest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem('ksDeviceLikeId', key);
+    }
+    return key;
+  }
+
+  async function toggleKsLike(postId) {
+    const post = ksPosts.find(p => String(p.id) === String(postId));
+    if (!post || !window.ksDb) return;
+
+    const myKey = getMyLikeKey();
+    const likes = Array.isArray(post.likes) ? [...post.likes] : [];
+    const idx = likes.indexOf(myKey);
+
+    if (idx >= 0) likes.splice(idx, 1);
+    else likes.push(myKey);
+
+    post.likes = likes;
+    renderKsFeed();
+
+    try {
+      await window.ksUpdateDoc(
+        window.ksDoc(window.ksDb, "kisanSathiPosts", String(postId)),
+        { likes: likes }
+      );
+    } catch (err) {
+      alert('Like save karva ma bhul: ' + err.message);
+    }
+  }
+
+  function shareKsPost(postId) {
+    const post = ksPosts.find(p => String(p.id) === String(postId));
+    if (!post) return;
+
+    const shareText = "🤝 કિસાન સાથી (Kisan Mart)\n" +
+      (post.author ? "👤 " + post.author + "\n" : "") +
+      (post.text ? post.text + "\n\n" : "\n") +
+      "👉 " + window.location.href;
+
+    if (navigator.share) {
+      navigator.share({
+        title: "Kisan Sathi - Kisan Mart",
+        text: shareText,
+        url: window.location.href
+      }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(shareText).then(() => {
+        alert("પોસ્ટ અને લિંક કોપી થઈ ગઈ છે! હવે WhatsApp, Facebook કે Instagram માં પેસ્ટ કરો.");
+      });
+    } else {
+      alert(shareText);
+    }
+  }
+
+  function focusKsComment(postId) {
+    ksExpandedPosts[postId] = true;
+    renderKsFeed();
+    setTimeout(() => {
+      const inp = document.getElementById('cInput-' + postId);
+      if (inp) {
+        inp.focus();
+        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 80);
+  }
+
+  function toggleReplyBox(postId, idx) {
+    const key = postId + '_' + idx;
+    ksOpenReply[key] = !ksOpenReply[key];
+    ksExpandedPosts[postId] = true;
+    renderKsFeed();
+    if (ksOpenReply[key]) {
+      setTimeout(() => {
+        const inp = document.getElementById('rInput-' + key);
+        if (inp) inp.focus();
+      }, 60);
+    }
+  }
+
+  async function addKsReply(postId, commentIndex) {
+    const key = postId + '_' + commentIndex;
+    const inp = document.getElementById('rInput-' + key);
+    if (!inp) return;
+    const text = inp.value.trim();
+    if (!text) return;
+
+    if (containsBadWords(text)) {
+      alert('⚠️ કૃપા કરીને સારી અને મર્યાદિત ભાષાનો ઉપયોગ કરો.');
+      return;
+    }
+    if (isCurrentUserBlocked()) {
+      alert('⚠️ એડમિન દ્વારા તમને રિપ્લાય કરવાથી બ્લોક કરવામાં આવ્યા છે.');
+      return;
+    }
+
+    let userName = getSavedUserName();
+    if (!userName) {
+      userName = (prompt('તમારું નામ લખો:') || '').trim() || 'ખેડૂત મિત્ર';
+      localStorage.setItem('ksUserName', userName);
+    }
+
+    const post = ksPosts.find(p => String(p.id) === String(postId));
+    if (!post) return;
+
+    const updatedComments = [...(post.comments || [])];
+    const target = { ...(updatedComments[commentIndex] || {}) };
+    const replies = Array.isArray(target.replies) ? [...target.replies] : [];
+    replies.push({
+      author: userName,
+      text: text,
+      time: new Date().toLocaleTimeString('gu-IN', { hour: '2-digit', minute: '2-digit' })
+    });
+    target.replies = replies;
+    updatedComments[commentIndex] = target;
+
+    try {
+      await window.ksUpdateDoc(
+        window.ksDoc(window.ksDb, "kisanSathiPosts", String(postId)),
+        { comments: updatedComments }
+      );
+      ksOpenReply[key] = false;
+      ksExpandedPosts[postId] = true;
+      await loadKsPosts();
+    } catch (err) {
+      alert('રિપ્લાય મોકલવામાં ભૂલ: ' + err.message);
     }
   }
 
@@ -3020,8 +3157,13 @@ async function handleKsImage(event, type, postId) {
       </div>`;
       return;
     }
+
+    const myLikeKey = getMyLikeKey();
+
     feed.innerHTML = ksPosts.map(p => {
       const comments = p.comments || [];
+      const likes = Array.isArray(p.likes) ? p.likes : [];
+      const isLiked = likes.includes(myLikeKey);
       const isExpanded = !!ksExpandedPosts[p.id];
       const commentsToShow = isExpanded ? comments : comments.slice(0, 1);
       const authorName = p.author || 'ખેડૂત મિત્ર';
@@ -3033,22 +3175,95 @@ async function handleKsImage(event, type, postId) {
       <div style="background:#1e293b; border-radius:14px; padding:14px; color:#fff; border:1px solid #334155;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <div style="font-size:13px; color:#fde68a; font-weight:700;">👤 ${authorName}</div>
-                   ${isAdmin ? `<div style="display:flex; gap:4px;"><button onclick="blockKsUser('${p.authorUid || ''}', '${p.authorEmail || ''}', '${(authorName || '').replace(/'/g, "\\'")}')" style="background:#7f1d1d; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🚫 Block</button><button onclick="deleteKsPost('${p.id}')" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Admin</button></div>` : ''}
-
+          ${isAdmin ? `<div style="display:flex; gap:4px;"><button onclick="blockKsUser('${p.authorUid || ''}', '${p.authorEmail || ''}', '${(authorName || '').replace(/'/g, "\\'")}')" style="background:#7f1d1d; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🚫 Block</button><button onclick="deleteKsPost('${p.id}')" style="background:#dc2626; color:#fff; border:none; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:700; cursor:pointer;">🗑️ Admin</button></div>` : ''}
         </div>
-        ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:6px;">${p.text}</div>` : ''}
-        ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; border-radius:10px; margin:6px 0; max-height:300px; object-fit:cover; cursor:pointer;">` : ''}
-        <div style="text-align:right; font-size:10.5px; color:#94a3b8; margin-bottom:8px;">${p.time || ''}</div>
-        <div style="border-top:1px solid #334155; padding-top:10px;">
+
+        ${p.text ? `<div style="font-size:18px; line-height:1.5; margin-bottom:8px;">${p.text}</div>` : ''}
+
+        ${p.image ? `<img src="${p.image}" onclick="viewKsFullPhoto(this.src)" style="width:100%; height:auto; display:block; border-radius:10px; margin:6px 0; cursor:pointer;">` : ''}
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#94a3b8; margin:6px 0 8px;">
+          <span>${likes.length} લાઈક • ${comments.length} કોમેન્ટ</span>
+          <span>${p.time || ''}</span>
+        </div>
+
+        <!-- Ek j line ma Like / Comment / Share -->
+        <div style="display:flex; gap:6px; border-top:1px solid #334155; border-bottom:1px solid #334155; padding:8px 0; margin-bottom:10px;">
+          <button onclick="toggleKsLike('${p.id}')" style="flex:1; background:${isLiked ? '#1e3a8a' : '#0f172a'}; color:${isLiked ? '#93c5fd' : '#e2e8f0'}; border:1px solid #334155; border-radius:8px; padding:8px 4px; font-size:13.5px; font-weight:700; cursor:pointer;">
+            ${isLiked ? '❤️' : '🤍'} લાઈક (${likes.length})
+          </button>
+          <button onclick="focusKsComment('${p.id}')" style="flex:1; background:#0f172a; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 4px; font-size:13.5px; font-weight:700; cursor:pointer;">
+            💬 કોમેન્ટ
+          </button>
+          <button onclick="shareKsPost('${p.id}')" style="flex:1; background:#0f172a; color:#38bdf8; border:1px solid #334155; border-radius:8px; padding:8px 4px; font-size:13.5px; font-weight:700; cursor:pointer;">
+            📤 શેર
+          </button>
+        </div>
+
+        <div>
           <div onclick="toggleKsComments('${p.id}')" style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#cbd5e1; margin-bottom:8px; font-weight:700; cursor:pointer;">
             <span>💬 જવાબો (${comments.length})</span>
             ${comments.length > 1 ? `<span style="font-size:11.5px; color:#fbbf24;">${isExpanded ? 'ઓછા જુઓ ▲' : 'બધા જવાબો જુઓ ▼'}</span>` : ''}
           </div>
-          ${commentsToShow.map((c, idx) => `
-            <div onclick="toggleKsComments('${p.id}')" style="background:#0f172a; padding:8px 10px; border-radius:10px; margin-bottom:6px; cursor:pointer;">
+
+          ${commentsToShow.map((c, idx) => {
+            const replyKey = p.id + '_' + idx;
+            const replies = Array.isArray(c.replies) ? c.replies : [];
+            return `
+            <div style="background:#0f172a; padding:8px 10px; border-radius:10px; margin-bottom:6px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div style="font-size:11.5px; color:#fde68a; font-weight:700; margin-bottom:2px;">${c.author || 'ખેડૂત મિત્ર'}</div>
-                                <div style="display:flex; gap:6px; align-items:center;">
+                <div style="display:flex; gap:6px; align-items:center;">
+                  ${isAdmin ? `<button onclick="event.stopPropagation(); blockKsUser('${c.authorUid || ''}', '${c.authorEmail || ''}', '${(c.author || '').replace(/'/g, "\\'")}')" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;" title="Block User">🚫</button>` : ''}
+                  ${canDelete ? `<button onclick="event.stopPropagation(); deleteKsComment('${p.id}', ${idx})" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;" title="Delete">🗑️</button>` : ''}
+                </div>
+              </div>
+              ${c.text ? `<div style="font-size:15px;">${c.text}</div>` : ''}
+              ${c.image ? `<img src="${c.image}" onclick="event.stopPropagation(); viewKsFullPhoto(this.src)" style="max-width:100%; height:auto; border-radius:8px; margin-top:6px; cursor:pointer;">` : ''}
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                <button onclick="event.stopPropagation(); toggleReplyBox('${p.id}', ${idx})" style="background:none; border:none; color:#38bdf8; font-size:12px; font-weight:700; cursor:pointer; padding:0;">↩️ રિપ્લાય</button>
+                <span style="font-size:10px; color:#64748b;">${c.time || ''}</span>
+              </div>
+
+              ${replies.length > 0 ? `
+                <div style="margin-top:6px; padding-left:10px; border-left:2px solid #334155;">
+                  ${replies.map(r => `
+                    <div style="background:#1e293b; padding:6px 8px; border-radius:8px; margin-top:4px;">
+                      <div style="font-size:11px; color:#93c5fd; font-weight:700;">${r.author || 'ખેડૂત મિત્ર'}</div>
+                      <div style="font-size:13.5px;">${r.text || ''}</div>
+                      <div style="text-align:right; font-size:9.5px; color:#64748b;">${r.time || ''}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              ${ksOpenReply[replyKey] ? `
+                <div style="display:flex; gap:6px; margin-top:6px;">
+                  <input id="rInput-${replyKey}" type="text" placeholder="રિપ્લાય લખો..." style="flex:1; min-width:0; padding:6px 10px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:13px; margin:0;">
+                  <button onclick="addKsReply('${p.id}', ${idx})" style="background:#2563eb; border:none; color:#fff; padding:6px 10px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer;">મોકલો</button>
+                </div>
+              ` : ''}
+            </div>
+            `;
+          }).join('')}
+
+          <img id="cPrev-${p.id}" style="display:none; width:80px; height:80px; object-fit:cover; border-radius:8px; margin:6px 0;">
+          <div style="display:flex; gap:6px; align-items:center; margin-top:8px;">
+            <label style="background:#334155; padding:8px; border-radius:8px; cursor:pointer; font-size:15px;" title="કેમેરા">
+              📷<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleKsImage(event, 'comment', '${p.id}')">
+            </label>
+            <label style="background:#334155; padding:8px; border-radius:8px; cursor:pointer; font-size:15px;" title="ગેલેરી">
+              🖼️<input type="file" accept="image/*" style="display:none;" onchange="handleKsImage(event, 'comment', '${p.id}')">
+            </label>
+            <input id="cInput-${p.id}" type="text" placeholder="જવાબ લખો..." style="flex:1; min-width:0; padding:8px 10px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; font-size:14px; margin:0;">
+            <button onclick="addKsComment('${p.id}')" style="background:#d97706; border:none; color:#fff; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer;">મોકલો</button>
+          </div>
+        </div>
+      </div>
+      `;
+    }).join('');
+  }
+
                   ${isAdmin ? `<button onclick="event.stopPropagation(); blockKsUser('${c.authorUid || ''}', '${c.authorEmail || ''}', '${(c.author || '').replace(/'/g, "\\'")}')" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;" title="Block User">🚫</button>` : ''}
                   ${canDelete ? `<button onclick="event.stopPropagation(); deleteKsComment('${p.id}', ${idx})" style="background:none; border:none; color:#f87171; font-size:13px; cursor:pointer; padding:0;" title="Delete">🗑️</button>` : ''}
                 </div>
