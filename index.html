@@ -2767,34 +2767,62 @@ loadProducts();
   }
 
   function handleKsImage(event, type, postId) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const imgObj = new Image();
-      imgObj.onload = function() {
-        const canvas = document.createElement('canvas');
-        const maxWidth = 800;
-        const scale = Math.min(1, maxWidth / imgObj.width);
-        canvas.width = imgObj.width * scale;
-        canvas.height = imgObj.height * scale;
-        canvas.getContext('2d').drawImage(imgObj, 0, 0, canvas.width, canvas.height);
-        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.6);
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
 
-        if (type === 'post') {
-          ksCurrentPostImg = compressedDataUrl;
-          document.getElementById('ksPreviewImg').src = ksCurrentPostImg;
-          document.getElementById('ksPreviewWrap').style.display = 'block';
-        } else {
-          ksCommentImgs[postId] = compressedDataUrl;
-          const prev = document.getElementById('cPrev-' + postId);
-          if (prev) { prev.src = compressedDataUrl; prev.style.display = 'block'; }
-        }
-      };
-      imgObj.src = e.target.result;
+  const reader = new FileReader();
+  reader.onerror = function() {
+    alert("આ ફોટો વાંચવામાં ભૂલ આવી. કૃપા કરીને બીજો ફોટો પસંદ કરો.");
+    event.target.value = "";
+  };
+
+  reader.onload = function(e) {
+    const imgObj = new Image();
+    imgObj.onerror = function() {
+      alert("આ ફોટાનું ફોર્મેટ (જેમ કે HEIC) સપોર્ટ થતું નથી. કૃપા કરીને JPG ફોટો પસંદ કરો.");
+      event.target.value = "";
     };
-    reader.readAsDataURL(file);
-  }
+
+    imgObj.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxWidth = 800;
+      let w = imgObj.width;
+      let h = imgObj.height;
+
+      if (w > maxWidth) {
+        h = Math.round((h * maxWidth) / w);
+        w = maxWidth;
+      }
+
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(imgObj, 0, 0, w, h);
+
+      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.65);
+
+      if (type === 'post') {
+        ksCurrentPostImg = compressedDataUrl;
+        const pImg = document.getElementById('ksPreviewImg');
+        const pWrap = document.getElementById('ksPreviewWrap');
+        if (pImg) pImg.src = ksCurrentPostImg;
+        if (pWrap) pWrap.style.display = 'block';
+      } else {
+        ksCommentImgs[postId] = compressedDataUrl;
+        const prev = document.getElementById('cPrev-' + postId);
+        if (prev) {
+          prev.src = compressedDataUrl;
+          prev.style.display = 'block';
+        }
+      }
+      event.target.value = "";
+    };
+
+    imgObj.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
 
   async function submitKsPost() {
     const text = document.getElementById('ksText').value.trim();
