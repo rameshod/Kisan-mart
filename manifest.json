@@ -3,7 +3,8 @@
   "short_name": "Kisan Mart",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b192c",
+"background_color": "#166534",
+
   "theme_color": "#166534",
   "orientation": "portrait",
   "icons": [
