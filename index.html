@@ -3290,6 +3290,47 @@ window.closeKsImgModal = function() {
   if (m) m.style.display = "none";
 };
 </script>
+<script type="module">
+import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+import { getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+const VAPID_KEY = "BFLdgYnuEUDIcQzBVWjnArlqIytiSKnyk1z4UzRSKCJulnv2ffluxleFOQgKHNAHeLIWn17Z8dRDNOWk_uzdUog";
+
+async function setupPushNotifications() {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") return;
+
+    const reg = await navigator.serviceWorker.register("firebase-messaging-sw.js");
+    const app = getApps()[0];
+    if (!app) return;
+
+    const messaging = getMessaging(app);
+    const token = await getToken(messaging, {
+      vapidKey: VAPID_KEY,
+      serviceWorkerRegistration: reg
+    });
+
+    if (token) {
+      localStorage.setItem("kisanFcmToken", token);
+      if (typeof currentUser !== "undefined" && currentUser && window.ksDb) {
+        await window.ksUpdateDoc(window.ksDoc(window.ksDb, "users", currentUser.uid), {
+          fcmToken: token
+        });
+      }
+      console.log("FCM Token Ready:", token);
+    }
+  } catch (err) {
+    console.log("Notification setup error:", err);
+  }
+}
+
+window.addEventListener("load", () => {
+  setTimeout(setupPushNotifications, 3000);
+});
+</script>
 
 </body>
 </html>
