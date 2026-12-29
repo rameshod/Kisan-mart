@@ -3433,10 +3433,11 @@ window.addEventListener("load", () => {
 
   <!-- SCREEN 2: SINGLE FILE VIEW (ફાઈલની અંદર - એક જ ફાઈલ) -->
   <div id="kdSingleFileScreen" style="display:none;">
-    <div style="position:sticky; top:0; background:linear-gradient(135deg,#0f294a,#14532d); color:#fff; padding:12px 14px; display:flex; align-items:center; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
-      <button onclick="backToKdFiles()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:800;">← Back</button>
+    <div style="position:sticky; top:0; background:linear-gradient(135deg,#0f294a,#14532d); color:#fff; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
       <div id="kdActiveFileTitle" style="font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1;"></div>
+      <button onclick="backToKdFiles()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:800; flex-shrink:0;">← Back</button>
     </div>
+
 
     <div style="padding:12px;">
       <!-- Table -->
