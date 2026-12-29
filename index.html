@@ -3447,6 +3447,29 @@ window.addEventListener("load", () => {
     </div>
   </div>
 </div>
+<!-- Custom File Name Popup (No website name) -->
+<div id="kdFileModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:10006; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#fff; color:#183c29; width:100%; max-width:360px; border-radius:16px; padding:18px; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+    <h3 id="kdFileModalTitle" style="margin:0 0 10px 0;">નવી ફાઈલ બનાવો</h3>
+    <input type="text" id="kdFileNameInp" placeholder="દા.ત. મગફળી 2026" style="margin-bottom:14px;">
+    <div style="display:flex; gap:10px;">
+      <button onclick="submitKdFileModal()" class="green" style="flex:1; font-weight:800;">💾 સાચવો</button>
+      <button onclick="closeKdFileModal()" class="light" style="flex:1; font-weight:700;">રદ કરો</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Delete Confirm Popup (No website name) -->
+<div id="kdConfirmModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:10007; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#fff; color:#183c29; width:100%; max-width:340px; border-radius:16px; padding:20px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+    <div style="font-size:32px; margin-bottom:6px;">🗑️</div>
+    <h3 id="kdConfirmText" style="margin:0 0 16px 0; font-size:17px;">શું તમે આ ડીલીટ કરવા માંગો છો?</h3>
+    <div style="display:flex; gap:10px;">
+      <button id="kdConfirmYesBtn" style="flex:1; background:#dc2626; color:#fff; font-weight:800;">હા, ડીલીટ કરો</button>
+      <button onclick="closeKdConfirmModal()" class="light" style="flex:1; font-weight:700;">ના</button>
+    </div>
+  </div>
+</div>
 
 <script>
   let kdFiles = [];
@@ -3514,30 +3537,69 @@ window.addEventListener("load", () => {
     `).join('');
   }
 
+    let kdEditingFileId = null;
+
   function createKdFile() {
-    const name = (prompt('નવી ફાઈલનું નામ લખો (દા.ત. મગફળી 2026):') || '').trim();
-    if (!name) return;
-    kdFiles.push({ id: 'f_' + Date.now(), name: name, entries: [] });
-    saveKdData(false);
-    renderKdFiles();
+    kdEditingFileId = null;
+    document.getElementById('kdFileModalTitle').textContent = 'નવી ફાઈલ બનાવો';
+    const inp = document.getElementById('kdFileNameInp');
+    inp.value = '';
+    document.getElementById('kdFileModal').style.display = 'flex';
+    setTimeout(() => inp.focus(), 100);
   }
 
   function editKdFileName(fileId) {
     const f = kdFiles.find(x => x.id === fileId);
     if (!f) return;
-    const newName = (prompt('ફાઈલનું નવું નામ લખો:', f.name) || '').trim();
-    if (!newName) return;
-    f.name = newName;
+    kdEditingFileId = fileId;
+    document.getElementById('kdFileModalTitle').textContent = 'ફાઈલનું નામ બદલો';
+    const inp = document.getElementById('kdFileNameInp');
+    inp.value = f.name;
+    document.getElementById('kdFileModal').style.display = 'flex';
+    setTimeout(() => inp.focus(), 100);
+  }
+
+  function closeKdFileModal() {
+    document.getElementById('kdFileModal').style.display = 'none';
+    kdEditingFileId = null;
+  }
+
+  function submitKdFileModal() {
+    const name = document.getElementById('kdFileNameInp').value.trim();
+    if (!name) return;
+    if (kdEditingFileId) {
+      const f = kdFiles.find(x => x.id === kdEditingFileId);
+      if (f) f.name = name;
+    } else {
+      kdFiles.push({ id: 'f_' + Date.now(), name: name, entries: [] });
+    }
     saveKdData(false);
+    closeKdFileModal();
     renderKdFiles();
   }
 
-  function deleteKdFile(fileId) {
-    if (!confirm('શું તમે આ ફાઈલ ડીલીટ કરવા માંગો છો?')) return;
-    kdFiles = kdFiles.filter(x => x.id !== fileId);
-    saveKdData(false);
-    renderKdFiles();
+  function showKdConfirm(text, onYes) {
+    document.getElementById('kdConfirmText').textContent = text;
+    const yesBtn = document.getElementById('kdConfirmYesBtn');
+    yesBtn.onclick = function () {
+      closeKdConfirmModal();
+      onYes();
+    };
+    document.getElementById('kdConfirmModal').style.display = 'flex';
   }
+
+  function closeKdConfirmModal() {
+    document.getElementById('kdConfirmModal').style.display = 'none';
+  }
+
+  function deleteKdFile(fileId) {
+    showKdConfirm('શું તમે આ ફાઈલ ડીલીટ કરવા માંગો છો?', function () {
+      kdFiles = kdFiles.filter(x => x.id !== fileId);
+      saveKdData(false);
+      renderKdFiles();
+    });
+  }
+
 
   function openKdFile(fileId) {
     const f = kdFiles.find(x => x.id === fileId);
@@ -3650,14 +3712,16 @@ window.addEventListener("load", () => {
     renderKdEntries();
   }
 
-  function deleteKdEntry(idx) {
-    if (!confirm('શું તમે આ હિસાબ ડીલીટ કરવા માંગો છો?')) return;
-    const f = kdFiles.find(x => x.id === kdActiveFileId);
-    if (!f) return;
-    f.entries.splice(idx, 1);
-    saveKdData(false);
-    renderKdEntries();
+    function deleteKdEntry(idx) {
+    showKdConfirm('શું તમે આ હિસાબ ડીલીટ કરવા માંગો છો?', function () {
+      const f = kdFiles.find(x => x.id === kdActiveFileId);
+      if (!f) return;
+      f.entries.splice(idx, 1);
+      saveKdData(false);
+      renderKdEntries();
+    });
   }
+
 </script>
 
 </body>
