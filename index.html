@@ -1794,30 +1794,50 @@ function loadWeather() {
       document.getElementById("wSunrise").textContent = sunrise;
       document.getElementById("wSunset").textContent = sunset;
 
-      var alerts = [];
-      if (rainProb >= 60) alerts.push("⚠️ ચેતવણી: આજે વરસાદની વધુ શક્યતા (" + rainProb + "%) છે, પાકની કાળજી લો.");
-      if (windSpeed >= 25) alerts.push("⚠️ ચેતવણી: પવનની ઝડપ વધુ (" + windSpeed + " km/h) છે, દવા છાંટવાનું ટાળો.");
-      if (temp >= 40) alerts.push("⚠️ ચેતવણી: વધુ ગરમી (" + temp + "°C) છે, બપોરે કામ કરવાનું ટાળો.");
-      if (temp <= 8) alerts.push("⚠️ ચેતવણી: વધુ ઠંડી (" + temp + "°C) ની શક્યતા છે, પાકને બચાવો.");
-
+            // Upar nu extra warning box bandh rakhvu
       var alertBox = document.getElementById("wAlertBox");
-      if (alertBox) {
-        if (alerts.length > 0) {
-          alertBox.innerHTML = alerts.join("<br>");
-          alertBox.style.display = "block";
+      if (alertBox) alertBox.style.display = "none";
+
+      // Pavan na box no color speed mujab badalavo
+      var windEl = document.getElementById("wWind");
+      var windBox = windEl ? windEl.parentElement : null;
+      if (windBox) {
+        windBox.style.color = "#ffffff";
+        if (windSpeed > 18) {
+          windBox.style.background = "#dc2626"; // Red (18 thi vadhu)
+        } else if (windSpeed >= 15) {
+          windBox.style.background = "#ca8a04"; // Yellow (15 thi 18)
         } else {
-          alertBox.style.display = "none";
+          windBox.style.background = "#166534"; // Green (14 ke ochho)
         }
       }
 
+      // Niche ni notice (khedut salah) color ane text sathe
       var tipEl = document.getElementById("wFarmerTip");
       if (tipEl) {
-        if (rainProb >= 60 || windSpeed >= 25) {
-          tipEl.innerHTML = "🌾 <b>ખેડૂત સલાહ:</b> આજે પવન અથવા વરસાદની શક્યતા હોવાથી દવા છાંટવાનું ટાળો.";
+        tipEl.style.display = "block";
+        tipEl.style.padding = "10px 12px";
+        tipEl.style.borderRadius = "10px";
+        tipEl.style.color = "#ffffff";
+        if (rainProb >= 60) {
+          tipEl.style.background = "rgba(220, 38, 38, 0.25)";
+          tipEl.style.border = "1px solid #dc2626";
+          tipEl.innerHTML = "⚠️ <b>ચેતવણી:</b> આજે વરસાદની વધુ શક્યતા (" + rainProb + "%) છે, પાકને પાણી આપવાનું અને દવા છાંટવાનું ટાળો.";
+        } else if (windSpeed > 18) {
+          tipEl.style.background = "rgba(220, 38, 38, 0.25)";
+          tipEl.style.border = "1px solid #dc2626";
+          tipEl.innerHTML = "⚠️ <b>ચેતવણી:</b> પવનની ઝડપ વધુ (" + windSpeed + " km/h) છે, ખેતીકામમાં પાણી આપવાનું અને દવા છાંટવાનું ટાળો.";
+        } else if (windSpeed >= 15) {
+          tipEl.style.background = "rgba(202, 138, 4, 0.25)";
+          tipEl.style.border = "1px solid #ca8a04";
+          tipEl.innerHTML = "⚠️ <b>સાવધાની:</b> પવન થોડો વધુ (" + windSpeed + " km/h) છે, ખેતીકામ અને દવા છાંટવામાં કાળજી રાખવી.";
         } else {
+          tipEl.style.background = "rgba(22, 101, 52, 0.3)";
+          tipEl.style.border = "1px solid #16a34a";
           tipEl.innerHTML = "🌾 <b>ખેડૂત સલાહ:</b> હવામાન સામાન્ય છે, ખેતીકામ અને દવા છાંટવા માટે સારો સમય છે.";
         }
       }
+
     })
     .catch(function() {
       var titleEl = document.getElementById("weather-title");
@@ -1897,12 +1917,52 @@ var cropGujaratiMap = {
   "fenugreek seeds": "મેથીદાણા", "methidana": "મેથીદાણા", "red chilli": "લાલ મરચાં", "lal marchu": "લાલ મરચાં",
   "cauliflower": "ફૂલકોબી", "keda": "કેળાં", "green banana": "લીલા કેળાં", "lila keda": "લીલા કેળાં",
   "khirakakdi": "ખીરા કાકડી", "spinach": "પાલક", "cluster beans seed": "ગુવારબીજ", "guarbij": "ગુવારબીજ",
-  "raw gram": "કાચા ચણા", "gramraw": "કાચા ચણા", "sunhemp": "શણ"
+  "raw gram": "કાચા ચણા", "gramraw": "કાચા ચણા", "sunhemp": "શણ" ,
+  "grapes": "દ્રાક્ષ",
+  "guava": "જામફળ",
+  "chikoos": "ચીકુ",
+  "chikoos(sapota)": "ચીકુ",
+  "water melon": "તરબૂચ",
+  "elephant yam": "સૂરણ",
+  "elephant yam(suran)/amorphophallus": "સૂરણ",
+  "ajwan": "અજમો",
+  "pointed gourd": "પરવળ",
+  "pointed gourd(parval)": "પરવળ",
+  "pumpkin": "કોળું",
+  "drumstick": "સરગવો",
+  "red gram/arhar/tur": "તુવેર",
+  "red gram/arhar/tur(whole)": "તુવેર",
+  "moath dal": "મઠની દાળ",
+  "banana - green": "લીલા કેળાં",
+  "capsicum": "કેપ્સિકમ (સિમલા મરચાં)",
+  "onion green": "લીલી ડુંગળી",
+  "beetroot": "બીટ",
+  "cucumbar": "કાકડી",
+  "cucumbar(kheera)": "ખીરા કાકડી",
+  "mousambi": "મોસંબી",
+  "mousambi(sweet lime)": "મોસંબી",
+  "sweet potato": "શક્કરિયા",
+  "methi seeds": "મેથીદાણા"
+
 };
 
 var marketGujaratiMap = {
   "jasdan apmc": "જસદણ APMC", "rajkot": "રાજકોટ", "gondal": "ગોંડલ",
-  "jetpur": "જેતપુર", "morbi": "મોરબી", "amreli": "અમરેલી", "junagadh": "જૂનાગઢ"
+  "jetpur": "જેતપુર", "morbi": "મોરબી", "amreli": "અમરેલી", "junagadh": "જૂનાગઢ" ,
+"porbandar apmc": "પોરબંદર APMC",
+"porbandar": "પોરબંદર",
+"ahmedabad apmc": "અમદાવાદ APMC",
+"ahmedabad": "અમદાવાદ",
+"mandal apmc": "માંડલ APMC",
+"mandal": "માંડલ",
+"sanad apmc": "સાણંદ APMC",
+"sanad": "સાણંદ",
+"upleta apmc": "ઉપલેટા APMC",
+"upleta": "ઉપલેટા",
+"rajkot apmc": "રાજકોટ APMC",
+"dhoraji apmc": "ધોરાજી APMC",
+"dhoraji": "ધોરાજી"
+
 };
 
 function translateMandiText(text, mapObj) {
