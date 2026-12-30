@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Kisan Mart</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f3f7f1;
+    color:#183c29;
+    line-height:1.6;
+  }
+  header{
+    background:linear-gradient(135deg,#0f294a 0%,#14532d 100%);
+    color:#fff;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  header h2{margin:0;font-size:20px}
+  .back-btn{
+    background:rgba(255,255,255,0.2);
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .container{
+    max-width:720px;
+    margin:18px auto;
+    padding:0 14px 30px;
+  }
+  .card{
+    background:#fff;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom:14px;
+  }
+  h3{margin-top:0;color:#07552e}
+  ul{padding-left:20px;margin:8px 0 0}
+  li{margin-bottom:6px}
+  body.dark-mode{
+    background:#0f172a;
+    color:#f1f5f9;
+  }
+  body.dark-mode .card{
+    background:#1e293b;
+    color:#f1f5f9;
+    border:1px solid #334155;
+  }
+  body.dark-mode h3{color:#4ade80}
+</style>
+</head>
+<body>
+<header>
+  <h2>ℹ️ About Us (અમારા વિશે)</h2>
+  <a href="index.html" class="back-btn">← પાછા જાઓ</a>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h3>Kisan Mart – ખેડૂતનું પોતાનું બજાર</h3>
+    <p><b>Kisan Mart</b> એ ગુજરાતના ખેડૂતો અને ગ્રામીણ-શહેરી લોકોને સીધા જોડતું એક સરળ ડિજિટલ પ્લેટફોર્મ છે. અમારો મુખ્ય ઉદ્દેશ્ય કોઈ પણ વચેટિયા વગર ખેડૂતો અને ગ્રાહકો વચ્ચે સીધી લે-વેચ અને ઉપયોગી માહિતી પૂરી પાડવાનો છે.</p>
+  </div>
+
+  <div class="card">
+    <h3>અમારી મુખ્ય સુવિધાઓ</h3>
+    <ul>
+      <li><b>કિસાન બજાર અને શહેરી બજાર:</b> ખેત ઉત્પાદનો, પશુઓ, ટ્રેક્ટર, ખેત ઓજારો તેમજ રોજિંદા વપરાશની વસ્તુઓની સીધી લે-વેચ.</li>
+      <li><b>આજના યાર્ડ ભાવ:</b> ગુજરાતના વિવિધ જિલ્લાઓના માર્કેટિંગ યાર્ડના તાજા ભાવ.</li>
+      <li><b>હવામાન અને ખેડૂત સલાહ:</b> જિલ્લા મુજબ તાપમાન, પવન, વરસાદની શક્યતા અને ખેતી માટે જરૂરી સલાહ.</li>
+      <li><b>કિસાન સાથી:</b> ખેતીના પ્રશ્નો, નવા આઈડિયા અને જુગાડ શેર કરવા માટેનું ખેડૂતોનું પોતાનું મંચ.</li>
+      <li><b>કિસાન ડાયરી:</b> ખેતીના આવક-જાવક અને ખર્ચનો સરળ હિસાબ રાખવા માટેની ડિજિટલ ડાયરી.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>અમારું લક્ષ્ય</h3>
+    <p>ટેકનોલોજીના માધ્યમથી દરેક ખેડૂતને આત્મનિર્ભર બનાવવો, તેમને પોતાના પાક અને સાધનોનો યોગ્ય ભાવ મળી રહે તેવું પ્લેટફોર્મ આપવું અને ખેતીને વધુ સરળ તેમજ નફાકારક બનાવવી.</p>
+  </div>
+</div>
+
+<script>
+  if (localStorage.getItem("kisanTheme") === "dark") {
+    document.body.classList.add("dark-mode");
+  }
+</script>
+</body>
+</html>
+
