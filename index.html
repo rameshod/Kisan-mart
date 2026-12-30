@@ -510,6 +510,23 @@ header small {
   letter-spacing: 0.2px;
   opacity: 0.98 !important;
 }
+/* Standard Unified Back Button */
+.km-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
 </style>
 </head>
@@ -1485,6 +1502,34 @@ function openPage(page) {
 
   window.scrollTo(0, 0);
 }
+// Mobile Back Button Fix (App bandh nahi thay)
+window.addEventListener("popstate", function () {
+  var pv = document.getElementById("photo-viewer");
+  if (pv && pv.classList.contains("open")) { closePhotoViewer(); return; }
+
+  var det = document.getElementById("detail-modal");
+  if (det && det.classList.contains("open")) { closeAdDetail(); return; }
+
+  var ks = document.getElementById("kisanSathiModal");
+  if (ks && ks.style.display === "block") { closeKisanSathi(); return; }
+
+  var kd = document.getElementById("kisanDiaryModal");
+  if (kd && kd.style.display === "block") { closeKisanDiary(); return; }
+
+  if (pageHistory.length > 1) {
+    pageHistory.pop();
+    var prev = pageHistory[pageHistory.length - 1] || "home";
+    openPage(prev);
+  }
+});
+
+var _origOpenPage = openPage;
+openPage = function (page) {
+  if (page !== "home") {
+    history.pushState({ page: page }, "", "#" + page);
+  }
+  _origOpenPage(page);
+};
 
 function openSellByMode() {
   var listEl = document.getElementById("dd-pcategory-list");
