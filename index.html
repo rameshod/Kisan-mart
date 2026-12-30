@@ -528,7 +528,8 @@ header small {
     </div>
   </div>
   <!-- Jamni baju: Kisan Diary Button -->
-  <button onclick="openKisanDiary()" style="
+   <button id="headerDiaryBtn" onclick="openKisanDiary()" style="
+
     display:flex; align-items:center; gap:6px;
     background:#f9a825; color:#1b5e20; border:none;
     border-radius:10px; padding:6px 10px; cursor:pointer;
@@ -1465,18 +1466,22 @@ function openPage(page) {
   if (page === "home") renderHome();
   if (page === "buyers") buyerFind();
 
-  var backBtn = document.getElementById("floatingBackBtn");
+    var backBtn = document.getElementById("floatingBackBtn");
+  var diaryBtn = document.getElementById("headerDiaryBtn");
   if (backBtn) {
     if (page === "home") {
       pageHistory = ["home"];
       backBtn.style.display = "none";
+      if (diaryBtn) diaryBtn.style.display = "flex";
     } else {
       if (pageHistory[pageHistory.length - 1] !== page) {
         pageHistory.push(page);
       }
       backBtn.style.display = "flex";
+      if (diaryBtn) diaryBtn.style.display = "none";
     }
   }
+
 
   window.scrollTo(0, 0);
 }
