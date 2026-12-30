@@ -1187,8 +1187,9 @@ header small {
 
 <!-- Ad Detail Modal -->
 <div id="detail-modal" class="detail-modal">
-  <button class="light" onclick="closeAdDetail()" style="margin-bottom:12px;">← પાછા જાઓ</button>
-  <h2 id="det-title" style="margin:0 0 8px 0;"></h2>
+    <button class="km-back-btn" onclick="closeAdDetail()" style="margin-bottom:12px;">← પાછા</button>
+
+ <h2 id="det-title" style="margin:0 0 8px 0;"></h2>
   <p id="det-desc" style="color:#d1d5db; line-height:1.5; margin:0 0 12px 0; white-space:pre-line;"></p>
   
   <div style="display:flex; justify-content:space-between; align-items:center; background:#243247; padding:12px; border-radius:10px; margin-bottom:12px;">
@@ -2556,25 +2557,16 @@ loadProducts();
 </script>
 
 <!-- Floating Back Button -->
-<button id="floatingBackBtn" onclick="goBackPage()" style="
+<button id="floatingBackBtn" class="km-back-btn" onclick="goBackPage()" style="
   display: none;
   position: fixed;
   top: 14px;
   right: 14px;
   z-index: 1001;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: none;
   background: #15803d;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: bold;
   box-shadow: 0 3px 10px rgba(0,0,0,0.3);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-">←</button>
+">← પાછા</button>
+
 
 <script>
   if ("serviceWorker" in navigator) {
@@ -2654,8 +2646,9 @@ loadProducts();
             <div style="font-size:10.5px; color:#92400e; font-weight:700; line-height:1.25;">નવો આઈડિયા · નવો જુગાડ · ખેતીના ફોટા · સમસ્યા જણાવો</div>
 
     </div>
-    <button onclick="closeKisanSathi()" style="background:rgba(120,53,15,0.12); color:#78350f; border:none; width:36px; height:36px; border-radius:8px; font-size:18px; font-weight:800; flex-shrink:0;">←</button>
-  </div>
+     <button class="km-back-btn" onclick="closeKisanSathi()" style="background:rgba(120,53,15,0.15); color:#78350f; flex-shrink:0;">← પાછા</button>
+
+    </div>
 
 
   <div id="ksFeed" style="padding:14px; display:flex; flex-direction:column; gap:14px;"></div>
@@ -2693,7 +2686,8 @@ loadProducts();
         <div style="font-size:18px; font-weight:900;">📋 મારા પ્રશ્નો</div>
         <div style="font-size:11.5px; color:#92400e; font-weight:600;">તમારા પ્રશ્નો જુઓ, એડિટ કરો અથવા ડિલીટ કરો</div>
       </div>
-      <button onclick="closeMyKsPosts()" style="background:rgba(120,53,15,0.12); border:none; color:#78350f; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; flex-shrink:0;">←</button>
+             <button class="km-back-btn" onclick="closeMyKsPosts()" style="background:rgba(120,53,15,0.15); color:#78350f; flex-shrink:0;">← પાછા</button>
+ 
     </div>
 
     <div id="ksMyPostsFeed" style="padding:14px; display:flex; flex-direction:column; gap:14px;"></div>
@@ -3447,7 +3441,8 @@ window.addEventListener("load", () => {
           <div style="font-size:12px; color:#dcfce7; font-weight:600;">ખેડૂતોનો હિસાબ</div>
         </div>
       </div>
-      <button onclick="closeKisanDiary()" style="background:rgba(255,255,255,0.18); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:700;">✕ બંધ કરો</button>
+             <button class="km-back-btn" onclick="closeKisanDiary()">← પાછા</button>
+
     </div>
 
     <div style="padding:14px;">
@@ -3463,7 +3458,8 @@ window.addEventListener("load", () => {
   <div id="kdSingleFileScreen" style="display:none;">
     <div style="position:sticky; top:0; background:linear-gradient(135deg,#0f294a,#14532d); color:#fff; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.25);">
       <div id="kdActiveFileTitle" style="font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:1;"></div>
-      <button onclick="backToKdFiles()" style="background:rgba(255,255,255,0.2); color:#fff; border:none; padding:7px 12px; border-radius:8px; font-weight:800; flex-shrink:0;">← Back</button>
+             <button class="km-back-btn" onclick="backToKdFiles()" style="flex-shrink:0;">← પાછા</button>
+
     </div>
 
 
