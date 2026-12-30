@@ -2804,10 +2804,12 @@ loadProducts();
     renderMyKsPosts();
   }
 
-  function openKisanSathi() {
+        function openKisanSathi() {
+    history.pushState({ modal: "kisanSathi" }, "", "#kisan-sathi");
     document.getElementById('kisanSathiModal').style.display = 'block';
     loadKsPosts();
   }
+
   function closeKisanSathi() {
     document.getElementById('kisanSathiModal').style.display = 'none';
   }
@@ -3585,7 +3587,9 @@ window.addEventListener("load", () => {
   }
 
   function openKisanDiary() {
-    loadKdData();
+        history.pushState({ modal: "kisanDiary" }, "", "#kisan-diary");
+
+   loadKdData();
     document.getElementById('kisanDiaryModal').style.display = 'block';
     backToKdFiles();
   }
