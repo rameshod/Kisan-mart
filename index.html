@@ -546,10 +546,7 @@ header small {
 <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
 <div id="side-drawer" class="side-drawer">
   <h3 style="margin:0 0 8px 0;">☰ મેનુ</h3>
-   <!-- Fakta Admin mate j Live Online Users count -->
-  <div id="admin-online-box" style="display:none; padding:10px 12px; background:#dcfce7; color:#14532d; border:1px solid #86efac; border-radius:10px; margin-bottom:8px; font-weight:bold; font-size:14px; text-align:center;">
-    🟢 હાલ ઓનલાઈન યુઝર્સ: <span id="admin-online-count">...</span>
-  </div>
+
  <div id="auth-header" style="display:flex; flex-direction:column; gap:8px; padding:10px; background:#f2f8f4; border-radius:10px; margin-bottom:10px; border:1px solid #cce3d4;">
     <button id="login-btn" class="light" onclick="toggleAuthModal(true); toggleDrawer(false);" style="width:100%; background:#0d5c2f; color:#fff;">લૉગિન / રજિસ્ટ્રેશન</button>
     <div id="profile-container" style="display:none; flex-direction:column; gap:8px;">
@@ -1325,9 +1322,7 @@ function toggleDrawer(show) {
   if (show) {
     if (d) d.classList.add("open");
     if (o) o.classList.add("open");
-     if (typeof window.updateAdminOnlineCount === "function") {
-      window.updateAdminOnlineCount();
-    }
+     
 
   } else {
     if (d) d.classList.remove("open");
@@ -2502,63 +2497,7 @@ window.repostMyAd = async function(id) {
     showMessage("ભૂલ", "Repost કરવામાં ભૂલ: " + err.message);
   }
 };
-// --- ADMIN LIVE ONLINE USERS TRACKER ---
-let onlinePresenceTimer = null;
 
-function updateMyOnlineStatus(user) {
-  if (!user) return;
-  try {
-    setDoc(doc(db, "onlineUsers", user.uid), {
-      email: user.email || "",
-      lastActive: Date.now()
-    }, { merge: true });
-  } catch (e) {}
-}
-
-window.updateAdminOnlineCount = async () => {
-  const box = document.getElementById("admin-online-box");
-  const countEl = document.getElementById("admin-online-count");
-  if (!box || !countEl) return;
-
-  if (!isAdminUser()) {
-    box.style.display = "none";
-    return;
-  }
-
-  box.style.display = "block";
-  try {
-    const snap = await getDocs(collection(db, "onlineUsers"));
-    const twoMinutesAgo = Date.now() - (2 * 60 * 1000);
-    let activeCount = 0;
-    snap.forEach((docSnap) => {
-      const data = docSnap.data();
-      if (data.lastActive && Number(data.lastActive) >= twoMinutesAgo) {
-        activeCount++;
-      }
-    });
-    countEl.textContent = activeCount;
-  } catch (err) {
-    countEl.textContent = "0";
-  }
-};
-
-// User online che te dar 1 minute e update karse
-onAuthStateChanged(auth, (user) => {
-  if (onlinePresenceTimer) {
-    clearInterval(onlinePresenceTimer);
-    onlinePresenceTimer = null;
-  }
-  if (user) {
-    updateMyOnlineStatus(user);
-    onlinePresenceTimer = setInterval(() => {
-      if (auth.currentUser) updateMyOnlineStatus(auth.currentUser);
-    }, 60 * 1000);
-    window.updateAdminOnlineCount();
-  } else {
-    const box = document.getElementById("admin-online-box");
-    if (box) box.style.display = "none";
-  }
-});
 
 loadProducts();
 </script>
@@ -3499,15 +3438,16 @@ window.addEventListener("load", () => {
       <!-- Auto Total Box -->
       <div style="background:#fff; border-radius:12px; padding:14px; margin-top:14px; border:1px solid #cce3d4; box-shadow:0 2px 8px rgba(0,0,0,0.06); color:#183c29;">
         <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:15px;">
-          <span>કુલ આવક (+):</span>
+                    <span style="color:#183c29 !important;">કુલ આવક (+):</span>
           <b id="kdTotalIncome" style="color:#16a34a;">₹ 0</b>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:15px; border-bottom:1px solid #e0e9df; padding-bottom:8px;">
-          <span>કુલ જાવક (-):</span>
+          <span style="color:#183c29 !important;">કુલ જાવક (-):</span>
           <b id="kdTotalExpense" style="color:#dc2626;">₹ 0</b>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:900;">
-          <span>ચોખ્ખી બાકી / નફો:</span>
+          <span style="color:#183c29 !important;">ચોખ્ખી બાકી / નફો:</span>
+
           <span id="kdNetTotal" style="color:#07552e;">₹ 0</span>
         </div>
       </div>
