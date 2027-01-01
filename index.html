@@ -527,6 +527,153 @@ header small {
   cursor: pointer;
   white-space: nowrap;
 }
+/* New Professional Kisan Mart Ad Card */
+.km-card {
+  background-color: #132232;
+  border: 1px solid #24394e;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  cursor: pointer;
+}
+.km-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.km-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+  line-height: 1.3;
+}
+.km-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #22c55e;
+  white-space: nowrap;
+}
+.km-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  position: relative;
+}
+.km-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+.km-badge {
+  background-color: #1c2f43;
+  border: 1px solid #2c435a;
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.km-menu-wrapper {
+  position: relative;
+}
+.km-dot-btn {
+  background: #1c2f43;
+  border: 1px solid #2c435a;
+  color: #cbd5e1;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  padding: 0;
+}
+.km-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 34px;
+  background-color: #182a3d;
+  border: 1px solid #334e68;
+  border-radius: 10px;
+  min-width: 150px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 30;
+  overflow: hidden;
+}
+.km-dropdown.show {
+  display: block;
+}
+.km-dropdown button {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f1f5f9;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 0;
+}
+.km-dropdown button.delete-opt {
+  color: #f87171;
+  border-top: 1px solid #2c435a;
+}
+.km-image-wrap {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.km-image-wrap img {
+  width: 100%;
+  height: 200px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+  scroll-snap-align: start;
+}
+.km-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 6px;
+}
+.km-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.km-btn-call { background-color: #0f766e; }
+.km-btn-whatsapp { background-color: #22c55e; }
+.km-btn-share { background-color: #2563eb; }
 
 </style>
 </head>
@@ -1627,55 +1774,95 @@ function shareAd(id) {
   }
 }
 
+function formatShortDate(ts) {
+  if (!ts) return "";
+  var d = new Date(Number(ts));
+  if (isNaN(d.getTime())) return "";
+  var day = String(d.getDate()).padStart(2, "0");
+  var month = String(d.getMonth() + 1).padStart(2, "0");
+  var year = d.getFullYear();
+  return day + "-" + month + "-" + year;
+}
+
+function toggleAdminMenu(btn) {
+  var dropdown = btn.nextElementSibling;
+  document.querySelectorAll(".km-dropdown.show").forEach(function(menu) {
+    if (menu !== dropdown) menu.classList.remove("show");
+  });
+  dropdown.classList.toggle("show");
+}
+
+document.addEventListener("click", function(e) {
+  if (!e.target.closest(".km-menu-wrapper")) {
+    document.querySelectorAll(".km-dropdown.show").forEach(function(menu) {
+      menu.classList.remove("show");
+    });
+  }
+});
+
 function productCard(p) {
-  var liked = favorites.includes(p.id);
   var safeId = escapeText(p.id);
+  var catIcon = getCategoryIcon(p.category) ? (getCategoryIcon(p.category) + " ") : "";
+
+  // Location: Village + District
+  var locText = escapeText(p.location || "");
+  if (p.district && !locText.toLowerCase().includes(String(p.district).toLowerCase())) {
+    locText += (locText ? ", " : "") + escapeText(p.district);
+  }
+
+  // Date: DD-MM-YYYY
+  var dateStr = formatShortDate(p.createdAt);
+
+  // Images
   var imgs = (Array.isArray(p.images) && p.images.length) ? p.images : (p.image ? [p.image] : []);
   var imgHtml = imgs.length
-    ? '<div style="display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory;">' +
+    ? '<div class="km-image-wrap">' +
         imgs.map(function(src) {
-          return '<img src="' + src + '" alt="' + escapeText(p.name) + '" loading="lazy" style="width:100%; height:180px; flex-shrink:0; object-fit:cover; border-radius:8px; scroll-snap-align:start;">';
+          return '<img src="' + src + '" alt="' + escapeText(p.name) + '" loading="lazy">';
         }).join('') +
       '</div>'
     : "";
 
-  var catIcon = getCategoryIcon(p.category) ? (getCategoryIcon(p.category) + " ") : "";
+  // Admin 3-dot Menu
+  var adminMenuHtml = isAdminUser()
+    ? '<div class="km-menu-wrapper" onclick="event.stopPropagation();">' +
+        '<button type="button" class="km-dot-btn" onclick="toggleAdminMenu(this)" aria-label="Menu">⋮</button>' +
+        '<div class="km-dropdown">' +
+          '<button type="button" onclick="blockKsUser(\'' + escapeText(p.ownerUid || '') + '\', \'\', \'' + escapeText(p.sellerName || '').replace(/'/g, "\\'") + '\')">🚫 Block (Admin)</button>' +
+          '<button type="button" class="delete-opt" onclick="deleteProduct(\'' + safeId + '\')">🗑️ ડિલીટ કરો</button>' +
+        '</div>' +
+      '</div>'
+    : '';
 
+  // WhatsApp Link
   var cleanPhone = String(p.phone || "").replace(/\D/g, "");
   var waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
   var waText = encodeURIComponent('નમસ્તે, મને Kisan Mart પર તમારી જાહેરાત "' + p.name + '" (₹' + p.price + ') માં રસ છે.');
   var waBtn = waNumber
-    ? '<a href="https://wa.me/' + waNumber + '?text=' + waText + '" target="_blank" onclick="event.stopPropagation();" style="flex:1; text-align:center; padding:11px 8px; background:#25D366; color:#fff; border-radius:10px; text-decoration:none; font-weight:bold; font-size:15px;">💬 WhatsApp</a>'
-    : "";
+    ? '<a href="https://wa.me/' + waNumber + '?text=' + waText + '" target="_blank" onclick="event.stopPropagation();" class="km-btn km-btn-whatsapp">💬 WhatsApp</a>'
+    : '<button type="button" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')" class="km-btn km-btn-whatsapp">💬 WhatsApp</button>';
 
-  var shareBtn = '<button class="light" onclick="event.stopPropagation(); shareAd(\'' + safeId + '\')" style="background:#0284c7; color:#ffffff; margin-top:8px; width:100%;">📤 શેર કરો (WhatsApp / FB / Insta)</button>';
-
-    var adminBtn = isAdminUser()
-    ? '<div style="display:flex; gap:8px; margin-top:8px;">' +
-        '<button class="light" onclick="event.stopPropagation(); blockKsUser(\'' + escapeText(p.ownerUid || '') + '\', \'\', \'' + escapeText(p.sellerName || '').replace(/'/g, "\\'") + '\')" style="flex:1; background:#7f1d1d; color:#ffffff;">🚫 Block (Admin)</button>' +
-        '<button class="light" onclick="event.stopPropagation(); deleteProduct(\'' + safeId + '\')" style="flex:1; background:#dc2626; color:#ffffff;">🗑️ ડિલીટ કરો</button>' +
-      '</div>'
-    : '';
-
-
-  return '<div class="product" onclick="openAdDetail(\'' + safeId + '\')" style="cursor:pointer;">' +
+  return '<div class="km-card" onclick="openAdDetail(\'' + safeId + '\')">' +
+    '<div class="km-header">' +
+      '<h3 class="km-title">' + catIcon + escapeText(p.name) + '</h3>' +
+      '<div class="km-price">₹ ' + Number(p.price || 0).toLocaleString("en-IN") + '</div>' +
+    '</div>' +
+    '<div class="km-meta-row">' +
+      '<div class="km-badges">' +
+        (locText ? '<span class="km-badge">📍 ' + locText + '</span>' : '') +
+        (dateStr ? '<span class="km-badge">📅 ' + dateStr + '</span>' : '') +
+      '</div>' +
+      adminMenuHtml +
+    '</div>' +
     imgHtml +
-    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">' +
-      '<h3 style="margin:0;">' + catIcon + escapeText(p.name) + '</h3>' +
-      '<button class="light" onclick="event.stopPropagation(); toggleFavorite(\'' + safeId + '\')" style="padding:6px 10px; font-size:16px; border-radius:50%; min-width:38px;">' +
-        (liked ? '❤️' : '🤍') +
-      '</button>' +
-    '</div>' +
-    '<p class="price" style="font-size:19px; margin:6px 0;">₹ ' + Number(p.price).toLocaleString("en-IN") + '</p>' +
-    '<p style="margin:4px 0;">📍 ' + escapeText(p.location) + (p.qty ? ' • જથ્થો: ' + escapeText(p.qty) : '') + '</p>' +
-    '<div style="display:flex; gap:8px; margin-top:10px;">' +
-      '<button class="green" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')" style="flex:1; padding:11px 8px; font-size:15px;">📞 સંપર્ક કરો</button>' +
+    '<div class="km-actions">' +
+      '<button type="button" class="km-btn km-btn-call" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')">📞 સંપર્ક</button>' +
       waBtn +
+      '<button type="button" class="km-btn km-btn-share" onclick="event.stopPropagation(); shareAd(\'' + safeId + '\')">↗ શેર કરો</button>' +
     '</div>' +
-    shareBtn +
-    adminBtn +
   '</div>';
 }
+
 
 function renderHome() {
   var el = document.getElementById("homeProducts");
