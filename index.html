@@ -3701,6 +3701,16 @@ window.addEventListener("load", () => {
       <button onclick="createKdFile()" style="width:100%; background:#f9a825; color:#14532d; font-weight:900; font-size:16px; padding:13px; border-radius:12px; margin-bottom:14px; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
         + નવી ફાઈલ બનાવો
       </button>
+      <!-- Backup & Restore Buttons -->
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button type="button" onclick="downloadKdBackup()" style="flex:1; background:#0284c7; color:#fff; font-weight:800; font-size:14px; padding:10px; border-radius:10px; border:none; cursor:pointer;">
+          💾 બેકઅપ લો
+        </button>
+        <label style="flex:1; background:#15803d; color:#fff; font-weight:800; font-size:14px; padding:10px; border-radius:10px; text-align:center; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+          🔄 Restore કરો
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="restoreKdBackup(event)">
+        </label>
+      </div>
 
       <div id="kdFilesList" style="display:flex; flex-direction:column; gap:10px;"></div>
     </div>
@@ -4061,6 +4071,46 @@ window.addEventListener("load", () => {
       saveKdData(false);
       renderKdEntries();
     });
+  }
+  function downloadKdBackup() {
+    loadKdData();
+    if (!kdFiles.length) {
+      if (typeof showMessage === 'function') showMessage('બેકઅપ', 'ડાઉનલોડ કરવા માટે હજુ કોઈ હિસાબ નથી.');
+      else alert('ડાઉનલોડ કરવા માટે હજુ કોઈ હિસાબ નથી.');
+      return;
+    }
+    const dataStr = JSON.stringify(kdFiles, null, 2);
+    const blob = new Blob([dataStr], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const today = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = "kisan-diary-backup-" + today + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function restoreKdBackup(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!Array.isArray(parsed)) throw new Error("Invalid file");
+        kdFiles = parsed;
+        saveKdData(false);
+        renderKdFiles();
+        if (typeof showMessage === 'function') showMessage('સફળ', 'તમારો બધો હિસાબ સફળતાપૂર્વક Restore થઈ ગયો છે!');
+        else alert('તમારો બધો હિસાબ Restore થઈ ગયો છે!');
+      } catch (err) {
+        alert('આ ફાઈલ માન્ય બેકઅપ ફાઈલ નથી. કૃપા કરીને સાચી .json ફાઈલ પસંદ કરો.');
+      }
+      event.target.value = "";
+    };
+    reader.readAsText(file);
   }
 
 </script>
