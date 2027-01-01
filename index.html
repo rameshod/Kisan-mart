@@ -921,7 +921,12 @@ header small {
 <div class="notice" id="mandi-card" style="padding:14px; margin-bottom:12px; background:linear-gradient(135deg, #ffccd5 0%, #ffe5b4 100%) !important; color:#2c1825 !important; border-radius:16px; border:1px solid rgba(255,255,255,0.4);">
 
     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-      <b style="font-size:18px; color:#000000 !important;">📢 આજના યાર્ડ ભાવ (₹/ક્વિન્ટલ)</b>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;">
+  <b style="font-size:17px; color:#000000 !important;">📢 આજના યાર્ડ ભાવ (₹/20 કિલો)</b>
+  <button type="button" onclick="shareMandiPrices()" title="ભાવ શેર કરો" style="background:#08733d; color:#ffffff; border:none; border-radius:8px; padding:6px 10px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex-shrink:0;">
+    <i class="fa-solid fa-share-nodes"></i> શેર
+  </button>
+</div>
 
 
       <select id="mandi-district" onchange="loadMandiPrices(this.value)" style="padding:4px 8px; border-radius:8px; border:1px solid #ccc; font-size:13px;">
@@ -2249,7 +2254,14 @@ function translateMandiText(text, mapObj) {
   return raw;
 }
 
+// Share mate last loaded records store rakhva
+window._lastMandiRecords = [];
+window._lastMandiDistrict = "Rajkot";
+
 function renderMandiList(records, listEl, district) {
+  window._lastMandiRecords = records || [];
+  window._lastMandiDistrict = district || "Rajkot";
+
   if (!records || records.length === 0) {
     listEl.innerHTML = "આજે <b>" + escapeText(district) + "</b> ના કોઈ યાર્ડ ભાવ અપડેટ થયા નથી. ઉપરથી બીજો જિલ્લો પસંદ કરી જુઓ.";
     return;
@@ -2259,13 +2271,64 @@ function renderMandiList(records, listEl, district) {
     var r = records[i];
     var gujName = translateMandiText(r.commodity, cropGujaratiMap);
     var gujMarket = translateMandiText(r.market, marketGujaratiMap);
+
+    // 100 kg (Quintal) na bhav ne 20 kg (1 Man) ma convert karo (÷ 5)
+    var min20 = Math.round(Number(r.min_price || 0) / 5);
+    var max20 = Math.round(Number(r.max_price || 0) / 5);
+
     html += '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e0e0e0; padding:6px 8px 6px 0; gap:8px;">' +
               '<div><b>' + escapeText(gujName) + '</b> <span style="opacity:0.75; font-size:12px;">(' + escapeText(gujMarket) + ')</span></div>' +
-              '<div style="text-align:right; color:#4ade80; font-weight:bold; white-space:nowrap; font-size:13px;">₹' + escapeText(r.min_price) + ' – ₹' + escapeText(r.max_price) + '</div>' +
+              '<div style="text-align:right; color:#15803d; font-weight:bold; white-space:nowrap; font-size:14px;">₹' + min20 + ' – ₹' + max20 + '</div>' +
             '</div>';
   }
   listEl.innerHTML = html;
 }
+
+function shareMandiPrices() {
+  var records = window._lastMandiRecords || [];
+  var district = window._lastMandiDistrict || "Rajkot";
+
+  if (!records.length) {
+    showMessage("યાર્ડ ભાવ", "અત્યારે શેર કરવા માટે કોઈ ભાવ ઉપલબ્ધ નથી.");
+    return;
+  }
+
+  var today = new Date();
+  var dateStr = String(today.getDate()).padStart(2, "0") + "/" +
+                String(today.getMonth() + 1).padStart(2, "0") + "/" +
+                today.getFullYear();
+
+  var text = "📢 *આજના યાર્ડ ભાવ (₹/20 કિલો)*\n" +
+             "📍 જિલ્લો: *" + district + "*\n" +
+             "📅 તારીખ: " + dateStr + "\n" +
+             "────────────────\n";
+
+  for (var i = 0; i < records.length; i++) {
+    var r = records[i];
+    var gujName = translateMandiText(r.commodity, cropGujaratiMap);
+    var min20 = Math.round(Number(r.min_price || 0) / 5);
+    var max20 = Math.round(Number(r.max_price || 0) / 5);
+    text += "• " + gujName + ": ₹" + min20 + " – ₹" + max20 + "\n";
+  }
+
+  text += "────────────────\n" +
+          "🌾 *Kisan Mart* એપ પર રોજના તાજા ભાવ જુઓ:\n" +
+          window.location.href;
+
+  if (navigator.share) {
+    navigator.share({
+      title: district + " આજના યાર્ડ ભાવ - Kisan Mart",
+      text: text
+    }).catch(function() {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      showMessage("શેર કરો", district + " ના આજના બધા ભાવ કોપી થઈ ગયા છે! હવે WhatsApp માં પેસ્ટ કરી શકો છો.");
+    });
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+}
+
 
 loadMandiPrices();
 </script>
