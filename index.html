@@ -3782,6 +3782,10 @@ window.addEventListener("load", () => {
       <button onclick="saveKdData(true)" style="width:100%; background:#08733d; color:#fff; font-weight:800; margin-top:14px; padding:13px; border-radius:12px;">
         💾 બધો હિસાબ સાચવો (Save)
       </button>
+   <button type="button" onclick="shareKdWhatsApp()" style="width:100%; background:#25D366; color:#fff; font-weight:800; font-size:15px; padding:12px; border:none; border-radius:10px; margin-top:10px; cursor:pointer;">
+  📤 WhatsApp પર હિસાબ શેર કરો
+</button>
+
     </div>
   </div>
 </div>
@@ -4107,6 +4111,29 @@ window.addEventListener("load", () => {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
+function shareKdWhatsApp() {
+  const f = kdFiles.find(x => x.id === kdActiveFileId);
+  if (!f || !f.entries.length) {
+    if (typeof showMessage === 'function') showMessage('શેર', 'શેર કરવા માટે આ ખાતામાં હજુ કોઈ હિસાબ નથી.');
+    else alert('શેર કરવા માટે આ ખાતામાં હજુ કોઈ હિસાબ નથી.');
+    return;
+  }
+  let totalInc = 0, totalExp = 0;
+  let text = `📒 *કિસાન ડાયરી - ${f.name || 'હિસાબ'}*\n\n`;
+  f.entries.forEach((e, i) => {
+    totalInc += Number(e.income) || 0;
+    totalExp += Number(e.expense) || 0;
+    text += `${i + 1}. ${e.date} - ${e.name}\n   આવક: ₹${e.income || 0} | ખર્ચ: ₹${e.expense || 0}\n`;
+  });
+  const net = totalInc - totalExp;
+  text += `\n------------------\n`;
+  text += `💰 કુલ આવક: ₹${totalInc}\n`;
+  text += `💸 કુલ ખર્ચ: ₹${totalExp}\n`;
+  text += `📊 ચોખ્ખો નફો/નુકસાન: ₹${net}\n`;
+  text += `\n_Kisan Mart App દ્વારા શેર કરેલ_`;
+  const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
 
   function restoreKdBackup(event) {
     const file = event.target.files && event.target.files[0];
