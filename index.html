@@ -4128,40 +4128,31 @@ window.addEventListener("load", () => {
     };
     reader.readAsText(file);
   }
-// ===== લોગિન વગર કોઈ પણ બટન/ઓપ્શન ન ખુલે તે માટે =====
+// ===== લોગિન વગર કોઈ પણ બટન/ઓપ્શન ન ખુલે તે માટે (FIXED) =====
 function isUserLoggedIn() {
-  if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
-    return true;
-  }
-  if (typeof auth !== 'undefined' && auth.currentUser) {
+  if (typeof currentUser !== 'undefined' && currentUser) {
     return true;
   }
   return false;
 }
 
 document.addEventListener('click', function (e) {
-  // જો યુઝર પહેલેથી લોગિન હોય તો કંઈ અટકાવવું નહીં
   if (isUserLoggedIn()) return;
 
-  // જો યુઝરે લોગિન પોપઅપ/બટનની અંદર ક્લિક કર્યું હોય તો જવા દેવું
-  const insideLogin = e.target.closest('#loginModal, #loginBox, #message, .login-btn, [onclick*="login"], [onclick*="Login"], [onclick*="Google"], [onclick*="google"]');
-  if (insideLogin) return;
+  const insideAllowed = e.target.closest('#auth-modal, #message, #kmInstallModal, [onclick*="login"], [onclick*="Login"], [onclick*="Google"], [onclick*="google"], [onclick*="toggleAuthModal"], [onclick*="closeMessage"]');
+  if (insideAllowed) return;
 
-  // શું યુઝરે કોઈ બટન, લિંક, કાર્ડ કે મેનુ પર ટચ કર્યું?
-  const clickedOption = e.target.closest('button, a, .card, .cat-btn, .nav-item, .bottom-nav button, [onclick]');
+  const clickedOption = e.target.closest('button, a, .card, .cat-card, .cat-btn, .nav-item, nav button, [onclick]');
   if (clickedOption) {
     e.preventDefault();
     e.stopPropagation();
 
-    if (typeof openLogin === 'function') {
-      openLogin();
-    } else if (typeof openPage === 'function') {
-      openPage('login');
-    } else {
-      alert('આ ઓપ્શન વાપરવા માટે કૃપા કરીને પહેલા Google થી લોગિન કરો.');
+    if (typeof toggleAuthModal === 'function') {
+      toggleAuthModal(true);
     }
   }
 }, true);
+
 
 </script>
 
