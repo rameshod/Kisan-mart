@@ -1609,6 +1609,11 @@ function escapeText(value) {
 var pageHistory = ["home"];
 
 function goBackPage() {
+  var det = document.getElementById("detail-modal");
+  if (det && det.classList.contains("open")) {
+    closeAdDetail();
+    return;
+  }
   if (pageHistory.length > 1) {
     pageHistory.pop();
     var prevPage = pageHistory[pageHistory.length - 1];
@@ -1617,6 +1622,7 @@ function goBackPage() {
     openPage("home");
   }
 }
+
 
 function openPage(page) {
   document.querySelectorAll("main section").forEach(function(s) {
