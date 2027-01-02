@@ -719,8 +719,7 @@ header small {
       <div style="display:flex; gap:8px;">
                <button class="light" style="flex:1; padding:8px; font-size:13px; background:#e4f1e6; color:#07552e;" onclick="openEditProfileModal(); toggleDrawer(false);">👤 પ્રોફાઈલ</button>
 
-       <button class="light" style="flex:1; padding:8px; font-size:13px; background:#fee2e2; color:#991b1b;" onclick="logout()">લોગઆઉટ</button>
-        <button class="light" style="padding:8px 12px;" onclick="showMessage('Kisan Mart','તમારા બધા મેસેજ અહીં દેખાશે!'); toggleDrawer(false);">🔔</button>
+             <button class="light" style="padding:8px 12px;" onclick="showMessage('Kisan Mart','તમારા બધા મેસેજ અહીં દેખાશે!'); toggleDrawer(false);">🔔</button>
       </div>
     </div>
   </div>
@@ -737,6 +736,8 @@ header small {
   <button onclick="window.location.href='contact.html'"><i class="fa-solid fa-envelope"></i> Contact Us</button>
 
  <button onclick="toggleDrawer(false)" style="margin-top:auto; background:#fee2e2; color:#991b1b;">✕ બંધ કરો</button>
+<button class="light" style="flex:1; padding:8px; font-size:13px; background:#fee2e2; color:#991b1b;" onclick="logout()">લોગઆઉટ</button>
+  
 </div>
 
 <main class="container">
@@ -2474,7 +2475,12 @@ window.saveFirstTimeProfile = async () => {
 
   if (!firstName) return alert("કૃપા કરીને તમારું નામ લખો.");
   if (!surname) return alert("કૃપા કરીને તમારી અટક (Surname) લખો.");
-  if (!farmerDistrict) return alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
+   const nameRegex = /^[\p{L}\p{M}\s]+$/u;
+  if (!nameRegex.test(firstName) || !nameRegex.test(surname)) {
+    return alert("નામ અને અટકમાં ફક્ત અક્ષરો જ લખી શકાશે (ઈમોજી કે નંબર નહીં ચાલે).");
+  }
+
+ if (!farmerDistrict) return alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
   if (farmerPhone.length !== 10) return alert("કૃપા કરીને 10 આંકડાનો સાચો મોબાઈલ નંબર લખો.");
 
   const fullName = firstName + " " + surname;
@@ -2529,7 +2535,9 @@ window.deleteProduct = async (id) => {
 };
 
 window.logout = async () => {
-  try {
+   if (!confirm("શું તમે લોગઆઉટ કરવા માંગો છો?")) return;
+
+ try {
     await signOut(auth);
     showMessage("લોગઆઉટ", "તમે સુરક્ષિત રીતે લોગઆઉટ થયા છો.");
   } catch (err) {
