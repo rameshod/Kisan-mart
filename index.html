@@ -717,7 +717,9 @@ header small {
     <div id="profile-container" style="display:none; flex-direction:column; gap:8px;">
       <span id="user-display" style="font-weight:bold; font-size:14px; color:#183c29;"></span>
       <div style="display:flex; gap:8px;">
-        <button class="light" style="flex:1; padding:8px; font-size:13px; background:#fee2e2; color:#991b1b;" onclick="logout()">લોગઆઉટ</button>
+               <button class="light" style="flex:1; padding:8px; font-size:13px; background:#e4f1e6; color:#07552e;" onclick="openEditProfileModal(); toggleDrawer(false);">👤 પ્રોફાઈલ</button>
+
+       <button class="light" style="flex:1; padding:8px; font-size:13px; background:#fee2e2; color:#991b1b;" onclick="logout()">લોગઆઉટ</button>
         <button class="light" style="padding:8px 12px;" onclick="showMessage('Kisan Mart','તમારા બધા મેસેજ અહીં દેખાશે!'); toggleDrawer(false);">🔔</button>
       </div>
     </div>
@@ -1273,8 +1275,11 @@ header small {
         સ્વાગત છે! પહેલીવાર લૉગિન માટે આ ૩ વિગત ભરો:
       </p>
 
-      <label>તમારું નામ</label>
-      <input type="text" id="farmerName" placeholder="તમારું પૂરું નામ લખો">
+            <label>તમારું નામ *</label>
+      <input type="text" id="farmerName" placeholder="દા.ત. રમેશભાઈ" required>
+
+      <label>અટક (Surname) *</label>
+      <input type="text" id="farmerSurname" placeholder="દા.ત. ઓડેદરા" required>
 
       <label>ગુજરાતનો જિલ્લો</label>
       <select id="farmerDistrict">
@@ -1824,6 +1829,7 @@ document.addEventListener("click", function(e) {
 function productCard(p) {
   var safeId = escapeText(p.id);
   var catIcon = getCategoryIcon(p.category) ? (getCategoryIcon(p.category) + " ") : "";
+  var sellerName = escapeText(p.sellerName || p.ownerName || "ખેડૂત મિત્ર");
 
   // Location: Village + District
   var locText = escapeText(p.location || "");
@@ -1864,7 +1870,9 @@ function productCard(p) {
     : '<button type="button" onclick="event.stopPropagation(); contactSeller(\'' + safeId + '\')" class="km-btn km-btn-whatsapp">💬 WhatsApp</button>';
 
   return '<div class="km-card" onclick="openAdDetail(\'' + safeId + '\')">' +
-    '<div class="km-header">' +
+        '<div style="font-size:13px; color:#fde68a; font-weight:700; margin-bottom:6px; display:flex; align-items:center; gap:5px;">👤 ' + sellerName + '</div>' +
+
+   '<div class="km-header">' +
       '<h3 class="km-title">' + catIcon + escapeText(p.name) + '</h3>' +
       '<div class="km-price">₹ ' + Number(p.price || 0).toLocaleString("en-IN") + '</div>' +
     '</div>' +
@@ -2459,29 +2467,52 @@ window.saveFirstTimeProfile = async () => {
   const user = auth.currentUser;
   if (!user) return;
 
-  const farmerName = document.getElementById("farmerName").value.trim();
+  const firstName = document.getElementById("farmerName").value.trim();
+  const surname = document.getElementById("farmerSurname").value.trim();
   const farmerDistrict = document.getElementById("farmerDistrict").value;
   const farmerPhone = document.getElementById("farmerPhone").value.replace(/\D/g, "");
 
-  if (!farmerName) return alert("કૃપા કરીને તમારું નામ લખો.");
+  if (!firstName) return alert("કૃપા કરીને તમારું નામ લખો.");
+  if (!surname) return alert("કૃપા કરીને તમારી અટક (Surname) લખો.");
   if (!farmerDistrict) return alert("કૃપા કરીને ગુજરાતનો જિલ્લો પસંદ કરો.");
   if (farmerPhone.length !== 10) return alert("કૃપા કરીને 10 આંકડાનો સાચો મોબાઈલ નંબર લખો.");
 
+  const fullName = firstName + " " + surname;
+
   try {
-    await saveUserProfile(user, farmerName, farmerDistrict, farmerPhone);
-    localStorage.setItem("kisanName", farmerName);
+    await saveUserProfile(user, fullName, farmerDistrict, farmerPhone);
+    localStorage.setItem("kisanFirstName", firstName);
+    localStorage.setItem("kisanSurname", surname);
+    localStorage.setItem("kisanName", fullName);
     localStorage.setItem("kisanDistrict", farmerDistrict);
     localStorage.setItem("kisanPhone", farmerPhone);
     const displayEl = document.getElementById("user-display");
-    if (displayEl) displayEl.innerText = farmerName;
+    if (displayEl) displayEl.innerText = fullName;
     toggleAuthModal(false);
     loadWeather();
     loadMandiPrices(farmerDistrict);
-    showMessage("સફળતા", "તમારી વિગતો સેવ થઈ ગઈ છે!");
+    showMessage("સફળતા", "તમારી પ્રોફાઈલ સેવ થઈ ગઈ છે!");
   } catch (err) {
     alert("Error: " + err.message);
   }
 };
+
+window.openEditProfileModal = () => {
+  if (!auth.currentUser) {
+    toggleAuthModal(true);
+    return;
+  }
+  toggleAuthModal(true);
+  document.getElementById("auth-step-google").style.display = "none";
+  document.getElementById("auth-step-profile").style.display = "block";
+
+  const savedFull = localStorage.getItem("kisanName") || "";
+  document.getElementById("farmerName").value = localStorage.getItem("kisanFirstName") || savedFull.split(" ")[0] || "";
+  document.getElementById("farmerSurname").value = localStorage.getItem("kisanSurname") || savedFull.split(" ").slice(1).join(" ") || "";
+  document.getElementById("farmerDistrict").value = localStorage.getItem("kisanDistrict") || "";
+  document.getElementById("farmerPhone").value = localStorage.getItem("kisanPhone") || "";
+};
+
 
 
 window.deleteProduct = async (id) => {
